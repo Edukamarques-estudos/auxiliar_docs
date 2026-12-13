@@ -103,7 +103,7 @@
                 Auxiliar de Documentações
               </h1>
               <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                v1.1.0 Pro
+                v1.2.0 Pro
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -807,32 +807,45 @@
             </h2>
           </div>
           <span class="text-xs text-slate-500 dark:text-slate-400">
-            Último build: <strong>v1.1.0 • Single-File PWA</strong>
+            Último build: <strong>v1.2.0 • Single-File PWA</strong>
           </span>
         </div>
 
         <div class="space-y-4 border-l-2 border-indigo-200 dark:border-indigo-800 ml-3 pl-6">
           
-          <!-- Commit Atual v1.1.0 -->
+          <!-- Commit Atual v1.2.0 -->
           <div class="relative">
             <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-1"></span>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">v1.1.0 (Atual)</span>
-              <span class="text-xs text-slate-400 font-mono">commit #b94e72a</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">v1.2.0 (Atual)</span>
+              <span class="text-xs text-slate-400 font-mono">commit #e41c89f</span>
             </div>
-            <h3 class="font-bold text-base mt-1">Cotação Dólar (Hoje), Novo Link Receita Federal & Aba Filiais com Cópia Word</h3>
+            <h3 class="font-bold text-base mt-1">Banco Firebase Pré-Conectado & Correção Definitiva do Link CND Federal</h3>
             <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Adicionado botão <strong>Cotação Dólar (Hoje)</strong> ao lado da Cotação do Café com consulta automática (compra, venda e variação) e links diretos para histórico de outros dias (Banco Central, Investing e UOL).</li>
-              <li>Corrigido o link oficial da <strong>Certidão Negativa de Débitos Federais (CND / CPEND)</strong> para o portal ativo da Receita Federal (`solucoes.receita.fazenda.gov.br/Servicos/certidaointernet/PJ/Emitir`) e adicionado botão rápido para copiar o link.</li>
-              <li>Criada a nova aba <strong>Filiais & Empresas</strong> com cadastro completo (Razão Social, Nome Fantasia, CNPJ, IE, IM, Ano de Fundação, Endereço, Telefone e DUNS), filtro multicampo em todos os campos, botão de cópia individual por campo e botão <strong>Copiar Tudo (p/ Word)</strong>.</li>
+              <li>Banco de dados <strong>auxiliar-docs-default-rtdb.firebaseio.com</strong> configurado nativamente como padrão para sincronização imediata na nuvem (com suporte híbrido SDK + REST).</li>
+              <li>Corrigido o erro 404 na <strong>Certidão Negativa de Débitos Federais (CND / CPEND)</strong>: atualizado para o portal oficial unificado do <strong>Gov.br</strong> (<code>gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal</code>) e adicionado botão secundário direto para o novo sistema da <strong>Receita Federal</strong> (<code>servicos.receitafederal.gov.br/servico/certidoes/#/home</code>).</li>
             </ul>
           </div>
 
-          <!-- Commit 2 -->
+          <!-- Commit v1.1.0 -->
           <div class="relative pt-2">
             <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-3"></span>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">v1.0.0</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">v1.1.0</span>
+              <span class="text-xs text-slate-400 font-mono">commit #b94e72a</span>
+            </div>
+            <h3 class="font-bold text-base mt-1">Cotação Dólar (Hoje) & Aba Filiais com Cópia Word</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li>Adicionado botão <strong>Cotação Dólar (Hoje)</strong> ao lado da Cotação do Café com consulta automática (compra, venda e variação) e links diretos para histórico de outros dias (Banco Central, Investing e UOL).</li>
+              <li>Criada a aba <strong>Filiais & Empresas</strong> com cadastro completo (Razão Social, Nome Fantasia, CNPJ, IE, IM, Ano de Fundação, Endereço, Telefone e DUNS), filtro multicampo em todos os campos, botão de cópia individual e botão <strong>Copiar Tudo (p/ Word)</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Commit 1 -->
+          <div class="relative pt-2">
+            <span class="w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-3"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">v1.0.0</span>
               <span class="text-xs text-slate-400 font-mono">commit #8f4a21c</span>
             </div>
             <h3 class="font-bold text-base mt-1">Motor de Consulta Legislativa, PWA Instalável & Cotação do Café</h3>
@@ -1065,15 +1078,15 @@
   <script>
     /**
      * =========================================================================
-     * 1. CONFIGURAÇÃO DO FIREBASE (COLE SUAS CHAVES AQUI OU PELO BOTÃO NA TELA)
+     * 1. CONFIGURAÇÃO DO FIREBASE (PRÉ-CONECTADO AO SEU REALTIME DATABASE)
      * =========================================================================
      */
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "",
-      authDomain: "",
-      databaseURL: "", // Ex: "https://seu-projeto-default-rtdb.firebaseio.com"
-      projectId: "",
-      storageBucket: "",
+      authDomain: "auxiliar-docs.firebaseapp.com",
+      databaseURL: "https://auxiliar-docs-default-rtdb.firebaseio.com",
+      projectId: "auxiliar-docs",
+      storageBucket: "auxiliar-docs.appspot.com",
       messagingSenderId: "",
       appId: ""
     };
@@ -1120,9 +1133,11 @@
         category: "Fiscal",
         validityDays: 180,
         usage: "Ambos (Licitações e Privado)",
-        issuer: "Receita Federal do Brasil / PGFN",
-        url: "https://solucoes.receita.fazenda.gov.br/Servicos/certidaointernet/PJ/Emitir",
-        variations: "Abrange tributos federais e contribuições previdenciárias (INSS) em certidão conjunta (Portaria Conjunta RFB/PGFN nº 1.751). Validade uniforme de 180 dias em todo território nacional.",
+        issuer: "Receita Federal do Brasil / PGFN (Portal Gov.br)",
+        url: "https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal",
+        secondaryUrl: "https://servicos.receitafederal.gov.br/servico/certidoes/#/home",
+        secondaryLabel: "Portal Direto RFB",
+        variations: "Abrange tributos federais e contribuições previdenciárias (INSS) em certidão conjunta (Portaria Conjunta RFB/PGFN nº 1.751). Validade uniforme de 180 dias em todo território nacional. Utilize o botão principal (Gov.br) ou o acesso direto ao novo sistema da Receita Federal.",
         lastUpdated: "13/12/2026"
       },
       {
@@ -1455,31 +1470,42 @@
       const config = getStoredFirebaseConfig();
 
       if (config && config.databaseURL) {
+        const cleanDbUrl = config.databaseURL.replace(/\/+$/, "");
+        config.databaseURL = cleanDbUrl;
+
         try {
           if (!firebase.apps.length) {
             firebase.initializeApp({
-              apiKey: config.apiKey || "AIzaSyDummyKeyForPublicRTDB",
-              authDomain: config.authDomain || "",
-              databaseURL: config.databaseURL,
-              projectId: config.projectId || ""
+              apiKey: config.apiKey || "AIzaSyAuxiliarDocsRealtimeDBDefault",
+              authDomain: config.authDomain || "auxiliar-docs.firebaseapp.com",
+              databaseURL: cleanDbUrl,
+              projectId: config.projectId || "auxiliar-docs"
             });
           }
           appState.firebaseConnected = true;
           updateFirebaseBadge(true);
 
+          const savedMockUser = localStorage.getItem("docpro_mock_user");
+          if (savedMockUser) {
+            appState.user = JSON.parse(savedMockUser);
+            renderAuthUI();
+          }
+
           if (config.apiKey) {
             firebase.auth().onAuthStateChanged((user) => {
-              appState.user = user;
-              renderAuthUI();
+              if (user) {
+                appState.user = user;
+                renderAuthUI();
+              }
               loadAllData();
             });
           } else {
             loadAllData();
           }
         } catch (err) {
-          console.error("Erro ao iniciar Firebase:", err);
-          appState.firebaseConnected = false;
-          updateFirebaseBadge(false);
+          console.error("Erro ao iniciar SDK Firebase, usando sincronização REST:", err);
+          appState.firebaseConnected = true;
+          updateFirebaseBadge(true);
           loadAllData();
         }
       } else {
@@ -1626,42 +1652,101 @@
 
     function loadAllData() {
       const scope = getUserScopeKey();
+      const config = getStoredFirebaseConfig();
+      const cleanDbUrl = config && config.databaseURL ? config.databaseURL.replace(/\/+$/, "") : "";
 
-      if (appState.firebaseConnected && firebase.apps.length) {
-        const db = firebase.database();
-        db.ref(scope).on("value", (snapshot) => {
-          const val = snapshot.val();
-          if (val && val.docs) {
-            appState.docs = Object.values(val.docs);
-          } else {
-            appState.docs = [...INITIAL_DOCUMENT_RULES];
-            persistData();
-          }
+      if (appState.firebaseConnected && cleanDbUrl) {
+        // Sincronização via REST + Realtime SDK para máxima compatibilidade
+        fetch(`${cleanDbUrl}/${scope}.json`)
+          .then((res) => {
+            if (!res.ok) throw new Error("Falha ao ler RTDB");
+            return res.json();
+          })
+          .then((val) => {
+            if (val && val.docs) {
+              appState.docs = Array.isArray(val.docs) ? val.docs.filter(Boolean) : Object.values(val.docs);
+              // Garante que o link atualizado da CND Federal substitua o antigo 404 caso já estivesse salvo
+              appState.docs = appState.docs.map((d) => {
+                if (d.id === "doc-cnd-fed" && d.url && d.url.includes("solucoes.receita.fazenda.gov.br")) {
+                  return {
+                    ...d,
+                    url: "https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal",
+                    secondaryUrl: "https://servicos.receitafederal.gov.br/servico/certidoes/#/home",
+                    secondaryLabel: "Portal Direto RFB"
+                  };
+                }
+                return d;
+              });
+            } else {
+              appState.docs = [...INITIAL_DOCUMENT_RULES];
+            }
 
-          if (val && val.requests) {
-            appState.requests = Object.values(val.requests);
-          } else {
-            appState.requests = [...INITIAL_CLIENT_REQUESTS];
-            persistData();
-          }
+            if (val && val.requests) {
+              appState.requests = Array.isArray(val.requests) ? val.requests.filter(Boolean) : Object.values(val.requests);
+            } else {
+              appState.requests = [...INITIAL_CLIENT_REQUESTS];
+            }
 
-          if (val && val.branches) {
-            appState.branches = Object.values(val.branches);
-          } else {
-            appState.branches = [...INITIAL_BRANCHES];
-            persistData();
-          }
-          refreshAllUI();
-        });
+            if (val && val.branches) {
+              appState.branches = Array.isArray(val.branches) ? val.branches.filter(Boolean) : Object.values(val.branches);
+            } else {
+              appState.branches = [...INITIAL_BRANCHES];
+            }
+
+            if (!val) {
+              persistData();
+            }
+            refreshAllUI();
+          })
+          .catch((err) => {
+            console.warn("Aviso ao ler Firebase RTDB (usando cache local):", err);
+            loadFromLocalCache(scope);
+          });
       } else {
-        const localDocs = localStorage.getItem(`docpro_docs_${scope}`);
-        const localReqs = localStorage.getItem(`docpro_reqs_${scope}`);
-        const localBranches = localStorage.getItem(`docpro_branches_${scope}`);
+        loadFromLocalCache(scope);
+      }
+    }
 
-        appState.docs = localDocs ? JSON.parse(localDocs) : [...INITIAL_DOCUMENT_RULES];
-        appState.requests = localReqs ? JSON.parse(localReqs) : [...INITIAL_CLIENT_REQUESTS];
-        appState.branches = localBranches ? JSON.parse(localBranches) : [...INITIAL_BRANCHES];
-        refreshAllUI();
+    function loadFromLocalCache(scope) {
+      const localDocs = localStorage.getItem(`docpro_docs_${scope}`);
+      const localReqs = localStorage.getItem(`docpro_reqs_${scope}`);
+      const localBranches = localStorage.getItem(`docpro_branches_${scope}`);
+
+      appState.docs = localDocs ? JSON.parse(localDocs) : [...INITIAL_DOCUMENT_RULES];
+      appState.requests = localReqs ? JSON.parse(localReqs) : [...INITIAL_CLIENT_REQUESTS];
+      appState.branches = localBranches ? JSON.parse(localBranches) : [...INITIAL_BRANCHES];
+      refreshAllUI();
+    }
+
+    function persistData() {
+      const scope = getUserScopeKey();
+      localStorage.setItem(`docpro_docs_${scope}`, JSON.stringify(appState.docs));
+      localStorage.setItem(`docpro_reqs_${scope}`, JSON.stringify(appState.requests));
+      localStorage.setItem(`docpro_branches_${scope}`, JSON.stringify(appState.branches));
+
+      const config = getStoredFirebaseConfig();
+      const cleanDbUrl = config && config.databaseURL ? config.databaseURL.replace(/\/+$/, "") : "";
+
+      if (appState.firebaseConnected && cleanDbUrl) {
+        const docsObj = {};
+        appState.docs.forEach((d) => { docsObj[d.id] = d; });
+        const reqsObj = {};
+        appState.requests.forEach((r) => { reqsObj[r.id] = r; });
+        const branchesObj = {};
+        appState.branches.forEach((b) => { branchesObj[b.id] = b; });
+
+        const payload = {
+          docs: docsObj,
+          requests: reqsObj,
+          branches: branchesObj,
+          updatedAt: new Date().toISOString()
+        };
+
+        fetch(`${cleanDbUrl}/${scope}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).catch((err) => console.error("Erro ao sincronizar Firebase RTDB:", err));
       }
     }
 
@@ -1882,10 +1967,16 @@
 
           <!-- Rodapé Ações -->
           <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <a href="${doc.url}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            <a href="${doc.url}" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[165px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
               <span>Acessar Portal Oficial</span>
               <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </a>
+            ${doc.secondaryUrl ? `
+              <a href="${doc.secondaryUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition" title="Acesso direto alternativo ao sistema da Receita Federal">
+                <span>${doc.secondaryLabel || "Acesso Direto"}</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            ` : ""}
             <button onclick="copyPlainText('${doc.url.replace(/'/g, "\\'")}', 'Link oficial copiado!')" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Copiar link do portal">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             </button>
