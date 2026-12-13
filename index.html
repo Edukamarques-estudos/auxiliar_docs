@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Auxiliar de Documentações | Certidões & Compliance</title>
+  <title>Karina Marques - Comercial | Sistema auxiliar de emissão de documentos</title>
   <meta name="theme-color" content="#1e3a8a" />
-  <meta name="description" content="Sistema profissional de gestão, consulta legislativa e emissão de certidões para terceiros." />
+  <meta name="description" content="Sistema auxiliar de emissão de documentos, consulta legislativa e gestão de certidões para terceiros." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -100,14 +100,14 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
-                Auxiliar de Documentações
+                Karina Marques - Comercial
               </h1>
               <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                v1.3.0 Pro
+                v1.4.0 Pro
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              Inteligência Legislativa & Emissão de Certidões para Terceiros
+              Sistema auxiliar de emissão de documentos
             </p>
           </div>
         </div>
@@ -133,11 +133,16 @@
           <button id="btn-install-pwa" onclick="triggerInstallPWA()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition" title="Instalar aplicativo no Celular (Android/iOS) ou Windows">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="5" y="2" width="14" height="20" rx="3" ry="3"></rect>
-              <path d="M12 7v7"></path>
-              <path d="m9 11 3 3 3-3"></path>
-              <line x1="9" y1="18" x2="15" y2="18"></line>
+          <!-- Botão Instalar no PC (PWA / Windows - Ícone Próprio sem logo do Chrome) -->
+          <button id="btn-install-pwa" onclick="triggerInstallPWA()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition" title="Instalar aplicativo no PC (Windows / Desktop)">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+              <path d="M12 7v5"></path>
+              <path d="m9.5 9.5 2.5 2.5 2.5-2.5"></path>
             </svg>
-            <span>Instalar App</span>
+            <span>Instalar no PC</span>
           </button>
 
           <!-- Botão Configurar Firebase -->
@@ -146,16 +151,11 @@
             <span class="hidden sm:inline" id="fb-status-label">Firebase Local</span>
           </button>
 
-          <!-- Botão Login Google / Perfil -->
+          <!-- Botão Login E-mail e Senha / Perfil -->
           <div id="auth-container">
-            <button onclick="loginWithGoogle()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white border border-slate-300 dark:border-slate-600 shadow-sm transition">
-              <svg class="w-4 h-4" viewBox="0 0 24 24">
-                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-              </svg>
-              <span>Entrar com Google</span>
+            <button onclick="openAuthModal('login')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>Entrar (E-mail e Senha)</span>
             </button>
           </div>
 
@@ -213,25 +213,25 @@
   <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-    <!-- ===================================================================== -->
-    <!-- ABA 1: PESQUISA & EMISSÃO INTELIGENTE                                 -->
-    <!-- ===================================================================== -->
-    <section id="tab-pesquisa" class="tab-panel space-y-6">
-      
-      <!-- Hero Compacto de Consulta -->
-      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 dark:from-slate-900 dark:via-indigo-950/90 dark:to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-indigo-500/20 relative overflow-hidden">
-        <div class="absolute -right-12 -top-12 w-56 h-56 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-medium mb-3">
-              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
-              <span>Base Legislativa Atualizada • 27 Estados + Esfera Federal</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Consulta Inteligente de Certidões
-            </h2>
-            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
-              Selecione o tipo de certidão e o Estado (UF) para visualizar automaticamente o prazo de validade legal, variações estaduais/municipais, onde o documento é exigido e o link oficial de emissão.
+          <div class="max-w-2xl mb-8">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
+            Guia Rápido Passo a Passo
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-3">
+            Como usar o sistema Karina Marques - Comercial
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Em menos de 2 minutos você domina a consulta de certidões, atualização legislativa e controle de clientes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Passo 1 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">1</div>
+            <h3 class="font-bold text-base mb-1.5">Acesse com seu E-mail e Senha</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Clique em <strong>Entrar (E-mail e Senha)</strong> no topo para entrar ou criar sua conta (ex: <code>joao@exemplo.com</code> ou <code>maria@exemplo.com</code>). Todos os seus dados ficam salvos na nuvem com segurança.
             </p>
           </div>
 
@@ -784,9 +784,9 @@
           <!-- Passo 6 -->
           <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
             <div class="w-9 h-9 rounded-xl bg-slate-800 dark:bg-slate-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">6</div>
-            <h3 class="font-bold text-base mb-1.5">Cotações (Dólar/Café) & Instalação App</h3>
+            <h3 class="font-bold text-base mb-1.5">Cotações (Dólar/Café) & Instalar no PC</h3>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Consulte a <strong>Cotação Dólar (Hoje)</strong> e <strong>Cotação do Café</strong> diretamente no topo, com acesso ao histórico de outros dias. Clique em <strong>Instalar App</strong> para usar como aplicativo no Windows ou Celular.
+              Consulte a <strong>Cotação Dólar (Hoje)</strong> e <strong>Cotação do Café</strong> diretamente no topo, com acesso ao histórico de outros dias. Clique em <strong>Instalar no PC</strong> para usar como aplicativo nativo no Windows.
             </p>
           </div>
         </div>
@@ -809,23 +809,38 @@
             </h2>
           </div>
           <span class="text-xs text-slate-500 dark:text-slate-400">
-            Último build: <strong>v1.3.0 • Single-File PWA</strong>
+            Último build: <strong>v1.4.0 • Single-File PWA</strong>
           </span>
         </div>
 
         <div class="space-y-4 border-l-2 border-indigo-200 dark:border-indigo-800 ml-3 pl-6">
 
-          <!-- Commit Atual v1.3.0 -->
+          <!-- Commit Atual v1.4.0 -->
           <div class="relative">
             <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-1"></span>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">v1.3.0 (Atual)</span>
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">v1.4.0 (Atual)</span>
+              <span class="text-xs text-slate-400 font-mono">commit #a91c40e</span>
+            </div>
+            <h3 class="font-bold text-base mt-1">Identidade Karina Marques - Comercial, Login E-mail/Senha & Instalar no PC</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li>Título principal atualizado para <strong>Karina Marques - Comercial</strong> com o subtítulo <strong>Sistema auxiliar de emissão de documentos</strong>.</li>
+              <li>Autenticação substituída para acesso exclusivo via <strong>E-mail e Senha</strong> (Entrar e Criar Conta no Firebase Auth), removendo bloqueios de pop-up OAuth.</li>
+              <li>Botão de instalação atualizado para <strong>Instalar no PC</strong> com ícone desktop exclusivo e guia rápido para Windows (Chrome e Edge).</li>
+            </ul>
+          </div>
+
+          <!-- Commit v1.3.0 -->
+          <div class="relative pt-2">
+            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-3"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">v1.3.0</span>
               <span class="text-xs text-slate-400 font-mono">commit #f82d91a</span>
             </div>
-            <h3 class="font-bold text-base mt-1">Ativação Definitiva do Login Google & Firebase Cloud (auxiliar-docs)</h3>
+            <h3 class="font-bold text-base mt-1">Integração Firebase Cloud (auxiliar-docs) & Categoria Ambiental</h3>
             <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Chave <code>apiKey</code> e configuração oficial do projeto <strong>auxiliar-docs</strong> integradas nativamente ao sistema para autenticação Google real em 1 clique.</li>
-              <li>Isolamento automático na nuvem por usuário logado (<code>users/{uid}</code>) exibindo foto, nome e e-mail no cabeçalho, mantendo fallback local para convidados.</li>
+              <li>Chave <code>apiKey</code> e banco Realtime Database do projeto <strong>auxiliar-docs</strong> integrados nativamente ao sistema.</li>
+              <li>Isolamento automático na nuvem por usuário autenticado (<code>users/{uid}</code>), mantendo fallback local para convidados.</li>
               <li>Adicionada categoria <strong>Ambiental</strong> nos filtros e cadastros de certidões.</li>
             </ul>
           </div>
@@ -988,80 +1003,80 @@
         <!-- Marcas Comerciais -->
         <div>
           <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
-            Principais Marcas de Café (Pacote 500g — Média Varejo/Atacado)
-          </span>
-          <div id="coffee-brands-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <!-- Renderizado via JS -->
-          </div>
-        </div>
-
-        <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
-          <span>Valores referenciais editáveis para acompanhamento diário.</span>
-          <span id="coffee-updated-at">Atualizado agora</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: CONFIGURAR FIREBASE ==================== -->
-  <div id="firebase-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950 flex items-center justify-center text-amber-600">
-            <i data-lucide="flame" class="w-5 h-5"></i>
+  <!-- ==================== MODAL: LOGIN / CADASTRO E-MAIL E SENHA ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-700 via-blue-800 to-slate-900 p-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center">
+            <i data-lucide="lock" class="w-5 h-5 text-indigo-200"></i>
           </div>
           <div>
-            <h3 class="font-extrabold text-base">Conectar seu Firebase</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Cole a URL do Realtime Database ou o objeto firebaseConfig</p>
+            <h3 id="auth-modal-title" class="font-extrabold text-base">Entrar no Sistema</h3>
+            <p class="text-xs text-indigo-200">Sincronize seus documentos e filiais na nuvem</p>
           </div>
         </div>
-        <button onclick="closeFirebaseModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <button onclick="closeAuthModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="p-6 space-y-4">
-        <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
-          <strong>Como funciona:</strong> Enquanto não conectar o Firebase, seus dados ficam salvos com segurança no navegador. Assim que colar o link ou JSON abaixo, tudo sincroniza automaticamente com sua conta Google!
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">Link do Firebase Realtime Database (databaseURL)</label>
-          <input type="url" id="fb-input-url" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold mb-1">Ou cole o JSON completo do firebaseConfig (opcional para Login Google real)</label>
-          <textarea id="fb-input-json" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "databaseURL": "https://...", "projectId": "..."}' class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button onclick="clearFirebaseConfig()" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">
-            Desconectar
+        <!-- Seletor de Modo: Entrar vs Criar Conta -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
+          <button type="button" id="auth-tab-login" onclick="setAuthModalMode('login')" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs transition">
+            Entrar
           </button>
-          <button onclick="saveFirebaseConfigFromModal()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
-            Salvar & Conectar Firebase
+          <button type="button" id="auth-tab-register" onclick="setAuthModalMode('register')" class="py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition">
+            Criar Conta
           </button>
         </div>
+
+        <form id="email-auth-form" onsubmit="handleEmailAuthSubmit(event)" class="space-y-3.5">
+          <input type="hidden" id="auth-mode" value="login" />
+
+          <div id="auth-name-wrapper" class="hidden">
+            <label class="block text-xs font-bold mb-1">Nome do Responsável</label>
+            <input type="text" id="auth-display-name" placeholder="Ex: João Silva ou Maria Oliveira" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1">E-mail *</label>
+            <input type="email" id="auth-email" required placeholder="Ex: joao@exemplo.com ou maria@exemplo.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1">Senha * (mínimo 6 caracteres)</label>
+            <input type="password" id="auth-password" required minlength="6" placeholder="Digite sua senha" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md shadow-indigo-600/20 transition">
+            Entrar com E-mail e Senha
+          </button>
+        </form>
+
+        <p class="text-[11px] text-slate-400 text-center">
+          Seus dados ficam isolados em <code>users/{seu-id}</code> no Firebase Realtime Database.
+        </p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: INSTRUÇÃO DE INSTALAÇÃO PWA ==================== -->
+  <!-- ==================== MODAL: INSTRUÇÃO DE INSTALAÇÃO NO PC ==================== -->
   <div id="install-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md">
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <path d="m9 15 2 2 4-4"></path>
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
             </svg>
           </div>
           <div>
-            <h3 class="font-extrabold text-base">Instalar como Aplicativo</h3>
-            <p class="text-xs text-slate-500">Android, iOS e Windows (Ícone Próprio)</p>
+            <h3 class="font-extrabold text-base">Instalar no PC (Windows / Desktop)</h3>
+            <p class="text-xs text-slate-500">Acesso direto pela Área de Trabalho e Menu Iniciar</p>
           </div>
         </div>
         <button onclick="document.getElementById('install-modal').classList.add('hidden')" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
@@ -1070,13 +1085,13 @@
       </div>
 
       <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-          <strong class="text-slate-900 dark:text-white block mb-1">No Celular (Android / APK Web):</strong>
-          Toque no menu do navegador (<strong>⋮</strong>) e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>. Ele será instalado com o ícone oficial verde/índigo sem o logo do navegador.
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <strong class="text-slate-900 dark:text-white block mb-1">1. Pelo Google Chrome no PC:</strong>
+          No canto direito da barra de endereços (onde fica o link do site), clique no ícone de computador com seta para baixo (<strong>Instalar Karina Marques - Comercial</strong>) ou abra o menu <strong>⋮ &rarr; Salvar e compartilhar &rarr; Instalar página como aplicativo</strong>.
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-          <strong class="text-slate-900 dark:text-white block mb-1">No Windows (Desktop):</strong>
-          Clique no ícone de instalação na barra de endereço ou no menu <strong>Apps &rarr; Instalar Auxiliar de Documentações</strong> para abrir como programa nativo no Windows.
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <strong class="text-slate-900 dark:text-white block mb-1">2. Pelo Microsoft Edge no Windows:</strong>
+          Clique no ícone de aplicativos na barra de endereços ou acesse o menu <strong>⋯ &rarr; Aplicativos &rarr; Instalar este site como um aplicativo</strong> para fixar na Barra de Tarefas do Windows.
         </div>
       </div>
 
@@ -1422,9 +1437,9 @@
       const iconDataUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
 
       const manifest = {
-        name: "Auxiliar de Documentações",
-        short_name: "Auxiliar Docs",
-        description: "Gestão inteligente de certidões e compliance documental.",
+        name: "Karina Marques - Comercial",
+        short_name: "Karina Marques",
+        description: "Sistema auxiliar de emissão de documentos e certidões.",
         start_url: "./",
         display: "standalone",
         background_color: "#0f172a",
@@ -1594,32 +1609,85 @@
       setTimeout(() => location.reload(), 800);
     }
 
-    async function loginWithGoogle() {
-      const cfg = getStoredFirebaseConfig();
-      if (cfg && cfg.apiKey && firebase.apps.length) {
-        try {
-          const provider = new firebase.auth.GoogleAuthProvider();
-          provider.setCustomParameters({ prompt: "select_account" });
-          const result = await firebase.auth().signInWithPopup(provider);
-          if (result && result.user) {
-            appState.user = result.user;
-            renderAuthUI();
-            loadAllData();
-            showToast(`Bem-vindo(a), ${result.user.displayName || "Usuário"}!`, "success");
-          }
-        } catch (err) {
-          if (err.code === "auth/unauthorized-domain") {
-            showToast("Domínio não autorizado no Firebase Auth. Adicione este domínio em Authentication > Settings > Domínios autorizados.", "error");
-          } else if (err.code !== "auth/popup-closed-by-user") {
-            showToast("Erro no login Google: " + err.message, "error");
-          }
-        }
+    function openAuthModal(mode = "login") {
+      setAuthModalMode(mode);
+      document.getElementById("auth-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeAuthModal() {
+      document.getElementById("auth-modal").classList.add("hidden");
+    }
+
+    function setAuthModalMode(mode) {
+      document.getElementById("auth-mode").value = mode;
+      const isLogin = mode === "login";
+      const tabLogin = document.getElementById("auth-tab-login");
+      const tabReg = document.getElementById("auth-tab-register");
+      const nameWrap = document.getElementById("auth-name-wrapper");
+      const title = document.getElementById("auth-modal-title");
+      const submitBtn = document.getElementById("auth-submit-btn");
+
+      if (isLogin) {
+        tabLogin.className = "py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs transition";
+        tabReg.className = "py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition";
+        nameWrap.classList.add("hidden");
+        title.textContent = "Entrar no Sistema";
+        submitBtn.textContent = "Entrar com E-mail e Senha";
       } else {
-        showToast("Configuração do Firebase ausente. Clique em Firebase Conectado para verificar.", "error");
+        tabReg.className = "py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs transition";
+        tabLogin.className = "py-2 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 transition";
+        nameWrap.classList.remove("hidden");
+        title.textContent = "Criar Nova Conta";
+        submitBtn.textContent = "Cadastrar e Entrar";
       }
     }
 
-    async function logoutGoogle() {
+    async function handleEmailAuthSubmit(e) {
+      e.preventDefault();
+      const mode = document.getElementById("auth-mode").value;
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const displayName = document.getElementById("auth-display-name").value.trim();
+
+      if (!firebase.apps.length) {
+        showToast("Firebase não inicializado. Verifique a configuração.", "error");
+        return;
+      }
+
+      try {
+        let userCredential;
+        if (mode === "register") {
+          userCredential = await firebase.auth().createUserWithEmailAndPassword(email, password);
+          if (displayName && userCredential.user) {
+            await userCredential.user.updateProfile({ displayName });
+          }
+          showToast("Conta criada com sucesso! Seus dados já estão sincronizados.", "success");
+        } else {
+          userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
+          showToast(`Bem-vindo(a), ${userCredential.user.displayName || email}!`, "success");
+        }
+
+        appState.user = firebase.auth().currentUser || userCredential.user;
+        document.getElementById("email-auth-form").reset();
+        closeAuthModal();
+        renderAuthUI();
+        loadAllData();
+      } catch (err) {
+        const errorMap = {
+          "auth/email-already-in-use": "Este e-mail já está cadastrado. Use a aba 'Entrar'.",
+          "auth/invalid-email": "Formato de e-mail inválido.",
+          "auth/weak-password": "A senha deve ter pelo menos 6 caracteres.",
+          "auth/user-not-found": "Usuário não encontrado. Clique em 'Criar Conta' para cadastrar.",
+          "auth/wrong-password": "Senha incorreta. Tente novamente.",
+          "auth/invalid-credential": "E-mail ou senha inválidos. Verifique os dados ou crie sua conta.",
+          "auth/operation-not-allowed": "Ative o provedor 'E-mail/senha' no painel Authentication > Sign-in method do Firebase."
+        };
+        showToast(errorMap[err.code] || ("Erro de autenticação: " + err.message), "error");
+      }
+    }
+
+    async function logoutUser() {
       try {
         if (firebase.apps.length && firebase.auth().currentUser) {
           await firebase.auth().signOut();
@@ -1630,43 +1698,35 @@
       appState.user = null;
       renderAuthUI();
       loadAllData();
-      showToast("Você saiu da conta Google.", "info");
+      showToast("Você saiu da sua conta.", "info");
     }
 
     function renderAuthUI() {
       const container = document.getElementById("auth-container");
       if (appState.user) {
-        const name = appState.user.displayName || "Usuário Google";
         const email = appState.user.email || "";
-        const photoURL = appState.user.photoURL || "";
+        const name = appState.user.displayName || email.split("@")[0] || "Usuário";
         const initial = name.charAt(0).toUpperCase();
-        const avatarHtml = photoURL
-          ? `<img src="${escapeHtmlAttr(photoURL)}" alt="${escapeHtmlAttr(name)}" onerror="this.style.display='none'" class="w-6 h-6 rounded-lg object-cover shrink-0" />`
-          : `<div class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${initial}</div>`;
 
         container.innerHTML = `
           <div class="inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800" title="${escapeHtmlAttr(email)}">
-            ${avatarHtml}
-            <div class="flex flex-col text-left leading-tight max-w-[130px]">
+            <div class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${initial}</div>
+            <div class="flex flex-col text-left leading-tight max-w-[140px]">
               <span class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${escapeHtmlAttr(name)}</span>
               ${email ? `<span class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtmlAttr(email)}</span>` : ""}
             </div>
-            <button onclick="logoutGoogle()" class="text-[11px] text-rose-600 dark:text-rose-400 font-bold hover:underline ml-1" title="Sair da conta Google">Sair</button>
+            <button onclick="logoutUser()" class="text-[11px] text-rose-600 dark:text-rose-400 font-bold hover:underline ml-1" title="Sair da conta">Sair</button>
           </div>
         `;
       } else {
         container.innerHTML = `
-          <button onclick="loginWithGoogle()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white border border-slate-300 dark:border-slate-600 shadow-sm transition">
-            <svg class="w-4 h-4" viewBox="0 0 24 24">
-              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
-              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
-              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
-            </svg>
-            <span>Entrar com Google</span>
+          <button onclick="openAuthModal('login')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>Entrar (E-mail e Senha)</span>
           </button>
         `;
       }
+      lucide.createIcons();
     }
 
     /**
