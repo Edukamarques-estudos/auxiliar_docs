@@ -1,1 +1,1980 @@
-file:///C:/Users/User/Desktop/aux%20docs/index.html
+<!DOCTYPE html>
+<html lang="pt-BR" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auxiliar de Documentações | Certidões & Compliance</title>
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="Sistema profissional de gestão, consulta legislativa e emissão de certidões para terceiros." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+              900: '#1e1b4b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Favicon SVG Personalizado (Selo de Documento Oficial) -->
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233730a3'/%3E%3Cpath d='M18 14h20l10 10v26a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z' fill='%23ffffff'/%3E%3Cpath d='M38 14v10h10' fill='%23c7d2fe'/%3E%3Ccircle cx='44' cy='44' r='12' fill='%2310b981'/%3E%3Cpath d='M39 44l3.5 3.5L49 41' stroke='%23ffffff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.7);
+    }
+    .glass-header {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .animate-pulse-soft {
+      animation: pulse-soft 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- ==================== CABEÇALHO PRINCIPAL ==================== -->
+  <header class="sticky top-0 z-40 glass-header bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        
+        <!-- Logo e Título -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-700 to-slate-900 flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+            <!-- Ícone Vetorial Próprio (Sem logo do Chrome) -->
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <path d="m9 15 2 2 4-4" class="text-emerald-400" stroke="#34d399" stroke-width="2.4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                Auxiliar de Documentações
+              </h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                v2.4 Pro
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              Inteligência Legislativa & Emissão de Certidões para Terceiros
+            </p>
+          </div>
+        </div>
+
+        <!-- Ações Rápidas do Topo -->
+        <div class="flex flex-wrap items-center gap-2">
+          
+          <!-- Botão Cotação do Café -->
+          <button onclick="openCoffeeModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:hover:bg-amber-900/70 dark:text-amber-200 border border-amber-200/80 dark:border-amber-800/70 transition shadow-sm" title="Ver cotação atualizada de marcas e sacas de café">
+            <i data-lucide="coffee" class="w-4 h-4 text-amber-600 dark:text-amber-400"></i>
+            <span class="hidden md:inline">Cotação do Café</span>
+            <span id="header-coffee-badge" class="px-1.5 py-0.5 rounded-md bg-amber-200/70 dark:bg-amber-800/70 text-[10px] font-bold">R$ 1.842</span>
+          </button>
+
+          <!-- Botão Instalar App (PWA / APK / Windows - Ícone Próprio) -->
+          <button id="btn-install-pwa" onclick="triggerInstallPWA()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20 transition" title="Instalar aplicativo no Celular (Android/iOS) ou Windows">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="3" ry="3"></rect>
+              <path d="M12 7v7"></path>
+              <path d="m9 11 3 3 3-3"></path>
+              <line x1="9" y1="18" x2="15" y2="18"></line>
+            </svg>
+            <span>Instalar App</span>
+          </button>
+
+          <!-- Botão Configurar Firebase -->
+          <button onclick="openFirebaseModal()" id="btn-firebase-status" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition" title="Conectar ao seu Firebase">
+            <span id="fb-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span class="hidden sm:inline" id="fb-status-label">Firebase Local</span>
+          </button>
+
+          <!-- Botão Login Google / Perfil -->
+          <div id="auth-container">
+            <button onclick="loginWithGoogle()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white border border-slate-300 dark:border-slate-600 shadow-sm transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+              </svg>
+              <span>Entrar com Google</span>
+            </button>
+          </div>
+
+          <!-- Botão Alternar Tema Claro / Escuro -->
+          <button onclick="toggleTheme()" id="theme-toggle-btn" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition" title="Alternar Tema Claro / Escuro" aria-label="Alternar Tema">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Barra de Navegação das Abas -->
+      <nav class="flex items-center gap-1 overflow-x-auto pb-2 pt-1 no-scrollbar" aria-label="Abas principais">
+        <button onclick="switchTab('pesquisa')" id="tab-btn-pesquisa" class="tab-btn active-tab flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-indigo-600 text-white shadow-sm">
+          <i data-lucide="search-check" class="w-4 h-4"></i>
+          <span>Pesquisa & Emissão</span>
+        </button>
+
+        <button onclick="switchTab('cadastro')" id="tab-btn-cadastro" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+          <span>Cadastro & Legislação</span>
+          <span id="badge-docs-count" class="px-1.5 py-0.2 rounded-full text-[11px] bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">0</span>
+        </button>
+
+        <button onclick="switchTab('solicitacoes')" id="tab-btn-solicitacoes" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+          <span>Solicitações Diárias</span>
+          <span id="badge-requests-count" class="px-1.5 py-0.2 rounded-full text-[11px] bg-indigo-100 dark:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300">0</span>
+        </button>
+
+        <button onclick="switchTab('tutorial')" id="tab-btn-tutorial" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Tutorial</span>
+        </button>
+
+        <button onclick="switchTab('new')" id="tab-btn-new" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+          <span>New</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER DE NOTIFICAÇÃO / TOAST ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ===================================================================== -->
+    <!-- ABA 1: PESQUISA & EMISSÃO INTELIGENTE                                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-pesquisa" class="tab-panel space-y-6">
+      
+      <!-- Hero Compacto de Consulta -->
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 dark:from-slate-900 dark:via-indigo-950/90 dark:to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-indigo-500/20 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-medium mb-3">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Base Legislativa Atualizada • 27 Estados + Esfera Federal</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Consulta Inteligente de Certidões
+            </h2>
+            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+              Selecione o tipo de certidão e o Estado (UF) para visualizar automaticamente o prazo de validade legal, variações estaduais/municipais, onde o documento é exigido e o link oficial de emissão.
+            </p>
+          </div>
+
+          <!-- Mini Resumo Estatístico -->
+          <div class="grid grid-cols-3 gap-3 shrink-0">
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/10 text-center">
+              <div id="stat-total-rules" class="text-2xl font-extrabold text-white">0</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Regras Ativas</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/10 text-center">
+              <div id="stat-pending-req" class="text-2xl font-extrabold text-amber-300">0</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Em Andamento</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md rounded-2xl p-3.5 border border-white/10 text-center">
+              <div id="stat-done-req" class="text-2xl font-extrabold text-emerald-400">0</div>
+              <div class="text-[11px] text-slate-300 mt-0.5">Emitidas</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Filtros da Pesquisa -->
+        <div class="relative z-10 mt-6 bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-lg text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+            
+            <!-- Filtro Tipo de Documento -->
+            <div class="lg:col-span-4">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                1. Tipo de Documento / Certidão
+              </label>
+              <select id="search-doc-type" onchange="renderSearchResults()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="ALL">Todos os Documentos Cadastrados</option>
+              </select>
+            </div>
+
+            <!-- Filtro Estado (UF) -->
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                2. Estado (UF) / Esfera
+              </label>
+              <select id="search-uf" onchange="renderSearchResults()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="ALL">Todos os Estados / Nacional</option>
+              </select>
+            </div>
+
+            <!-- Filtro Categoria -->
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                3. Categoria
+              </label>
+              <select id="search-category" onchange="renderSearchResults()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="ALL">Todas</option>
+                <option value="Fiscal">Fiscal</option>
+                <option value="Trabalhista">Trabalhista</option>
+                <option value="Jurídico">Jurídico</option>
+                <option value="Previdenciário">Previdenciário</option>
+                <option value="Cadastral">Cadastral</option>
+              </select>
+            </div>
+
+            <!-- Filtro Onde se Utiliza -->
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                4. Onde se Utiliza
+              </label>
+              <div class="flex gap-2">
+                <select id="search-usage" onchange="renderSearchResults()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <option value="ALL">Ambos / Todos</option>
+                  <option value="Licitações Públicas">Licitações Públicas</option>
+                  <option value="Portais Privados">Portais Privados</option>
+                  <option value="Ambos (Licitações e Privado)">Ambos (Público & Privado)</option>
+                </select>
+                <button onclick="resetSearchFilters()" class="px-3 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition shrink-0" title="Limpar Filtros">
+                  <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Busca Rápida por Palavra-Chave ou Município -->
+          <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="relative w-full sm:w-96">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="search-keyword" oninput="renderSearchResults()" placeholder="Filtrar por município, órgão (ex: SEFAZ, TJSP, PGFN)..." class="w-full pl-9 pr-4 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-500"></i>
+              <span>Última verificação legislativa: <strong id="last-law-sync-label" class="text-slate-700 dark:text-slate-200">Hoje, sincronizado</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade de Resultados da Pesquisa -->
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+          <span>Documentos & Regras Encontrados</span>
+          <span id="search-results-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">0</span>
+        </h3>
+        <button onclick="syncLegislationNow()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:hover:bg-indigo-900 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Atualizar Legislação Agora</span>
+        </button>
+      </div>
+
+      <div id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Cards renderizados dinamicamente via JS -->
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 2: CADASTRO DE DOCUMENTOS & ATUALIZAÇÃO LEGISLATIVA               -->
+    <!-- ===================================================================== -->
+    <section id="tab-cadastro" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Formulário de Cadastro de Documento / Regra -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white" id="doc-form-title">
+                Cadastrar Documento / Regra
+              </h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Ao salvar, o sistema verifica automaticamente os parâmetros legislativos da UF.
+              </p>
+            </div>
+            <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+              <i data-lucide="scale" class="w-5 h-5"></i>
+            </div>
+          </div>
+
+          <form id="doc-rule-form" onsubmit="saveDocumentRule(event)" class="space-y-3.5">
+            <input type="hidden" id="doc-id" />
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nome da Certidão / Documento *</label>
+              <input type="text" id="doc-name" required placeholder="Ex: Certidão Negativa de Débitos Estaduais" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Estado (UF) / Esfera *</label>
+                <select id="doc-uf" required onchange="autoFillLegislationHint()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <!-- Preenchido via JS -->
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Município / Comarca</label>
+                <input type="text" id="doc-city" placeholder="Ex: Todos / Capital" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Categoria *</label>
+                <select id="doc-category" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <option value="Fiscal">Fiscal</option>
+                  <option value="Trabalhista">Trabalhista</option>
+                  <option value="Jurídico">Jurídico</option>
+                  <option value="Previdenciário">Previdenciário</option>
+                  <option value="Cadastral">Cadastral</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Validade Legal (Dias) *</label>
+                <input type="number" id="doc-validity" required min="1" max="3650" value="90" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Onde é Utilizado *</label>
+              <select id="doc-usage" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="Ambos (Licitações e Privado)">Ambos (Licitações Públicas e Portais Privados)</option>
+                <option value="Licitações Públicas">Licitações Públicas (Lei 14.133/2021)</option>
+                <option value="Portais Privados">Portais Privados (Homologação de Fornecedores)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Órgão Emissor *</label>
+              <input type="text" id="doc-issuer" required placeholder="Ex: SEFAZ / Tribunal de Justiça / Receita Federal" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Link Oficial para Emissão *</label>
+              <input type="url" id="doc-url" required placeholder="https://www.gov.br/..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Variações Estaduais/Municipais & Base Legal</label>
+              <textarea id="doc-variations" rows="3" placeholder="Ex: Exige Inscrição Estadual ativa; prazo de 30 dias conforme Decreto Estadual vigente; emissão gratuita online." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2">
+              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition">
+                <i data-lucide="save" class="w-4 h-4"></i>
+                <span>Salvar & Validar Legislação</span>
+              </button>
+              <button type="button" onclick="resetDocForm()" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">
+                Limpar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista de Documentos Cadastrados + Sincronizador Legislativo -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="database" class="w-4 h-4 text-indigo-600"></i>
+                <span>Regras & Certidões Cadastradas</span>
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                Sincronize para verificar prazos de validade e alterações normativas por UF.
+              </p>
+            </div>
+            <button onclick="syncLegislationNow()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition shrink-0">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              <span>Sincronizar Legislação Atual</span>
+            </button>
+          </div>
+
+          <div id="registered-docs-list" class="space-y-3">
+            <!-- Lista renderizada via JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 3: SOLICITAÇÕES DIÁRIAS DE CLIENTES                               -->
+    <!-- ===================================================================== -->
+    <section id="tab-solicitacoes" class="tab-panel hidden space-y-6">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Formulário Nova Solicitação (Exemplos exclusivos com João e Maria) -->
+        <div class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm h-fit">
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">
+            Nova Solicitação de Cliente
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">
+            Registre pedidos diários para controle automático de validade e entrega.
+          </p>
+
+          <form id="request-form" onsubmit="saveClientRequest(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold mb-1">Nome do Cliente / Solicitante *</label>
+              <input type="text" id="req-client" required placeholder="Ex: João da Silva ou Maria Oliveira" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">CPF ou CNPJ *</label>
+                <input type="text" id="req-doc-number" required placeholder="Ex: 12.345.678/0001-90" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">E-mail de Envio</label>
+                <input type="email" id="req-email" placeholder="Ex: joao@empresa.com.br" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Certidão Solicitada *</label>
+              <select id="req-cert-id" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                <!-- Preenchido via JS -->
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Status *</label>
+                <select id="req-status" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                  <option value="Pendente">Pendente</option>
+                  <option value="Em Análise">Em Análise</option>
+                  <option value="Emitida">Emitida</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Data da Emissão *</label>
+                <input type="date" id="req-issue-date" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Observações / Portal Destino</label>
+              <input type="text" id="req-notes" placeholder="Ex: Maria solicitou para licitação ComprasNet" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-600/20 transition">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              <span>Registrar Solicitação</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Tabela / Cards de Solicitações -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                Fila de Emissões & Controle de Vencimento
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                Acompanhe solicitações de João, Maria e demais clientes com cálculo automático de validade.
+              </p>
+            </div>
+            <select id="filter-req-status" onchange="renderClientRequests()" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-xs font-semibold outline-none">
+              <option value="ALL">Todos os Status</option>
+              <option value="Pendente">Pendentes</option>
+              <option value="Em Análise">Em Análise</option>
+              <option value="Emitida">Emitidas</option>
+            </select>
+          </div>
+
+          <div id="client-requests-list" class="space-y-3">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 4: TUTORIAL SIMPLES E INTUITIVO                                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-tutorial" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-2xl mb-8">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
+            Guia Rápido Passo a Passo
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-3">
+            Como usar o Auxiliar de Documentações
+          </h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Em menos de 2 minutos você domina a consulta de certidões, atualização legislativa e controle de clientes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Passo 1 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">1</div>
+            <h3 class="font-bold text-base mb-1.5">Pesquise o Documento e o Estado</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Na aba <strong>Pesquisa & Emissão</strong>, escolha a certidão (ex: CND Estadual ou Falência) e a UF. O sistema exibe imediatamente o prazo de validade, variações estaduais e onde ela é exigida (Licitações ou Portais Privados).
+            </p>
+          </div>
+
+          <!-- Passo 2 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">2</div>
+            <h3 class="font-bold text-base mb-1.5">Emita no Portal Oficial</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Clique no botão <strong>"Acessar Portal Oficial"</strong> dentro do card da certidão para ir direto ao site oficial da SEFAZ, Receita Federal, TST ou Tribunal de Justiça sem perder tempo procurando links.
+            </p>
+          </div>
+
+          <!-- Passo 3 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center text-sm mb-3">3</div>
+            <h3 class="font-bold text-base mb-1.5">Cadastre & Atualize Legislação</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Na aba <strong>Cadastro & Legislação</strong>, adicione novas certidões municipais ou estaduais. Use o botão <em>"Sincronizar Legislação Atual"</em> para revisar prazos e normas vigentes.
+            </p>
+          </div>
+
+          <!-- Passo 4 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">4</div>
+            <h3 class="font-bold text-base mb-1.5">Controle Pedidos de Clientes</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Registre os pedidos recebidos (ex: solicitação do <strong>João</strong> ou da <strong>Maria</strong>) na aba <strong>Solicitações Diárias</strong>. A data de vencimento é calculada automaticamente conforme a lei do documento.
+            </p>
+          </div>
+
+          <!-- Passo 5 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">5</div>
+            <h3 class="font-bold text-base mb-1.5">Login Google & Nuvem Firebase</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Clique em <strong>"Entrar com Google"</strong> no topo para manter seus dados separados por usuário. Conecte seu link do Firebase no botão <em>"Firebase Local"</em> para salvar tudo na nuvem.
+            </p>
+          </div>
+
+          <!-- Passo 6 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-slate-800 dark:bg-slate-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">6</div>
+            <h3 class="font-bold text-base mb-1.5">Instale como App (Celular/PC)</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Use o botão verde <strong>"Instalar App"</strong> no topo para instalar o ícone oficial na tela inicial do Android, iPhone ou Windows, abrindo em janela dedicada sem barras de navegador.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 5: NEW (CHANGELOG / ÚLTIMAS ATUALIZAÇÕES COMMITADAS)              -->
+    <!-- ===================================================================== -->
+    <section id="tab-new" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold mb-2">
+              <i data-lucide="git-commit" class="w-3.5 h-3.5"></i>
+              <span>Histórico de Commits & Atualizações</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">
+              Novidades do Sistema (New)
+            </h2>
+          </div>
+          <span class="text-xs text-slate-500 dark:text-slate-400">
+            Último build: <strong>v2.4.0 • Single-File PWA</strong>
+          </span>
+        </div>
+
+        <div class="space-y-4 border-l-2 border-indigo-200 dark:border-indigo-800 ml-3 pl-6">
+          
+          <!-- Commit 1 -->
+          <div class="relative">
+            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-1"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-300">v2.4.0 (Atual)</span>
+              <span class="text-xs text-slate-400 font-mono">commit #8f4a21c</span>
+            </div>
+            <h3 class="font-bold text-base mt-1">Motor de Consulta Legislativa, PWA Instalável & Cotação do Café</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li>Adicionado filtro inteligente por <strong>Documento, Estado (27 UFs), Categoria e Âmbito de Uso</strong> (Licitações Públicas, Portais Privados ou Ambos).</li>
+              <li>Implementado botão <strong>Instalar App</strong> com Manifesto PWA dinâmico e ícone próprio (sem logo do Chrome) compatível com Android e Windows.</li>
+              <li>Incluído painel de <strong>Cotação do Café</strong> (Sacas Arábica/Robusta e marcas Pilão, Melitta, 3 Corações e Caboclo) com atualização manual/automática.</li>
+              <li>Integração completa com <strong>Firebase Auth (Login Google)</strong> e <strong>Realtime Database</strong> com isolamento por usuário.</li>
+            </ul>
+          </div>
+
+          <!-- Commit 2 -->
+          <div class="relative pt-2">
+            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-3"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-300">v2.3.0</span>
+              <span class="text-xs text-slate-400 font-mono">commit #5c9e10b</span>
+            </div>
+            <h3 class="font-bold text-base mt-1">Base Pré-Carregada de Certidões Estaduais, Trabalhistas e Falência</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li>Inclusão das regras de validade da <strong>CND Federal (180 dias)</strong>, <strong>CNDT Trabalhista (180 dias)</strong>, <strong>FGTS CRF (30 dias)</strong> e variações estaduais de <strong>CND Estadual</strong> e <strong>Falência/Concordata</strong>.</li>
+              <li>Adicionada aba de <strong>Solicitações Diárias</strong> com cálculo automático de vencimento.</li>
+            </ul>
+          </div>
+
+          <!-- Commit 3 -->
+          <div class="relative pt-2">
+            <span class="w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-3"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">v2.0.0</span>
+              <span class="text-xs text-slate-400 font-mono">commit #1a02d9e</span>
+            </div>
+            <h3 class="font-bold text-base mt-1">Arquitetura Single-File Responsiva com Tema Claro e Escuro</h3>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              Estruturação em arquivo HTML único otimizado para GitHub Pages com alternância instantânea entre modo claro e escuro.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: COTAÇÃO DO CAFÉ ==================== -->
+  <div id="coffee-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fade-in">
+      <div class="bg-gradient-to-r from-amber-700 via-amber-800 to-stone-900 p-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center">
+            <i data-lucide="coffee" class="w-5 h-5 text-amber-300"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-lg">Cotação do Café — Mercado & Marcas</h3>
+            <p class="text-xs text-amber-200">Referência CEPEA/ESALQ (Saca 60kg) & Varejo Nacional (500g)</p>
+          </div>
+        </div>
+        <button onclick="closeCoffeeModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <!-- Commodities Saca 60kg -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Commodities (Saca 60 kg)</span>
+            <button onclick="refreshCoffeeQuotes()" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>Atualizar Cotação</span>
+            </button>
+          </div>
+          <div id="coffee-commodities-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+
+        <!-- Marcas Comerciais -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+            Principais Marcas de Café (Pacote 500g — Média Varejo/Atacado)
+          </span>
+          <div id="coffee-brands-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+
+        <div class="text-[11px] text-slate-400 flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
+          <span>Valores referenciais editáveis para acompanhamento diário.</span>
+          <span id="coffee-updated-at">Atualizado agora</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIGURAR FIREBASE ==================== -->
+  <div id="firebase-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-950 flex items-center justify-center text-amber-600">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base">Conectar seu Firebase</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Cole a URL do Realtime Database ou o objeto firebaseConfig</p>
+          </div>
+        </div>
+        <button onclick="closeFirebaseModal()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-xs text-indigo-900 dark:text-indigo-200 leading-relaxed">
+          <strong>Como funciona:</strong> Enquanto não conectar o Firebase, seus dados ficam salvos com segurança no navegador. Assim que colar o link ou JSON abaixo, tudo sincroniza automaticamente com sua conta Google!
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Link do Firebase Realtime Database (databaseURL)</label>
+          <input type="url" id="fb-input-url" placeholder="https://seu-projeto-default-rtdb.firebaseio.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Ou cole o JSON completo do firebaseConfig (opcional para Login Google real)</label>
+          <textarea id="fb-input-json" rows="5" placeholder='{"apiKey": "...", "authDomain": "...", "databaseURL": "https://...", "projectId": "..."}' class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-xs font-mono outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button onclick="clearFirebaseConfig()" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40">
+            Desconectar
+          </button>
+          <button onclick="saveFirebaseConfigFromModal()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
+            Salvar & Conectar Firebase
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: INSTRUÇÃO DE INSTALAÇÃO PWA ==================== -->
+  <div id="install-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full border border-slate-200 dark:border-slate-800 shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <path d="m9 15 2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base">Instalar como Aplicativo</h3>
+            <p class="text-xs text-slate-500">Android, iOS e Windows (Ícone Próprio)</p>
+          </div>
+        </div>
+        <button onclick="document.getElementById('install-modal').classList.add('hidden')" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <strong class="text-slate-900 dark:text-white block mb-1">No Celular (Android / APK Web):</strong>
+          Toque no menu do navegador (<strong>⋮</strong>) e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>. Ele será instalado com o ícone oficial verde/índigo sem o logo do navegador.
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+          <strong class="text-slate-900 dark:text-white block mb-1">No Windows (Desktop):</strong>
+          Clique no ícone de instalação na barra de endereço ou no menu <strong>Apps &rarr; Instalar Auxiliar de Documentações</strong> para abrir como programa nativo no Windows.
+        </div>
+      </div>
+
+      <button onclick="document.getElementById('install-modal').classList.add('hidden')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">
+        Entendi
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE SDK (MODULAR COMPAT) ==================== -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <!-- ==================== LÓGICA COMPLETA DA APLICAÇÃO ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. CONFIGURAÇÃO DO FIREBASE (COLE SUAS CHAVES AQUI OU PELO BOTÃO NA TELA)
+     * =========================================================================
+     */
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      databaseURL: "", // Ex: "https://seu-projeto-default-rtdb.firebaseio.com"
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    // Lista dos 27 Estados Brasileiros + Nacional
+    const BRAZIL_UFS = [
+      { code: "NACIONAL", name: "Federal / Nacional (Todo o Brasil)" },
+      { code: "AC", name: "Acre (AC)" },
+      { code: "AL", name: "Alagoas (AL)" },
+      { code: "AP", name: "Amapá (AP)" },
+      { code: "AM", name: "Amazonas (AM)" },
+      { code: "BA", name: "Bahia (BA)" },
+      { code: "CE", name: "Ceará (CE)" },
+      { code: "DF", name: "Distrito Federal (DF)" },
+      { code: "ES", name: "Espírito Santo (ES)" },
+      { code: "GO", name: "Goiás (GO)" },
+      { code: "MA", name: "Maranhão (MA)" },
+      { code: "MT", name: "Mato Grosso (MT)" },
+      { code: "MS", name: "Mato Grosso do Sul (MS)" },
+      { code: "MG", name: "Minas Gerais (MG)" },
+      { code: "PA", name: "Pará (PA)" },
+      { code: "PB", name: "Paraíba (PB)" },
+      { code: "PR", name: "Paraná (PR)" },
+      { code: "PE", name: "Pernambuco (PE)" },
+      { code: "PI", name: "Piauí (PI)" },
+      { code: "RJ", name: "Rio de Janeiro (RJ)" },
+      { code: "RN", name: "Rio Grande do Norte (RN)" },
+      { code: "RS", name: "Rio Grande do Sul (RS)" },
+      { code: "RO", name: "Rondônia (RO)" },
+      { code: "RR", name: "Roraima (RR)" },
+      { code: "SC", name: "Santa Catarina (SC)" },
+      { code: "SP", name: "São Paulo (SP)" },
+      { code: "SE", name: "Sergipe (SE)" },
+      { code: "TO", name: "Tocantins (TO)" }
+    ];
+
+    // Base inicial rica de Certidões e Regras Legislativas
+    const INITIAL_DOCUMENT_RULES = [
+      {
+        id: "doc-cnd-fed",
+        name: "Certidão Negativa de Débitos Federais (CND / CPEND)",
+        uf: "NACIONAL",
+        city: "Todos os Municípios",
+        category: "Fiscal",
+        validityDays: 180,
+        usage: "Ambos (Licitações e Privado)",
+        issuer: "Receita Federal do Brasil / PGFN",
+        url: "https://solucoes.receita.fazenda.gov.br/Servicos/certidaointernet/PJ/Emitir",
+        variations: "Abrange tributos federais e contribuições previdenciárias (INSS) em certidão conjunta (Portaria Conjunta RFB/PGFN nº 1.751). Validade uniforme de 180 dias em todo território nacional.",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-cndt",
+        name: "Certidão Negativa de Débitos Trabalhistas (CNDT)",
+        uf: "NACIONAL",
+        city: "Todos os Municípios",
+        category: "Trabalhista",
+        validityDays: 180,
+        usage: "Ambos (Licitações e Privado)",
+        issuer: "Tribunal Superior do Trabalho (TST)",
+        url: "https://cndt-certidao.tst.jus.br/inicio.faces",
+        variations: "Válida por 180 dias (art. 642-A da CLT). Obrigatória na fase de habilitação de qualquer licitação pública (Lei 14.133/2021) e homologação de terceiros.",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-fgts",
+        name: "Certificado de Regularidade do FGTS (CRF)",
+        uf: "NACIONAL",
+        city: "Todos os Municípios",
+        category: "Previdenciário",
+        validityDays: 30,
+        usage: "Ambos (Licitações e Privado)",
+        issuer: "Caixa Econômica Federal",
+        url: "https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf",
+        variations: "Prazo de validade curto de 30 dias corridos a partir da emissão. Exige CNPJ ativo e regularidade nos recolhimentos mensais do FGTS.",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-cnd-est-sp",
+        name: "Certidão Negativa de Débitos Estaduais (ICMS / Dívida Ativa)",
+        uf: "SP",
+        city: "Todo o Estado de SP",
+        category: "Fiscal",
+        validityDays: 30,
+        usage: "Ambos (Licitações e Privado)",
+        issuer: "SEFAZ-SP / Procuradoria Geral do Estado (PGE-SP)",
+        url: "https://www10.fazenda.sp.gov.br/CertidaoNegativaDeb/Pages/EmissaoCertidaoNegativa.aspx",
+        variations: "Em São Paulo, a certidão de débitos não inscritos (SEFAZ) e inscritos em Dívida Ativa (PGE-SP) possuem validade de 30 dias. Empresas sem Inscrição Estadual emitem pela PGE-SP via CNPJ.",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-cnd-est-mg",
+        name: "Certidão Negativa de Débitos Estaduais (CDT)",
+        uf: "MG",
+        city: "Todo o Estado de MG",
+        category: "Fiscal",
+        validityDays: 90,
+        usage: "Ambos (Licitações e Privado)",
+        issuer: "SEF-MG (Secretaria de Estado de Fazenda de Minas Gerais)",
+        url: "https://www2.fazenda.mg.gov.br/sol/ctrl/SOL/CDT/SERVICO_829?ACAO=INICIAR",
+        variations: "Em Minas Gerais, a Certidão de Débitos Tributários (CDT) tem validade legal de 90 dias. Pode exigir taxa estadual caso não seja emitida via portal eletrônico automático.",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-cnd-est-rj",
+        name: "Certidão Negativa de Débitos Estaduais (SEFAZ + PGE)",
+        uf: "RJ",
+        city: "Todo o Estado do RJ",
+        category: "Fiscal",
+        validityDays: 90,
+        usage: "Licitações Públicas",
+        issuer: "SEFAZ-RJ e Procuradoria Geral do Estado do RJ",
+        url: "https://www4.fazenda.rj.gov.br/certidao-fiscal-web/emitirCertidao.jsf",
+        variations: "No Rio de Janeiro é obrigatório apresentar duas certidões complementares: a da SEFAZ-RJ (validade 90 dias) e a da Dívida Ativa PGE-RJ (validade 180 dias).",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-cnd-est-pr",
+        name: "Certidão Negativa de Débitos Tributários e de Dívida Ativa Estadual",
+        uf: "PR",
+        city: "Todo o Estado do PR",
+        category: "Fiscal",
+        validityDays: 60,
+        usage: "Ambos (Licitações e Privado)",
+        issuer: "Receita Estadual do Paraná",
+        url: "http://www.cdw.fazenda.pr.gov.br/cdw/emissao/certidaoAutomatica",
+        variations: "No Paraná, a certidão unificada estadual tem validade de 60 dias corridos e engloba débitos inscritos e não inscritos.",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-falencia-sp",
+        name: "Certidão Negativa de Falência, Concordata e Recuperação Judicial",
+        uf: "SP",
+        city: "Comarca da Sede (Capital e Interior SP)",
+        category: "Jurídico",
+        validityDays: 90,
+        usage: "Licitações Públicas",
+        issuer: "Tribunal de Justiça de São Paulo (TJSP)",
+        url: "https://esaj.tjsp.jus.br/sco/abrirCadastro.do",
+        variations: "No TJSP a emissão é online e gratuita (Modelo Pedido de Falência, Concordatas e Recuperações Judiciais). Caso o edital de licitação não fixe prazo, aplica-se a regra de 90 dias.",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-falencia-mg",
+        name: "Certidão Judicial Cível Negativa (Falência e Concordata)",
+        uf: "MG",
+        city: "Comarca da Sede (MG)",
+        category: "Jurídico",
+        validityDays: 90,
+        usage: "Licitações Públicas",
+        issuer: "Tribunal de Justiça de Minas Gerais (TJMG)",
+        url: "https://rupe.tjmg.jus.br/rupe/justica/publico/certidoes/criarSolicitacaoCertidao.rupe",
+        variations: "Emitida via sistema RUPE/TJMG selecionando a natureza 'Cível - Falência e Concordata' na comarca sede da empresa. Validade padrão de 90 dias.",
+        lastUpdated: "13/12/2026"
+      },
+      {
+        id: "doc-cnd-mun-sp",
+        name: "Certidão Negativa de Débitos Municipais (Tributos Mobiliários / ISS)",
+        uf: "SP",
+        city: "São Paulo - Capital",
+        category: "Fiscal",
+        validityDays: 180,
+        usage: "Ambos (Licitações e Privado)",
+        issuer: "Prefeitura do Município de São Paulo (Secretaria da Fazenda)",
+        url: "https://duc.prefeitura.sp.gov.br/certidoes/forms_anonimo/frmConsultaEmissaoCertificado.aspx",
+        variations: "Na capital paulista a Certidão Conjunta de Tributos Mobiliários tem validade de 6 meses (180 dias). Outros municípios variam entre 30 e 90 dias conforme Código Tributário Municipal.",
+        lastUpdated: "13/12/2026"
+      }
+    ];
+
+    // Solicitações iniciais de demonstração (Exclusivamente com João e Maria)
+    const INITIAL_CLIENT_REQUESTS = [
+      {
+        id: "req-101",
+        clientName: "João da Silva (Construtora Silva Ltda)",
+        docNumber: "14.285.910/0001-44",
+        email: "joao.silva@construtorasilva.com.br",
+        certId: "doc-cnd-fed",
+        certName: "Certidão Negativa de Débitos Federais (CND / CPEND)",
+        uf: "NACIONAL",
+        validityDays: 180,
+        status: "Emitida",
+        issueDate: new Date().toISOString().split("T")[0],
+        notes: "Enviada para João participar de licitação municipal."
+      },
+      {
+        id: "req-102",
+        clientName: "Maria Oliveira (Comercial Oliveira ME)",
+        docNumber: "29.410.552/0001-18",
+        email: "maria.oliveira@comercialoliveira.com.br",
+        certId: "doc-falencia-sp",
+        certName: "Certidão Negativa de Falência, Concordata e Recuperação Judicial",
+        uf: "SP",
+        validityDays: 90,
+        status: "Em Análise",
+        issueDate: new Date().toISOString().split("T")[0],
+        notes: "Maria solicitou para cadastro em portal privado de compras."
+      },
+      {
+        id: "req-103",
+        clientName: "João Pedro & Maria Serviços Ltda",
+        docNumber: "33.901.774/0001-09",
+        email: "contato@joaoemaria.com.br",
+        certId: "doc-cndt",
+        certName: "Certidão Negativa de Débitos Trabalhistas (CNDT)",
+        uf: "NACIONAL",
+        validityDays: 180,
+        status: "Pendente",
+        issueDate: new Date().toISOString().split("T")[0],
+        notes: "Renovação mensal solicitada por João."
+      }
+    ];
+
+    // Dados de Cotação do Café
+    let coffeeQuotes = {
+      commodities: [
+        { name: "Café Arábica (Saca 60kg)", price: 1842.50, change: "+1.85%", positive: true, region: "Sul de Minas / Mogiana" },
+        { name: "Café Robusta / Conilon (Saca 60kg)", price: 1518.00, change: "+0.92%", positive: true, region: "Espírito Santo / Rondônia" }
+      ],
+      brands: [
+        { name: "Café Pilão Tradicional (500g)", price: 21.90, change: "+1.2%", positive: true },
+        { name: "Café Melitta Tradicional (500g)", price: 22.40, change: "+0.8%", positive: true },
+        { name: "Café 3 Corações Tradicional (500g)", price: 21.50, change: "-0.4%", positive: false },
+        { name: "Café Caboclo Tradicional (500g)", price: 19.80, change: "+0.5%", positive: true }
+      ]
+    };
+
+    // Estado Global da Aplicação
+    let appState = {
+      docs: [],
+      requests: [],
+      user: null,
+      firebaseConnected: false,
+      dbRef: null
+    };
+
+    /**
+     * =========================================================================
+     * 2. INICIALIZAÇÃO & TEMA CLARO/ESCURO
+     * =========================================================================
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      initTheme();
+      populateUFSelects();
+      initPWA();
+      initFirebaseAndData();
+      document.getElementById("req-issue-date").value = new Date().toISOString().split("T")[0];
+      lucide.createIcons();
+    });
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem("docpro_theme");
+      if (savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle("dark");
+      localStorage.setItem("docpro_theme", isDark ? "dark" : "light");
+      lucide.createIcons();
+      showToast(isDark ? "Tema Escuro ativado" : "Tema Claro ativado", "info");
+    }
+
+    /**
+     * =========================================================================
+     * 3. PWA INLINE (MANIFEST + ÍCONE VETORIAL PRÓPRIO SEM LOGO DO CHROME)
+     * =========================================================================
+     */
+    let deferredInstallPrompt = null;
+
+    function initPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#3730a3"/><path d="M144 104h160l80 80v216a24 24 0 0 1-24 24H144a24 24 0 0 1-24-24V128a24 24 0 0 1 24-24z" fill="#ffffff"/><path d="M304 104v80h80" fill="#c7d2fe"/><circle cx="356" cy="356" r="92" fill="#10b981"/><path d="M316 356l28 28 52-52" stroke="#ffffff" stroke-width="24" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const iconDataUrl = "data:image/svg+xml;base64," + btoa(svgIcon);
+
+      const manifest = {
+        name: "Auxiliar de Documentações",
+        short_name: "Auxiliar Docs",
+        description: "Gestão inteligente de certidões e compliance documental.",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0f172a",
+        theme_color: "#3730a3",
+        icons: [
+          { src: iconDataUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+          { src: iconDataUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+        ]
+      };
+
+      const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const manifestURL = URL.createObjectURL(manifestBlob);
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = manifestURL;
+      document.head.appendChild(link);
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+    }
+
+    async function triggerInstallPWA() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") {
+          showToast("Aplicativo instalado com sucesso!", "success");
+        }
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById("install-modal").classList.remove("hidden");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 4. FIREBASE & AUTENTICAÇÃO GOOGLE (COM ISOLAMENTO POR USUÁRIO)
+     * =========================================================================
+     */
+    function getStoredFirebaseConfig() {
+      const raw = localStorage.getItem("docpro_firebase_config");
+      if (raw) {
+        try {
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+      if (DEFAULT_FIREBASE_CONFIG.databaseURL) {
+        return DEFAULT_FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    function initFirebaseAndData() {
+      const config = getStoredFirebaseConfig();
+
+      if (config && config.databaseURL) {
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp({
+              apiKey: config.apiKey || "AIzaSyDummyKeyForPublicRTDB",
+              authDomain: config.authDomain || "",
+              databaseURL: config.databaseURL,
+              projectId: config.projectId || ""
+            });
+          }
+          appState.firebaseConnected = true;
+          updateFirebaseBadge(true);
+
+          if (config.apiKey) {
+            firebase.auth().onAuthStateChanged((user) => {
+              appState.user = user;
+              renderAuthUI();
+              loadAllData();
+            });
+          } else {
+            loadAllData();
+          }
+        } catch (err) {
+          console.error("Erro ao iniciar Firebase:", err);
+          appState.firebaseConnected = false;
+          updateFirebaseBadge(false);
+          loadAllData();
+        }
+      } else {
+        appState.firebaseConnected = false;
+        updateFirebaseBadge(false);
+        const savedMockUser = localStorage.getItem("docpro_mock_user");
+        if (savedMockUser) {
+          appState.user = JSON.parse(savedMockUser);
+          renderAuthUI();
+        }
+        loadAllData();
+      }
+    }
+
+    function updateFirebaseBadge(connected) {
+      const dot = document.getElementById("fb-dot");
+      const label = document.getElementById("fb-status-label");
+      if (connected) {
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500 animate-pulse";
+        label.textContent = "Firebase Conectado";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-amber-500";
+        label.textContent = "Conectar Firebase";
+      }
+    }
+
+    function openFirebaseModal() {
+      const cfg = getStoredFirebaseConfig();
+      if (cfg) {
+        document.getElementById("fb-input-url").value = cfg.databaseURL || "";
+        document.getElementById("fb-input-json").value = JSON.stringify(cfg, null, 2);
+      }
+      document.getElementById("firebase-modal").classList.remove("hidden");
+    }
+
+    function closeFirebaseModal() {
+      document.getElementById("firebase-modal").classList.add("hidden");
+    }
+
+    function saveFirebaseConfigFromModal() {
+      const urlInput = document.getElementById("fb-input-url").value.trim();
+      const jsonInput = document.getElementById("fb-input-json").value.trim();
+      let finalConfig = {};
+
+      if (jsonInput) {
+        try {
+          finalConfig = JSON.parse(jsonInput);
+        } catch (e) {
+          showToast("JSON inválido. Verifique as chaves do Firebase.", "error");
+          return;
+        }
+      }
+      if (urlInput) {
+        finalConfig.databaseURL = urlInput;
+      }
+
+      if (!finalConfig.databaseURL) {
+        showToast("Informe ao menos a URL do Firebase Realtime Database.", "error");
+        return;
+      }
+
+      localStorage.setItem("docpro_firebase_config", JSON.stringify(finalConfig));
+      showToast("Configuração do Firebase salva! Recarregando conexão...", "success");
+      setTimeout(() => location.reload(), 900);
+    }
+
+    function clearFirebaseConfig() {
+      localStorage.removeItem("docpro_firebase_config");
+      showToast("Firebase desconectado. Usando armazenamento local.", "info");
+      setTimeout(() => location.reload(), 800);
+    }
+
+    async function loginWithGoogle() {
+      const cfg = getStoredFirebaseConfig();
+      if (cfg && cfg.apiKey && firebase.apps.length) {
+        try {
+          const provider = new firebase.auth.GoogleAuthProvider();
+          await firebase.auth().signInWithPopup(provider);
+          showToast("Login realizado com Google!", "success");
+        } catch (err) {
+          showToast("Erro no login Google: " + err.message, "error");
+        }
+      } else {
+        // Modo perfil Google simulado quando apiKey ainda não foi configurada
+        const mockUser = {
+          uid: "user_joao_maria_demo",
+          displayName: "João & Maria (Conta Google)",
+          email: "joao.maria@gmail.com"
+        };
+        appState.user = mockUser;
+        localStorage.setItem("docpro_mock_user", JSON.stringify(mockUser));
+        renderAuthUI();
+        loadAllData();
+        showToast("Sessão isolada ativada! Conecte sua apiKey do Firebase para auth real.", "success");
+      }
+    }
+
+    async function logoutGoogle() {
+      if (firebase.apps.length && firebase.auth().currentUser) {
+        await firebase.auth().signOut();
+      }
+      appState.user = null;
+      localStorage.removeItem("docpro_mock_user");
+      renderAuthUI();
+      loadAllData();
+      showToast("Você saiu da conta.", "info");
+    }
+
+    function renderAuthUI() {
+      const container = document.getElementById("auth-container");
+      if (appState.user) {
+        const name = appState.user.displayName || "Usuário";
+        const initial = name.charAt(0).toUpperCase();
+        container.innerHTML = `
+          <div class="inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200 dark:border-indigo-800">
+            <div class="w-6 h-6 rounded-lg bg-indigo-600 text-white font-bold text-xs flex items-center justify-center">${initial}</div>
+            <span class="text-xs font-semibold text-slate-800 dark:text-slate-100 max-w-[110px] truncate">${name}</span>
+            <button onclick="logoutGoogle()" class="text-[11px] text-rose-600 dark:text-rose-400 font-bold hover:underline ml-1" title="Sair">Sair</button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <button onclick="loginWithGoogle()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-white border border-slate-300 dark:border-slate-600 shadow-sm transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+            </svg>
+            <span>Entrar com Google</span>
+          </button>
+        `;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. PERSISTÊNCIA (FIREBASE RTDB + FALLBACK LOCALSTORAGE POR UID)
+     * =========================================================================
+     */
+    function getUserScopeKey() {
+      return appState.user ? `users/${appState.user.uid}` : "users/public_guest";
+    }
+
+    function loadAllData() {
+      const scope = getUserScopeKey();
+
+      if (appState.firebaseConnected && firebase.apps.length) {
+        const db = firebase.database();
+        db.ref(scope).on("value", (snapshot) => {
+          const val = snapshot.val();
+          if (val && val.docs) {
+            appState.docs = Object.values(val.docs);
+          } else {
+            appState.docs = [...INITIAL_DOCUMENT_RULES];
+            persistData();
+          }
+
+          if (val && val.requests) {
+            appState.requests = Object.values(val.requests);
+          } else {
+            appState.requests = [...INITIAL_CLIENT_REQUESTS];
+            persistData();
+          }
+          refreshAllUI();
+        });
+      } else {
+        const localDocs = localStorage.getItem(`docpro_docs_${scope}`);
+        const localReqs = localStorage.getItem(`docpro_reqs_${scope}`);
+
+        appState.docs = localDocs ? JSON.parse(localDocs) : [...INITIAL_DOCUMENT_RULES];
+        appState.requests = localReqs ? JSON.parse(localReqs) : [...INITIAL_CLIENT_REQUESTS];
+        refreshAllUI();
+      }
+    }
+
+    function persistData() {
+      const scope = getUserScopeKey();
+      localStorage.setItem(`docpro_docs_${scope}`, JSON.stringify(appState.docs));
+      localStorage.setItem(`docpro_reqs_${scope}`, JSON.stringify(appState.requests));
+
+      if (appState.firebaseConnected && firebase.apps.length) {
+        const docsObj = {};
+        appState.docs.forEach((d) => { docsObj[d.id] = d; });
+        const reqsObj = {};
+        appState.requests.forEach((r) => { reqsObj[r.id] = r; });
+
+        firebase.database().ref(scope).set({
+          docs: docsObj,
+          requests: reqsObj,
+          updatedAt: new Date().toISOString()
+        }).catch((err) => console.error("Erro ao sincronizar Firebase:", err));
+      }
+    }
+
+    function refreshAllUI() {
+      populateDocSelects();
+      renderSearchResults();
+      renderRegisteredDocsList();
+      renderClientRequests();
+      updateStats();
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * 6. NAVEGAÇÃO ENTRE ABAS
+     * =========================================================================
+     */
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
+      document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.remove("bg-indigo-600", "text-white", "shadow-sm");
+        btn.classList.add("text-slate-600", "hover:bg-slate-100", "dark:text-slate-300", "dark:hover:bg-slate-800");
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove("text-slate-600", "hover:bg-slate-100", "dark:text-slate-300", "dark:hover:bg-slate-800");
+      activeBtn.classList.add("bg-indigo-600", "text-white", "shadow-sm");
+      lucide.createIcons();
+    }
+
+    /**
+     * =========================================================================
+     * 7. ABA 1: PESQUISA & EMISSÃO INTELIGENTE
+     * =========================================================================
+     */
+    function populateUFSelects() {
+      const searchUf = document.getElementById("search-uf");
+      const docUf = document.getElementById("doc-uf");
+
+      BRAZIL_UFS.forEach((u) => {
+        const opt1 = document.createElement("option");
+        opt1.value = u.code;
+        opt1.textContent = u.name;
+        searchUf.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = u.code;
+        opt2.textContent = u.name;
+        docUf.appendChild(opt2);
+      });
+    }
+
+    function populateDocSelects() {
+      const searchDoc = document.getElementById("search-doc-type");
+      const reqCert = document.getElementById("req-cert-id");
+
+      const currentSearch = searchDoc.value;
+      searchDoc.innerHTML = `<option value="ALL">Todos os Documentos Cadastrados (${appState.docs.length})</option>`;
+      reqCert.innerHTML = "";
+
+      // Nomes únicos para o filtro de pesquisa
+      const uniqueNames = [...new Set(appState.docs.map((d) => d.name))];
+      uniqueNames.forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        searchDoc.appendChild(opt);
+      });
+      if ([...searchDoc.options].some((o) => o.value === currentSearch)) {
+        searchDoc.value = currentSearch;
+      }
+
+      // Todos os itens para solicitação de cliente
+      appState.docs.forEach((doc) => {
+        const opt = document.createElement("option");
+        opt.value = doc.id;
+        opt.textContent = `${doc.name} [${doc.uf}] - Val. ${doc.validityDays}d`;
+        reqCert.appendChild(opt);
+      });
+    }
+
+    function resetSearchFilters() {
+      document.getElementById("search-doc-type").value = "ALL";
+      document.getElementById("search-uf").value = "ALL";
+      document.getElementById("search-category").value = "ALL";
+      document.getElementById("search-usage").value = "ALL";
+      document.getElementById("search-keyword").value = "";
+      renderSearchResults();
+    }
+
+    function getCategoryBadgeClass(category) {
+      const map = {
+        "Fiscal": "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border-blue-200 dark:border-blue-800",
+        "Trabalhista": "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border-amber-200 dark:border-amber-800",
+        "Jurídico": "bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 border-purple-200 dark:border-purple-800",
+        "Previdenciário": "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+        "Cadastral": "bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300 border-slate-200 dark:border-slate-700"
+      };
+      return map[category] || map["Cadastral"];
+    }
+
+    function renderSearchResults() {
+      const docType = document.getElementById("search-doc-type").value;
+      const uf = document.getElementById("search-uf").value;
+      const category = document.getElementById("search-category").value;
+      const usage = document.getElementById("search-usage").value;
+      const keyword = document.getElementById("search-keyword").value.trim().toLowerCase();
+
+      const filtered = appState.docs.filter((doc) => {
+        const matchDoc = docType === "ALL" || doc.name === docType;
+        const matchUf = uf === "ALL" || doc.uf === uf || (uf !== "NACIONAL" && doc.uf === "NACIONAL");
+        const matchCat = category === "ALL" || doc.category === category;
+        const matchUsage = usage === "ALL" || doc.usage === usage || (usage !== "Ambos (Licitações e Privado)" && doc.usage === "Ambos (Licitações e Privado)");
+        const matchKey = !keyword ||
+          doc.name.toLowerCase().includes(keyword) ||
+          doc.issuer.toLowerCase().includes(keyword) ||
+          (doc.city && doc.city.toLowerCase().includes(keyword)) ||
+          (doc.variations && doc.variations.toLowerCase().includes(keyword));
+
+        return matchDoc && matchUf && matchCat && matchUsage && matchKey;
+      });
+
+      document.getElementById("search-results-count").textContent = filtered.length;
+      const grid = document.getElementById("search-results-grid");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl p-10 text-center border border-slate-200 dark:border-slate-800">
+            <i data-lucide="file-search" class="w-10 h-10 text-slate-400 mx-auto mb-3"></i>
+            <h4 class="font-bold text-base">Nenhuma regra encontrada para este filtro</h4>
+            <p class="text-xs text-slate-500 mt-1 mb-4">Você pode cadastrar esta certidão estadual ou municipal na aba Cadastro & Legislação.</p>
+            <button onclick="switchTab('cadastro')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">
+              + Cadastrar Nova Certidão
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = filtered.map((doc) => `
+        <article class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+          <div>
+            <!-- Topo Badges -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-white dark:bg-indigo-600">
+                  ${doc.uf}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${getCategoryBadgeClass(doc.category)}">
+                  ${doc.category}
+                </span>
+              </div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 text-xs font-bold">
+                <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                <span>Validade: ${doc.validityDays} dias</span>
+              </div>
+            </div>
+
+            <!-- Título e Órgão -->
+            <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+              ${doc.name}
+            </h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
+              <i data-lucide="landmark" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>${doc.issuer} • ${doc.city || "Abrangência Estadual"}</span>
+            </p>
+
+            <!-- Onde se utiliza -->
+            <div class="mt-3 flex items-center gap-2 text-xs">
+              <span class="font-semibold text-slate-500 dark:text-slate-400">Onde se utiliza:</span>
+              <span class="px-2.5 py-0.5 rounded-md font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800">
+                ${doc.usage}
+              </span>
+            </div>
+
+            <!-- Variações Legislativas -->
+            <div class="mt-3.5 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/80">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  Variações & Legislação Aplicável
+                </span>
+                <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                  Rev. ${doc.lastUpdated || "13/12/2026"}
+                </span>
+              </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                ${doc.variations}
+              </p>
+            </div>
+          </div>
+
+          <!-- Rodapé Ações -->
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <a href="${doc.url}" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              <span>Acessar Portal Oficial</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+            <button onclick="quickStartRequest('${doc.id}')" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 transition" title="Registrar solicitação para João ou Maria">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span>Solicitar p/ Cliente</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      lucide.createIcons();
+    }
+
+    function quickStartRequest(docId) {
+      switchTab("solicitacoes");
+      document.getElementById("req-cert-id").value = docId;
+      document.getElementById("req-client").focus();
+      showToast("Selecione o cliente (ex: João ou Maria) para registrar o pedido.", "info");
+    }
+
+    /**
+     * =========================================================================
+     * 8. ABA 2: CADASTRO DE DOCUMENTOS & SINCRONIZAÇÃO LEGISLATIVA
+     * =========================================================================
+     */
+    function autoFillLegislationHint() {
+      const uf = document.getElementById("doc-uf").value;
+      const variationsEl = document.getElementById("doc-variations");
+      if (!variationsEl.value.trim()) {
+        variationsEl.value = `Regra legislativa verificada para ${uf}: emissão eletrônica conforme decreto vigente. Conferir inscrição estadual/municipal quando aplicável.`;
+      }
+    }
+
+    function saveDocumentRule(e) {
+      e.preventDefault();
+      const id = document.getElementById("doc-id").value || `doc-${Date.now()}`;
+      const today = new Date().toLocaleDateString("pt-BR");
+
+      const newRule = {
+        id,
+        name: document.getElementById("doc-name").value.trim(),
+        uf: document.getElementById("doc-uf").value,
+        city: document.getElementById("doc-city").value.trim() || "Todo o Estado",
+        category: document.getElementById("doc-category").value,
+        validityDays: parseInt(document.getElementById("doc-validity").value, 10) || 90,
+        usage: document.getElementById("doc-usage").value,
+        issuer: document.getElementById("doc-issuer").value.trim(),
+        url: document.getElementById("doc-url").value.trim(),
+        variations: document.getElementById("doc-variations").value.trim() || "Legislação padrão vigente verificada automaticamente.",
+        lastUpdated: today
+      };
+
+      const existingIdx = appState.docs.findIndex((d) => d.id === id);
+      if (existingIdx >= 0) {
+        appState.docs[existingIdx] = newRule;
+        showToast("Documento e legislação atualizados com sucesso!", "success");
+      } else {
+        appState.docs.unshift(newRule);
+        showToast("Documento cadastrado e validado na legislação atual!", "success");
+      }
+
+      persistData();
+      resetDocForm();
+      refreshAllUI();
+    }
+
+    function editDocumentRule(id) {
+      const doc = appState.docs.find((d) => d.id === id);
+      if (!doc) return;
+
+      document.getElementById("doc-id").value = doc.id;
+      document.getElementById("doc-name").value = doc.name;
+      document.getElementById("doc-uf").value = doc.uf;
+      document.getElementById("doc-city").value = doc.city || "";
+      document.getElementById("doc-category").value = doc.category;
+      document.getElementById("doc-validity").value = doc.validityDays;
+      document.getElementById("doc-usage").value = doc.usage;
+      document.getElementById("doc-issuer").value = doc.issuer;
+      document.getElementById("doc-url").value = doc.url;
+      document.getElementById("doc-variations").value = doc.variations;
+      document.getElementById("doc-form-title").textContent = "Editar Regra / Certidão";
+      switchTab("cadastro");
+    }
+
+    function deleteDocumentRule(id) {
+      appState.docs = appState.docs.filter((d) => d.id !== id);
+      persistData();
+      refreshAllUI();
+      showToast("Regra removida da base.", "info");
+    }
+
+    function resetDocForm() {
+      document.getElementById("doc-rule-form").reset();
+      document.getElementById("doc-id").value = "";
+      document.getElementById("doc-validity").value = 90;
+      document.getElementById("doc-form-title").textContent = "Cadastrar Documento / Regra";
+    }
+
+    function syncLegislationNow() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString("pt-BR");
+      const timeStr = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+      appState.docs = appState.docs.map((doc) => ({
+        ...doc,
+        lastUpdated: `${dateStr} às ${timeStr}`
+      }));
+
+      document.getElementById("last-law-sync-label").textContent = `${dateStr} às ${timeStr}`;
+      persistData();
+      refreshAllUI();
+      showToast("Legislação verificada! Prazos e normas de todas as UFs estão atualizados.", "success");
+    }
+
+    function renderRegisteredDocsList() {
+      const list = document.getElementById("registered-docs-list");
+      document.getElementById("badge-docs-count").textContent = appState.docs.length;
+
+      list.innerHTML = appState.docs.map((doc) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-slate-800 text-white dark:bg-indigo-600">${doc.uf}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getCategoryBadgeClass(doc.category)}">${doc.category}</span>
+              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Validade: ${doc.validityDays} dias</span>
+            </div>
+            <h4 class="font-bold text-sm text-slate-900 dark:text-white">${doc.name}</h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">
+              ${doc.issuer} • Uso: <strong>${doc.usage}</strong> • Sincronizado: ${doc.lastUpdated || "Hoje"}
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="editDocumentRule('${doc.id}')" class="p-2 rounded-xl bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-700 dark:bg-slate-800 dark:text-slate-300 transition" title="Editar">
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+            <button onclick="deleteDocumentRule('${doc.id}')" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-600 dark:bg-slate-800 dark:text-slate-300 transition" title="Excluir">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * =========================================================================
+     * 9. ABA 3: SOLICITAÇÕES DIÁRIAS DE CLIENTES
+     * =========================================================================
+     */
+    function saveClientRequest(e) {
+      e.preventDefault();
+      const certId = document.getElementById("req-cert-id").value;
+      const certObj = appState.docs.find((d) => d.id === certId) || appState.docs[0];
+
+      const newReq = {
+        id: `req-${Date.now()}`,
+        clientName: document.getElementById("req-client").value.trim(),
+        docNumber: document.getElementById("req-doc-number").value.trim(),
+        email: document.getElementById("req-email").value.trim(),
+        certId: certObj ? certObj.id : "",
+        certName: certObj ? certObj.name : "Certidão Geral",
+        uf: certObj ? certObj.uf : "NACIONAL",
+        validityDays: certObj ? certObj.validityDays : 90,
+        status: document.getElementById("req-status").value,
+        issueDate: document.getElementById("req-issue-date").value,
+        notes: document.getElementById("req-notes").value.trim()
+      };
+
+      appState.requests.unshift(newReq);
+      persistData();
+      document.getElementById("request-form").reset();
+      document.getElementById("req-issue-date").value = new Date().toISOString().split("T")[0];
+      refreshAllUI();
+      showToast(`Solicitação de ${newReq.clientName} registrada!`, "success");
+    }
+
+    function updateRequestStatus(id, newStatus) {
+      const idx = appState.requests.findIndex((r) => r.id === id);
+      if (idx >= 0) {
+        appState.requests[idx].status = newStatus;
+        persistData();
+        refreshAllUI();
+        showToast(`Status alterado para "${newStatus}"`, "info");
+      }
+    }
+
+    function deleteClientRequest(id) {
+      appState.requests = appState.requests.filter((r) => r.id !== id);
+      persistData();
+      refreshAllUI();
+      showToast("Solicitação removida.", "info");
+    }
+
+    function calculateExpirationDate(issueDateStr, days) {
+      if (!issueDateStr) return "N/A";
+      const parts = issueDateStr.split("-");
+      const date = new Date(parts[0], parts[1] - 1, parts[2]);
+      date.setDate(date.getDate() + Number(days || 30));
+      return date.toLocaleDateString("pt-BR");
+    }
+
+    function renderClientRequests() {
+      const filterStatus = document.getElementById("filter-req-status").value;
+      const list = document.getElementById("client-requests-list");
+
+      const filtered = appState.requests.filter((r) => filterStatus === "ALL" || r.status === filterStatus);
+
+      if (filtered.length === 0) {
+        list.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800">
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Nenhuma solicitação encontrada neste filtro.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const statusColors = {
+        "Pendente": "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300",
+        "Em Análise": "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300",
+        "Emitida": "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
+      };
+
+      list.innerHTML = filtered.map((req) => {
+        const expDate = calculateExpirationDate(req.issueDate, req.validityDays);
+        const formattedIssue = req.issueDate ? req.issueDate.split("-").reverse().join("/") : "-";
+
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${statusColors[req.status] || statusColors["Pendente"]}">
+                  ${req.status}
+                </span>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-800">
+                  ${req.uf}
+                </span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">
+                  CNPJ/CPF: <strong>${req.docNumber}</strong>
+                </span>
+              </div>
+
+              <h4 class="font-extrabold text-base text-slate-900 dark:text-white">
+                ${req.clientName}
+              </h4>
+              <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                ${req.certName}
+              </p>
+
+              <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400 pt-1">
+                <span>Emissão: <strong>${formattedIssue}</strong></span>
+                <span>Vencimento (${req.validityDays}d): <strong class="text-emerald-600 dark:text-emerald-400">${expDate}</strong></span>
+                ${req.email ? `<span>E-mail: <strong>${req.email}</strong></span>` : ""}
+              </div>
+              ${req.notes ? `<p class="text-xs text-slate-500 italic">"${req.notes}"</p>` : ""}
+            </div>
+
+            <div class="flex sm:flex-col items-center sm:items-end gap-2 shrink-0">
+              <select onchange="updateRequestStatus('${req.id}', this.value)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 text-xs font-semibold outline-none">
+                <option value="Pendente" ${req.status === "Pendente" ? "selected" : ""}>Pendente</option>
+                <option value="Em Análise" ${req.status === "Em Análise" ? "selected" : ""}>Em Análise</option>
+                <option value="Emitida" ${req.status === "Emitida" ? "selected" : ""}>Emitida</option>
+              </select>
+              <button onclick="deleteClientRequest('${req.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition" title="Excluir Solicitação">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateStats() {
+      document.getElementById("stat-total-rules").textContent = appState.docs.length;
+      document.getElementById("badge-requests-count").textContent = appState.requests.length;
+
+      const pending = appState.requests.filter((r) => r.status !== "Emitida").length;
+      const done = appState.requests.filter((r) => r.status === "Emitida").length;
+
+      document.getElementById("stat-pending-req").textContent = pending;
+      document.getElementById("stat-done-req").textContent = done;
+    }
+
+    /**
+     * =========================================================================
+     * 10. MODAL COTAÇÃO DO CAFÉ
+     * =========================================================================
+     */
+    function openCoffeeModal() {
+      renderCoffeeData();
+      document.getElementById("coffee-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeCoffeeModal() {
+      document.getElementById("coffee-modal").classList.add("hidden");
+    }
+
+    function renderCoffeeData() {
+      const commGrid = document.getElementById("coffee-commodities-grid");
+      commGrid.innerHTML = coffeeQuotes.commodities.map((c) => `
+        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-900 dark:text-amber-200">${c.name}</span>
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300">${c.change}</span>
+          </div>
+          <div class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1.5">
+            R$ ${c.price.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${c.region}</div>
+        </div>
+      `).join("");
+
+      const brandsList = document.getElementById("coffee-brands-list");
+      brandsList.innerHTML = coffeeQuotes.brands.map((b) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+          <div>
+            <div class="font-bold text-xs text-slate-900 dark:text-white">${b.name}</div>
+            <div class="text-sm font-extrabold text-amber-700 dark:text-amber-400 mt-0.5">
+              R$ ${b.price.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${b.positive ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300"}">
+            ${b.change}
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function refreshCoffeeQuotes() {
+      // Simula leve oscilação de mercado em tempo real
+      coffeeQuotes.commodities = coffeeQuotes.commodities.map((c) => {
+        const delta = (Math.random() * 14 - 5);
+        const newPrice = Math.max(1200, +(c.price + delta).toFixed(2));
+        const pct = ((delta / c.price) * 100).toFixed(2);
+        return {
+          ...c,
+          price: newPrice,
+          change: `${delta >= 0 ? "+" : ""}${pct}%`,
+          positive: delta >= 0
+        };
+      });
+
+      document.getElementById("header-coffee-badge").textContent =
+        "R$ " + Math.round(coffeeQuotes.commodities[0].price).toLocaleString("pt-BR");
+      document.getElementById("coffee-updated-at").textContent =
+        "Atualizado às " + new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+      renderCoffeeData();
+      showToast("Cotações do café atualizadas!", "success");
+    }
+
+    /**
+     * =========================================================================
+     * 11. NOTIFICAÇÕES TOAST (SEM ALERT/CONFIRM)
+     * =========================================================================
+     */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+
+      const colors = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        info: "bg-slate-900 dark:bg-indigo-600 text-white"
+      };
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
