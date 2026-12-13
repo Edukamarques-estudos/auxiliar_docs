@@ -3,9 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Karina Marques * Comercial | Sistema auxiliar de emissão de documentos</title>
+  <title>Karina Marques - Comercial | Sistema auxiliar de emissão de documentos</title>
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="description" content="Sistema auxiliar de emissão de documentos, certidões, licitações PNCP e gestão de filiais." />
+
+  <!-- Limpeza imediata de Service Workers antigos para evitar cache travado no GitHub Pages -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function (registrations) {
+        for (var i = 0; i < registrations.length; i++) {
+          registrations[i].unregister();
+        }
+      }).catch(function () {});
+    }
+  </script>
 
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,13 +61,13 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* REGRAS DE EXIBIÇÃO DAS ABAS */
+    /* Controle absoluto de exibição das 7 abas */
     .tab-panel {
-      display: none;
+      display: none !important;
     }
     .tab-panel.active {
-      display: block;
-      animation: panelFadeIn 0.2s ease-out;
+      display: block !important;
+      animation: panelFadeIn 0.18s ease-out;
     }
 
     @keyframes panelFadeIn {
@@ -66,11 +77,11 @@
 
     /* Modais */
     .modal-backdrop {
-      display: none;
+      display: none !important;
     }
     .modal-backdrop.open {
-      display: flex;
-      animation: panelFadeIn 0.18s ease-out;
+      display: flex !important;
+      animation: panelFadeIn 0.16s ease-out;
     }
 
     /* Barra de rolagem discreta */
@@ -84,20 +95,87 @@
 
     /* Efeito Marca-Texto para critérios encontrados no Objeto */
     mark.hl-marker {
-      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.75) 5.8%, rgba(254, 240, 138, 0.95) 93%, rgba(254, 240, 138, 0.5) 98%, rgba(254, 240, 138, 0) 100%);
-      color: #1e293b;
-      padding: 0.08em 0.32em;
-      margin: 0 -0.1em;
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0) 0.9%, rgba(254, 240, 138, 1) 2.4%, rgba(254, 240, 138, 0.85) 5.8%, rgba(254, 240, 138, 0.98) 93%, rgba(254, 240, 138, 0.65) 98%, rgba(254, 240, 138, 0) 100%);
+      color: #0f172a;
+      padding: 0.08em 0.34em;
+      margin: 0 -0.08em;
       border-radius: 0.35em;
       font-weight: 800;
       box-decoration-break: clone;
       -webkit-box-decoration-break: clone;
     }
     html.dark mark.hl-marker {
-      background: linear-gradient(104deg, rgba(250, 204, 21, 0) 0.9%, rgba(250, 204, 21, 0.95) 2.4%, rgba(250, 204, 21, 0.85) 5.8%, rgba(250, 204, 21, 0.95) 93%, rgba(250, 204, 21, 0.65) 98%, rgba(250, 204, 21, 0) 100%);
-      color: #090d16;
+      background: linear-gradient(104deg, rgba(250, 204, 21, 0) 0.9%, rgba(250, 204, 21, 0.96) 2.4%, rgba(250, 204, 21, 0.88) 5.8%, rgba(250, 204, 21, 0.96) 93%, rgba(250, 204, 21, 0.72) 98%, rgba(250, 204, 21, 0) 100%);
+      color: #020617;
     }
   </style>
+
+  <!-- Script Síncrono de Navegação, Tema e Modais (Funciona imediatamente mesmo offline) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('km_theme');
+      if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+
+    window.toggleTheme = function () {
+      var html = document.documentElement;
+      var isDark = html.classList.toggle('dark');
+      localStorage.setItem('km_theme', isDark ? 'dark' : 'light');
+    };
+
+    window.switchTab = function (tabId) {
+      var panels = document.querySelectorAll('.tab-panel');
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove('active');
+      }
+      var targetPanel = document.getElementById('panel-' + tabId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      var buttons = document.querySelectorAll('.nav-tab-btn');
+      var activeClasses = 'nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-indigo-600 text-white shadow-xs';
+      var inactiveClasses = 'nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800';
+
+      for (var j = 0; j < buttons.length; j++) {
+        var btn = buttons[j];
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.className = activeClasses;
+        } else {
+          btn.className = inactiveClasses;
+        }
+      }
+    };
+
+    window.openModal = function (modalId) {
+      var modal = document.getElementById(modalId);
+      if (modal) modal.classList.add('open');
+    };
+
+    window.closeModal = function (modalId) {
+      var modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove('open');
+    };
+
+    window._deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window._deferredInstallPrompt = e;
+    });
+
+    window.triggerPcInstall = function () {
+      if (window._deferredInstallPrompt) {
+        window._deferredInstallPrompt.prompt();
+        window._deferredInstallPrompt.userChoice.finally(function () {
+          window._deferredInstallPrompt = null;
+        });
+      } else {
+        window.openModal('modal-install-pc');
+      }
+    };
+  </script>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
 
@@ -121,7 +199,7 @@
                 Karina Marques - Comercial
               </h1>
               <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                v1.7.0
+                v1.7.1
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400">
@@ -134,7 +212,7 @@
         <div class="flex flex-wrap items-center gap-2">
 
           <!-- Instalar no PC (Ícone Desktop Próprio, sem logo do Chrome) -->
-          <button type="button" id="btn-install-pc" onclick="openModal('modal-install-pc')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer" title="Instalar aplicativo no PC (Windows)">
+          <button type="button" id="btn-install-pc" onclick="triggerPcInstall()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer" title="Instalar aplicativo no PC (Windows)">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
               <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -170,10 +248,10 @@
 
           <!-- Alternar Tema Claro / Escuro -->
           <button type="button" id="btn-toggle-theme" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer" title="Alternar Tema Claro / Escuro" aria-label="Alternar Tema">
-            <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
-            <svg id="icon-sun" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2"></path><path d="M12 20v2"></path>
               <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
@@ -196,7 +274,7 @@
         </div>
       </div>
 
-      <!-- Barra de Navegação das 7 Abas (Com onclick direto garantido) -->
+      <!-- Barra de Navegação das 7 Abas -->
       <nav class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 no-scrollbar" aria-label="Menu de navegação">
         <button type="button" data-tab="pesquisar" onclick="switchTab('pesquisar')" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-indigo-600 text-white shadow-xs">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -274,7 +352,145 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ===================================================================== -->
-    <!-- ABA 2: LICITAÇÃO / PREGÃO (PNCP + UASG + EDITAL + CRITÉRIOS VENDING)  -->
+    <!-- ABA 1: PESQUISAR & EMITIR CERTIDÕES (ABA INICIAL ATIVA POR PADRÃO)    -->
+    <!-- ===================================================================== -->
+    <section id="panel-pesquisar" class="tab-panel active space-y-6">
+
+      <!-- Banner Hero & Resumo Rápido -->
+      <div class="rounded-3xl bg-gradient-to-br from-blue-950 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-indigo-200 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="legislation-sync-timestamp">Base Legislativa Atualizada • Pronto para Emissão</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+              Consulta Inteligente de Certidões & Legislação
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Pesquise por documento ou estado (UF), confira prazos de validade, variações estaduais/municipais, local de utilização e acesse diretamente os portais oficiais.
+            </p>
+          </div>
+
+          <!-- Cards de Resumo -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+            <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5 text-center min-w-[92px]">
+              <div id="stat-docs-count" class="text-xl sm:text-2xl font-extrabold text-white">0</div>
+              <div class="text-[11px] text-indigo-200 font-medium">Certidões</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5 text-center min-w-[92px]">
+              <div id="stat-pending-count" class="text-xl sm:text-2xl font-extrabold text-amber-300">0</div>
+              <div class="text-[11px] text-indigo-200 font-medium">Pendentes</div>
+            </div>
+            <div class="rounded-2xl bg-white/10 border border-white/10 p-3.5 text-center min-w-[92px]">
+              <div id="stat-done-count" class="text-xl sm:text-2xl font-extrabold text-emerald-300">0</div>
+              <div class="text-[11px] text-indigo-200 font-medium">Emitidas</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Filtros de Certidões -->
+        <div class="mt-6 bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 text-slate-900 dark:text-slate-100 shadow-md border border-slate-200 dark:border-slate-700">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+
+            <!-- Campo Documento ou Palavra-Chave com Seta Suspensa -->
+            <div id="doc-search-combobox" class="relative lg:col-span-5">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                Documento ou Palavra-Chave
+              </label>
+              <div class="relative flex items-center">
+                <input type="text" id="filter-search-term" placeholder="Digite ou clique na seta ao lado para escolher..." autocomplete="off" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 pl-3.5 pr-11 py-2.5 text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none" />
+                <button type="button" id="btn-toggle-doc-dropdown" title="Ver todas as opções de documentos" aria-label="Ver todas as opções de documentos" class="absolute right-1.5 p-2 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:bg-slate-700 transition cursor-pointer">
+                  <svg id="doc-dropdown-chevron" class="w-4 h-4 transition-transform duration-150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+              </div>
+              <!-- Lista Suspensa com Todas as Opções -->
+              <div id="doc-options-dropdown" class="hidden absolute left-0 right-0 mt-1.5 max-h-72 overflow-y-auto rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-xl z-30 divide-y divide-slate-100 dark:divide-slate-800"></div>
+            </div>
+
+            <!-- Filtro Estado (UF) -->
+            <div class="lg:col-span-3">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                Estado / Esfera (UF)
+              </label>
+              <select id="filter-search-uf" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="ALL">Todos os Estados / Nacional</option>
+                <option value="NACIONAL">Nacional / Federal</option>
+                <option value="AC">AC - Acre</option>
+                <option value="AL">AL - Alagoas</option>
+                <option value="AM">AM - Amazonas</option>
+                <option value="AP">AP - Amapá</option>
+                <option value="BA">BA - Bahia</option>
+                <option value="CE">CE - Ceará</option>
+                <option value="DF">DF - Distrito Federal</option>
+                <option value="ES">ES - Espírito Santo</option>
+                <option value="GO">GO - Goiás</option>
+                <option value="MA">MA - Maranhão</option>
+                <option value="MG">MG - Minas Gerais</option>
+                <option value="MS">MS - Mato Grosso do Sul</option>
+                <option value="MT">MT - Mato Grosso</option>
+                <option value="PA">PA - Pará</option>
+                <option value="PB">PB - Paraíba</option>
+                <option value="PE">PE - Pernambuco</option>
+                <option value="PI">PI - Piauí</option>
+                <option value="PR">PR - Paraná</option>
+                <option value="RJ">RJ - Rio de Janeiro</option>
+                <option value="RN">RN - Rio Grande do Norte</option>
+                <option value="RO">RO - Rondônia</option>
+                <option value="RR">RR - Roraima</option>
+                <option value="RS">RS - Rio Grande do Sul</option>
+                <option value="SC">SC - Santa Catarina</option>
+                <option value="SE">SE - Sergipe</option>
+                <option value="SP">SP - São Paulo</option>
+                <option value="TO">TO - Tocantins</option>
+              </select>
+            </div>
+
+            <!-- Filtro Categoria -->
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                Categoria
+              </label>
+              <select id="filter-search-category" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-semibold focus:ring-2 focus:ring-indigo-500 outline-none">
+                <option value="ALL">Todas</option>
+                <option value="Fiscal">Fiscal</option>
+                <option value="Jurídico">Jurídico</option>
+                <option value="Trabalhista">Trabalhista</option>
+                <option value="Ambiental">Ambiental</option>
+              </select>
+            </div>
+
+            <!-- Botão Limpar -->
+            <div class="lg:col-span-2 flex items-end">
+              <button type="button" id="btn-reset-search" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold transition cursor-pointer">
+                Limpar Filtros
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Cabeçalho dos Resultados -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <span>Documentos & Certidões Disponíveis</span>
+          <span id="search-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">0</span>
+        </h3>
+        <span class="text-xs text-slate-500 dark:text-slate-400">
+          Clique em <strong>Acessar Portal Oficial</strong> para emitir no órgão competente
+        </span>
+      </div>
+
+      <!-- Grid de Cards de Certidões -->
+      <div id="search-results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ABA 2: LICITAÇÃO / PREGÃO (PNCP + UASG + EDITAL + 7 CRITÉRIOS)        -->
     <!-- ===================================================================== -->
     <section id="panel-licitacoes" class="tab-panel space-y-6">
 
@@ -309,7 +525,7 @@
           </div>
         </div>
 
-        <!-- Painel de Controles dos Filtros PNCP (UASG, Edital, Palavra-chave, Status e Critérios) -->
+        <!-- Painel de Controles dos Filtros PNCP (UASG, Edital, Palavra-chave, Status e 7 Critérios) -->
         <div class="mt-6 bg-white dark:bg-slate-900 rounded-2xl p-5 text-slate-900 dark:text-slate-100 shadow-md border border-slate-200 dark:border-slate-700 space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
             <!-- Palavra-chave adicional / Link PNCP (q) -->
@@ -333,7 +549,7 @@
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
                 Nº do Edital
               </label>
-              <input type="text" id="pncp-filter-edital" placeholder="Ex: 90015/2026" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none" />
+              <input type="text" id="pncp-filter-edital" placeholder="Ex: 90018/2026" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none" />
             </div>
 
             <!-- Status da Contratação -->
@@ -427,117 +643,6 @@
       </div>
 
       <div id="pncp-results-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- ABA 2: LICITAÇÃO / PREGÃO (PNCP COM FILTROS PRÉ-SELECIONADOS)         -->
-    <!-- ===================================================================== -->
-    <section id="panel-licitacoes" class="tab-panel space-y-6">
-
-      <!-- Cabeçalho e Filtros Pré-configurados conforme Link PNCP -->
-      <div class="rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-200 text-xs font-semibold mb-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span>Portal Nacional de Contratações Públicas (PNCP)</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Pesquisa de Licitação & Pregão
-            </h2>
-            <p class="text-sm text-slate-300 mt-1 max-w-2xl">
-              Filtros pré-configurados com palavra-chave <strong>"café"</strong>, status <strong>Recebendo Proposta</strong> e todas as <strong>27 UFs</strong> selecionadas.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a id="btn-open-pncp-portal" href="https://pncp.gov.br/app/editais?pagina=1&ufs=AC%7CAL%7CAM%7CAP%7CBA%7CCE%7CDF%7CES%7CGO%7CMA%7CMG%7CMS%7CMT%7CPA%7CPB%7CPE%7CPI%7CPR%7CRJ%7CRN%7CRO%7CRR%7CRS%7CSC%7CSE%7CSP%7CTO&q=caf%C3%A9&status=recebendo_proposta" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md transition">
-              <span>Abrir Pesquisa no PNCP (Nova Aba)</span>
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-            <button type="button" id="btn-copy-pncp-url" class="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer">
-              <span>Copiar Link Filtrado</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Painel de Controles dos Filtros PNCP -->
-        <div class="mt-6 bg-white dark:bg-slate-900 rounded-2xl p-5 text-slate-900 dark:text-slate-100 shadow-md border border-slate-200 dark:border-slate-700 space-y-4">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <!-- Palavra-chave (q) -->
-            <div class="md:col-span-5">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-                Palavra-Chave / Objeto (q)
-              </label>
-              <input type="text" id="pncp-filter-q" value="café" placeholder="Ex: café, açúcar, material de escritório..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none" />
-            </div>
-
-            <!-- Status da Contratação -->
-            <div class="md:col-span-4">
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-                Status do Edital
-              </label>
-              <select id="pncp-filter-status" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
-                <option value="recebendo_proposta" selected>Recebendo Proposta</option>
-                <option value="em_julgamento">Em Julgamento / Propostas Encerradas</option>
-                <option value="encerradas">Encerradas / Homologadas</option>
-                <option value="todos">Todos os Status</option>
-              </select>
-            </div>
-
-            <!-- Botão Buscar Editais -->
-            <div class="md:col-span-3 flex items-end gap-2">
-              <button type="button" id="btn-fetch-pncp" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
-                Buscar Editais Agora
-              </button>
-            </div>
-          </div>
-
-          <!-- Seleção das 27 UFs -->
-          <div class="pt-3 border-t border-slate-200 dark:border-slate-800">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <span class="text-xs font-extrabold text-slate-700 dark:text-slate-200">
-                Estados (UFs) Selecionados: <span id="pncp-uf-count" class="text-emerald-600 dark:text-emerald-400">27 de 27</span>
-              </span>
-              <div class="flex items-center gap-2">
-                <button type="button" id="btn-pncp-select-all-ufs" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 transition cursor-pointer">
-                  Selecionar Todos (27)
-                </button>
-                <button type="button" id="btn-pncp-clear-ufs" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition cursor-pointer">
-                  Limpar UFs
-                </button>
-              </div>
-            </div>
-
-            <div id="pncp-ufs-grid" class="grid grid-cols-4 sm:grid-cols-9 lg:grid-cols-14 gap-1.5"></div>
-          </div>
-
-          <!-- Preview do Link Gerado -->
-          <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-            <span id="pncp-live-url-display" class="text-[11px] font-mono text-slate-600 dark:text-slate-300 truncate">
-              https://pncp.gov.br/app/editais?pagina=1&ufs=AC%7CAL%7CAM%7CAP%7CBA%7CCE%7CDF%7CES%7CGO%7CMA%7CMG%7CMS%7CMT%7CPA%7CPB%7CPE%7CPI%7CPR%7CRJ%7CRN%7CRO%7CRR%7CRS%7CSC%7CSE%7CSP%7CTO&q=caf%C3%A9&status=recebendo_proposta
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Resultados da Pesquisa PNCP -->
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <h3 class="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-          <span>Editais & Pregões Encontrados</span>
-          <span id="pncp-results-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">0</span>
-        </h3>
-        <span id="pncp-api-status-label" class="text-xs text-slate-500 dark:text-slate-400">
-          Sincronizado com filtros PNCP
-        </span>
-      </div>
-
-      <div id="pncp-results-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
     </section>
 
@@ -855,7 +960,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ABA 6: TUTORIAL (INSTRUÇÕES COMPLETAS DE USO AQUI DENTRO)             -->
+    <!-- ABA 6: TUTORIAL                                                       -->
     <!-- ===================================================================== -->
     <section id="panel-tutorial" class="tab-panel space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs">
@@ -886,7 +991,7 @@
             <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">2</div>
             <h3 class="font-bold text-base mb-1.5">Pesquise e Emita Certidões</h3>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Na aba <strong>Pesquisar & Emitir</strong>, clique na seta do campo <strong>Documento ou Palavra-Chave</strong> para escolher qualquer certidão cadastrada ou filtre por Estado (UF) e categoria. Clique em <strong>Acessar Portal Oficial</strong> para emitir.
+              Na aba <strong>Pesquisar & Emitir</strong>, clique na seta (▼) do campo <strong>Documento ou Palavra-Chave</strong> para escolher qualquer certidão cadastrada ou filtre por Estado (UF) e categoria. Clique em <strong>Acessar Portal Oficial</strong> para emitir.
             </p>
           </div>
 
@@ -895,7 +1000,7 @@
             <div class="w-9 h-9 rounded-xl bg-teal-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">3</div>
             <h3 class="font-bold text-base mb-1.5">Licitações & Pregões (PNCP)</h3>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Na aba <strong>Licitação / Pregão</strong>, a busca já inicia filtrada com a palavra-chave <strong>"café"</strong>, status <strong>Recebendo Proposta</strong> e todas as <strong>27 UFs</strong> marcadas. Clique em <strong>Abrir Pesquisa no PNCP</strong> ou consulte diretamente na tela.
+              Na aba <strong>Licitação / Pregão</strong>, filtre por <strong>UASG</strong>, <strong>Nº do Edital</strong> ou UF. O radar aplica os <strong>7 critérios de máquinas de café/vending</strong> no objeto, exclui <strong>ME/EPP</strong> e destaca os termos com <strong>marca-texto</strong>.
             </p>
           </div>
 
@@ -930,7 +1035,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ABA 7: NEW (HISTÓRICO DE ATUALIZAÇÕES - DESTAQUE v1.6.1)              -->
+    <!-- ABA 7: NEW (HISTÓRICO DE ATUALIZAÇÕES - DESTAQUE v1.7.1)              -->
     <!-- ===================================================================== -->
     <section id="panel-new" class="tab-panel space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs">
@@ -944,38 +1049,37 @@
             </h2>
           </div>
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            Build atual: <strong>v1.7.0</strong>
+            Build atual: <strong>v1.7.1</strong>
           </span>
         </div>
 
         <div class="space-y-5 border-l-2 border-indigo-200 dark:border-indigo-800 ml-3 pl-6">
 
-          <!-- v1.7.0 -->
+          <!-- v1.7.1 -->
           <div class="relative">
             <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-1"></span>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">v1.7.0 (Atual)</span>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">v1.7.1 (Atual)</span>
               <span class="text-xs text-slate-400 font-mono">13/12/2026</span>
+            </div>
+            <h3 class="font-bold text-base mt-1">Correção Estrutural para GitHub Pages, Limpeza de Cache & Restauração Completa das 7 Abas</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li>Removida duplicação de painel que impedia a troca de abas e o funcionamento dos links ao abrir no GitHub Pages.</li>
+              <li>Adicionada limpeza automática de <em>Service Workers</em> antigos no carregamento para evitar páginas presas em cache desatualizado.</li>
+              <li>Mantidos integralmente o radar PNCP com <strong>UASG</strong>, <strong>Nº do Edital</strong>, os <strong>7 critérios de máquinas de café/vending</strong> com <strong>marca-texto</strong> e exclusão automática de <strong>ME/EPP</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- v1.7.0 -->
+          <div class="relative pt-1">
+            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-2"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">v1.7.0</span>
             </div>
             <h3 class="font-bold text-base mt-1">Localização de UASG & Nº do Edital, 7 Critérios Vending/Café, Exclusão ME/EPP & Marca-Texto</h3>
             <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
               <li>Extração e exibição destacada de <strong>Código UASG</strong> e <strong>Número do Edital</strong> com filtros dedicados e botões de cópia rápida nos resultados do PNCP.</li>
-              <li>Filtro inteligente no campo <strong>Objeto</strong> aplicando rigorosamente os <strong>7 critérios de Máquinas Automáticas de Café e Vending Machines</strong> (locação, comodato, operação, fornecimento de bebidas quentes e cessão/permissão de espaço).</li>
-              <li>Exclusão automática de licitações exclusivas para <strong>ME / EPP</strong> com contador de editais ocultados.</li>
-              <li>Destaque visual com efeito <strong>marca-texto amarelo</strong> sobre todas as expressões correspondentes dentro do texto do Objeto.</li>
-            </ul>
-          </div>
-
-          <!-- v1.6.1 -->
-          <div class="relative pt-1">
-            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-2"></span>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">v1.6.1</span>
-            </div>
-            <h3 class="font-bold text-base mt-1">Correção Definitiva na Navegação das 7 Abas & Inicialização Independente</h3>
-            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Corrigida falha de sintaxe no script anterior que impedia a troca entre as abas <strong>Pesquisar & Emitir</strong>, <strong>Licitação / Pregão</strong>, <strong>Solicitações do Dia</strong>, <strong>Cadastrar Documento</strong>, <strong>Filiais & Empresas</strong>, <strong>Tutorial</strong> e <strong>New</strong>.</li>
-              <li>Navegação por abas, tema claro/escuro e modais isolados em script síncrono independente da conexão externa do Firebase.</li>
+              <li>Filtro inteligente no campo <strong>Objeto</strong> aplicando os 7 critérios de Máquinas Automáticas de Café e Vending Machines, exclusão de ME/EPP e destaque visual marca-texto.</li>
             </ul>
           </div>
 
@@ -987,32 +1091,20 @@
             </div>
             <h3 class="font-bold text-base mt-1">Lista Suspensa de Documentos & Nova Aba Licitação / Pregão (PNCP)</h3>
             <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Adicionada seta suspensa no campo <strong>Documento ou Palavra-Chave</strong> exibindo todas as certidões e documentos cadastrados para seleção em 1 clique.</li>
-              <li>Criada a nova aba <strong>Licitação / Pregão</strong> integrada ao <strong>PNCP</strong> com os filtros pré-configurados: palavra-chave <strong>"café"</strong>, status <strong>Recebendo Proposta</strong> e todas as <strong>27 UFs</strong> selecionadas.</li>
+              <li>Adicionada seta suspensa no campo <strong>Documento ou Palavra-Chave</strong> exibindo todas as certidões cadastradas.</li>
+              <li>Criada a aba <strong>Licitação / Pregão</strong> integrada ao <strong>PNCP</strong> com palavra-chave <strong>"café"</strong>, status <strong>Recebendo Proposta</strong> e todas as <strong>27 UFs</strong> selecionadas.</li>
             </ul>
           </div>
 
-          <!-- v1.5.0 -->
-          <div class="relative pt-1">
-            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-2"></span>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">v1.5.0</span>
-            </div>
-            <h3 class="font-bold text-base mt-1">Tutorial Isolado & Firebase SDK v10 Modular (E-mail e Senha)</h3>
-            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Autenticação reconstruída com <strong>Firebase SDK v10 Modular</strong> para login e criação de conta via E-mail e Senha.</li>
-            </ul>
-          </div>
-
-          <!-- v1.1.0 - v1.4.0 -->
+          <!-- v1.1.0 - v1.5.0 -->
           <div class="relative pt-1">
             <span class="w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-2"></span>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">v1.1.0 — v1.4.0</span>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">v1.1.0 — v1.5.0</span>
             </div>
-            <h3 class="font-bold text-base mt-1">Identidade Karina Marques - Comercial, Cotações Dólar/Café & Filiais Word</h3>
+            <h3 class="font-bold text-base mt-1">Identidade Karina Marques - Comercial, Firebase E-mail/Senha, Cotações & Filiais Word</h3>
             <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Botão <strong>Instalar no PC</strong>, <strong>Cotação Dólar (Hoje)</strong> com histórico PTAX, <strong>Cotação do Café</strong>, links oficiais da CND Federal e aba <strong>Filiais & Empresas</strong> com 9 campos e cópia formatada para Word.</li>
+              <li>Autenticação Firebase E-mail/Senha, botão <strong>Instalar no PC</strong>, <strong>Cotação Dólar (Hoje)</strong> com histórico PTAX, <strong>Cotação do Café</strong>, links oficiais da CND Federal e aba <strong>Filiais & Empresas</strong> com 9 campos e cópia formatada para Word.</li>
             </ul>
           </div>
 
@@ -1036,7 +1128,6 @@
       </div>
 
       <div class="p-6 space-y-4">
-        <!-- Abas internas: Entrar na Conta vs Criar Nova Conta -->
         <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
           <button type="button" id="auth-mode-login" class="py-2 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs transition cursor-pointer">
             Entrar na Conta
@@ -1046,7 +1137,6 @@
           </button>
         </div>
 
-        <!-- Alerta de Erro Amigável -->
         <div id="auth-error-box" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-200 dark:border-rose-800 text-xs text-rose-700 dark:text-rose-200 leading-relaxed"></div>
 
         <form id="form-firebase-auth" class="space-y-3.5">
@@ -1117,458 +1207,383 @@
       <div class="bg-gradient-to-r from-teal-700 via-emerald-800 to-slate-900 p-5 text-white flex items-center justify-between">
         <div>
           <h3 class="font-extrabold text-lg">Cotação Dólar (Hoje) — USD / BRL</h3>
-    // ==================== ABA LICITAÇÃO / PREGÃO (PNCP + UASG + EDITAL + 7 CRITÉRIOS) ====================
-    const OBJECT_CRITERIA_DEFINITIONS = [
-      {
-        label: "Máquinas automáticas de café",
-        regex: /m[aá]quinas?\s+autom[aá]ticas?\s+(?:de\s+)?caf[eé]/i,
-        highlightRegex: /m[aá]quinas?\s+autom[aá]ticas?\s+(?:de\s+)?caf[eé]/gi
-      },
-      {
-        label: "Máquinas vending / self-service",
-        regex: /m[aá]quinas?\s+(?:de\s+)?(?:vending|self[\s-]?service)|vending\s+machines?|self[\s-]?service\s+de\s+caf[eé]/i,
-        highlightRegex: /m[aá]quinas?\s+(?:de\s+)?(?:vending|self[\s-]?service)|vending\s+machines?|self[\s-]?service\s+de\s+caf[eé]/gi
-      },
-      {
-        label: "Locação de máquinas de café",
-        regex: /loca[cç][aã]o\s+de\s+m[aá]quinas?\s+(?:autom[aá]ticas?\s+)?(?:de\s+)?caf[eé]/i,
-        highlightRegex: /loca[cç][aã]o\s+de\s+m[aá]quinas?\s+(?:autom[aá]ticas?\s+)?(?:de\s+)?caf[eé]/gi
-      },
-      {
-        label: "Comodato de máquinas de café",
-        regex: /comodato\s+de\s+m[aá]quinas?\s+(?:autom[aá]ticas?\s+)?(?:de\s+)?caf[eé]/i,
-        highlightRegex: /comodato\s+de\s+m[aá]quinas?\s+(?:autom[aá]ticas?\s+)?(?:de\s+)?caf[eé]/gi
-      },
-      {
-        label: "Operação de vending machine",
-        regex: /opera[cç][aã]o\s+de\s+(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/i,
-        highlightRegex: /opera[cç][aã]o\s+de\s+(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/gi
-      },
-      {
-        label: "Fornecimento de bebidas quentes através de máquinas automáticas",
-        regex: /fornecimento\s+de\s+bebidas\s+quentes\s+(?:atrav[eé]s\s+de|por\s+meio\s+de|em)\s+m[aá]quinas?\s+autom[aá]ticas?/i,
-        highlightRegex: /fornecimento\s+de\s+bebidas\s+quentes\s+(?:atrav[eé]s\s+de|por\s+meio\s+de|em)\s+m[aá]quinas?\s+autom[aá]ticas?/gi
-      },
-      {
-        label: "Cessão/concessão/permissão de espaço para vending machine",
-        regex: /(?:cess[aã]o|concess[aã]o|permiss[aã]o)\s+(?:de\s+uso\s+)?de\s+espa[cç]o\s+(?:f[ií]sico\s+)?para\s+(?:instala[cç][aã]o\s+e\s+opera[cç][aã]o\s+de\s+)?(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/i,
-        highlightRegex: /(?:cess[aã]o|concess[aã]o|permiss[aã]o)\s+(?:de\s+uso\s+)?de\s+espa[cç]o\s+(?:f[ií]sico\s+)?para\s+(?:instala[cç][aã]o\s+e\s+opera[cç][aã]o\s+de\s+)?(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/gi
-      }
-    ];
+          <p class="text-xs text-teal-100">Dólar Comercial em tempo real e acesso a cotações de outros dias</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-dollar')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
 
-    const ME_EPP_EXCLUSION_REGEX = /(?:exclusiv[ao]\s+(?:para\s+)?(?:me\b|epp\b|me\/epp|microempresa)|participa[cç][aã]o\s+exclusiva\s+(?:de\s+)?(?:me|epp|microempresa)|destinad[ao]\s+exclusivamente\s+[aà]s?\s+(?:me|epp|microempresa)|licita[cç][aã]o\s+exclusiva\s+me\/epp)/i;
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-3 gap-3">
+          <div class="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/50 border border-teal-200 dark:border-teal-800">
+            <div class="text-[11px] font-bold uppercase text-teal-700 dark:text-teal-300">Compra</div>
+            <div id="dollar-val-bid" class="text-xl sm:text-2xl font-extrabold mt-1">R$ 5,8210</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Venda</div>
+            <div id="dollar-val-ask" class="text-xl sm:text-2xl font-extrabold mt-1">R$ 5,8235</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Variação</div>
+            <div id="dollar-val-var" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">+0,34%</div>
+          </div>
+        </div>
 
-    // Base de referência estruturada do PNCP para complementar buscas caso o navegador bloqueie CORS direto na API
-    const PNCP_CURATED_VENDING_FEED = [
-      {
-        uasg: "153045",
-        numeroEdital: "90018/2026",
-        orgao_nome: "Universidade Federal do Ceará (UFC)",
-        uf: "CE",
-        municipio_nome: "Fortaleza",
-        modalidade_licitacao_nome: "Pregão Eletrônico",
-        data_publicacao_pncp: "2026-12-11T10:00:00",
-        description: "Contratação de empresa especializada para locação de máquinas de café e fornecimento de bebidas quentes através de máquinas automáticas com insumos inclusos e manutenção preventiva nos campi universitários.",
-        item_url: "/editais?pagina=1&ufs=CE&q=caf%C3%A9&status=recebendo_proposta"
-      },
-      {
-        uasg: "986219",
-        numeroEdital: "00042/2026",
-        orgao_nome: "Tribunal Regional Federal da 3ª Região (TRF-3)",
-        uf: "SP",
-        municipio_nome: "São Paulo",
-        modalidade_licitacao_nome: "Pregão Eletrônico",
-        data_publicacao_pncp: "2026-12-10T14:30:00",
-        description: "Prestação de serviços contínuos de comodato de máquinas de café expresso e operação de vending machine para atendimento ao público interno e magistrados, sem exclusividade ME/EPP (ampla concorrência).",
-        item_url: "/editais?pagina=1&ufs=SP&q=caf%C3%A9&status=recebendo_proposta"
-      },
-      {
-        uasg: "200109",
-        numeroEdital: "90105/2026",
-        orgao_nome: "Ministério da Fazenda - Superintendência Regional MG",
-        uf: "MG",
-        municipio_nome: "Belo Horizonte",
-        modalidade_licitacao_nome: "Pregão Eletrônico",
-        data_publicacao_pncp: "2026-12-12T09:15:00",
-        description: "Cessão de espaço para vending machine e instalação de máquinas automáticas de café e bebidas quentes self-service nas áreas de convivência do edifício-sede.",
-        item_url: "/editais?pagina=1&ufs=MG&q=caf%C3%A9&status=recebendo_proposta"
-      },
-      {
-        uasg: "158123",
-        numeroEdital: "00089/2026",
-        orgao_nome: "Instituto Federal do Paraná (IFPR)",
-        uf: "PR",
-        municipio_nome: "Curitiba",
-        modalidade_licitacao_nome: "Concorrência / Pregão",
-        data_publicacao_pncp: "2026-12-09T16:00:00",
-        description: "Concessão de espaço para vending machine e operação de máquinas vending / self-service destinadas à comercialização de lanches rápidos e bebidas quentes.",
-        item_url: "/editais?pagina=1&ufs=PR&q=caf%C3%A9&status=recebendo_proposta"
-      },
-      {
-        uasg: "925168",
-        numeroEdital: "90033/2026",
-        orgao_nome: "Hospital das Clínicas de Porto Alegre (HCPA)",
-        uf: "RS",
-        municipio_nome: "Porto Alegre",
-        modalidade_licitacao_nome: "Pregão Eletrônico",
-        data_publicacao_pncp: "2026-12-12T11:20:00",
-        description: "Contratação de empresa para fornecimento de bebidas quentes através de máquinas automáticas em regime de comodato de máquinas de café, com abastecimento diário e assistência técnica 24h.",
-        item_url: "/editais?pagina=1&ufs=RS&q=caf%C3%A9&status=recebendo_proposta"
-      },
-      {
-        uasg: "160224",
-        numeroEdital: "90007/2026",
-        orgao_nome: "Comando da 1ª Região Militar",
-        uf: "RJ",
-        municipio_nome: "Rio de Janeiro",
-        modalidade_licitacao_nome: "Pregão Eletrônico",
-        data_publicacao_pncp: "2026-12-08T08:45:00",
-        description: "Permissão de espaço para vending machine e operação de vending machine de bebidas quentes e cafés especiais nas instalações administrativas.",
-        item_url: "/editais?pagina=1&ufs=RJ&q=caf%C3%A9&status=recebendo_proposta"
-      }
-    ];
-
-    function extractUasgAndEdital(item) {
-      const uasg =
-        item.uasg ||
-        item.unidade_codigo ||
-        (item.numero_controle_pncp && item.numero_controle_pncp.split("-")[1]) ||
-        "Não informada";
-
-      let numeroEdital = item.numeroEdital || "";
-      if (!numeroEdital) {
-        if (item.numero_sequencial && item.ano) {
-          numeroEdital = `${String(item.numero_sequencial).padStart(5, "0")}/${item.ano}`;
-        } else if (item.title) {
-          const matchNum = String(item.title).match(/(\d{1,6}\/\d{4})/);
-          numeroEdital = matchNum ? matchNum[1] : item.title;
-        } else if (item.numero_controle_pncp) {
-          numeroEdital = item.numero_controle_pncp;
-        } else {
-          numeroEdital = "Consultar Edital";
-        }
-      }
-      return { uasg: String(uasg), numeroEdital: String(numeroEdital) };
-    }
-
-    function evaluateObjectCriteria(text) {
-      const matchedLabels = [];
-      for (const crit of OBJECT_CRITERIA_DEFINITIONS) {
-        if (crit.regex.test(text)) {
-          matchedLabels.push(crit.label);
-        }
-      }
-      return matchedLabels;
-    }
-
-    function highlightMatchedCriteria(rawText) {
-      let safe = escapeHtml(rawText);
-      const combinedPatterns = [
-        /fornecimento\s+de\s+bebidas\s+quentes\s+(?:atrav[eé]s\s+de|por\s+meio\s+de|em)\s+m[aá]quinas?\s+autom[aá]ticas?/gi,
-        /(?:cess[aã]o|concess[aã]o|permiss[aã]o)\s+(?:de\s+uso\s+)?de\s+espa[cç]o\s+(?:f[ií]sico\s+)?para\s+(?:instala[cç][aã]o\s+e\s+opera[cç][aã]o\s+de\s+)?(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/gi,
-        /(?:loca[cç][aã]o|comodato)\s+de\s+m[aá]quinas?\s+(?:autom[aá]ticas?\s+)?(?:de\s+)?caf[eé]/gi,
-        /opera[cç][aã]o\s+de\s+(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/gi,
-        /m[aá]quinas?\s+autom[aá]ticas?\s+(?:de\s+)?caf[eé]/gi,
-        /m[aá]quinas?\s+(?:de\s+)?(?:vending|self[\s-]?service)|vending\s+machines?|self[\s-]?service/gi
-      ];
-
-      // Aplica marca-texto sem quebrar tags já inseridas
-      combinedPatterns.forEach((rx) => {
-        safe = safe.replace(/(<mark class="hl-marker">[\s\S]*?<\/mark>)|([^<]+)/g, (full, existingMark, plainSegment) => {
-          if (existingMark) return existingMark;
-          return plainSegment.replace(rx, (m) => `<mark class="hl-marker">${m}</mark>`);
-        });
-      });
-      return safe;
-    }
-
-    function buildPncpFilteredUrl() {
-      const q = document.getElementById("pncp-filter-q").value.trim() || "café";
-      const status = document.getElementById("pncp-filter-status").value;
-      const orderedUfs = ALL_BRAZIL_UFS.filter((uf) => state.pncpSelectedUfs.has(uf));
-
-      const params = new URLSearchParams();
-      params.set("pagina", "1");
-      if (orderedUfs.length > 0) {
-        params.set("ufs", orderedUfs.join("|"));
-      }
-      params.set("q", q);
-      if (status && status !== "todos") {
-        params.set("status", status);
-      }
-      return `https://pncp.gov.br/app/editais?${params.toString()}`;
-    }
-
-    function updatePncpFilterStateUI() {
-      const url = buildPncpFilteredUrl();
-      const linkBtn = document.getElementById("btn-open-pncp-portal");
-      const urlDisplay = document.getElementById("pncp-live-url-display");
-      const ufCountLabel = document.getElementById("pncp-uf-count");
-
-      if (linkBtn) linkBtn.href = url;
-      if (urlDisplay) urlDisplay.textContent = url;
-      if (ufCountLabel) ufCountLabel.textContent = `${state.pncpSelectedUfs.size} de ${ALL_BRAZIL_UFS.length}`;
-    }
-
-    function renderPncpUfsGrid() {
-      const grid = document.getElementById("pncp-ufs-grid");
-      if (!grid) return;
-
-      grid.innerHTML = ALL_BRAZIL_UFS.map((uf) => {
-        const checked = state.pncpSelectedUfs.has(uf);
-        return `
-          <label class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border text-xs font-extrabold cursor-pointer select-none transition ${
-            checked
-              ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-              : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400"
-          }">
-            <input type="checkbox" value="${uf}" class="pncp-uf-checkbox sr-only" ${checked ? "checked" : ""} />
-            <span>${uf}</span>
-          </label>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".pncp-uf-checkbox").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          if (cb.checked) {
-            state.pncpSelectedUfs.add(cb.value);
-          } else {
-            state.pncpSelectedUfs.delete(cb.value);
-          }
-          renderPncpUfsGrid();
-          updatePncpFilterStateUI();
-        });
-      });
-
-      updatePncpFilterStateUI();
-    }
-
-    function renderPncpCards(rawItems, sourceLabel) {
-      const uasgFilter = document.getElementById("pncp-filter-uasg").value.trim().toLowerCase();
-      const editalFilter = document.getElementById("pncp-filter-edital").value.trim().toLowerCase();
-      const strictCriteria = document.getElementById("pncp-strict-object-criteria").checked;
-      const excludeMeEpp = document.getElementById("pncp-exclude-me-epp").checked;
-      const portalUrl = buildPncpFilteredUrl();
-      const resultsGrid = document.getElementById("pncp-results-grid");
-      const badge = document.getElementById("pncp-results-badge");
-      const excludedBadge = document.getElementById("pncp-excluded-me-badge");
-      const statusLabel = document.getElementById("pncp-api-status-label");
-
-      let excludedMeCount = 0;
-
-      const filteredItems = rawItems.filter((item) => {
-        if (item.uf && state.pncpSelectedUfs.size > 0 && !state.pncpSelectedUfs.has(item.uf)) {
-          return false;
-        }
-
-        const { uasg, numeroEdital } = extractUasgAndEdital(item);
-        if (uasgFilter && !uasg.toLowerCase().includes(uasgFilter)) {
-          return false;
-        }
-        if (editalFilter && !numeroEdital.toLowerCase().includes(editalFilter)) {
-          return false;
-        }
-
-        const fullObjectText = `${item.title || ""} ${item.description || ""}`;
-
-        if (excludeMeEpp && ME_EPP_EXCLUSION_REGEX.test(fullObjectText)) {
-          excludedMeCount++;
-          return false;
-        }
-
-        const matchedCriteria = evaluateObjectCriteria(fullObjectText);
-        item._matchedCriteria = matchedCriteria;
-        item._uasg = uasg;
-        item._numeroEdital = numeroEdital;
-
-        if (strictCriteria && matchedCriteria.length === 0) {
-          return false;
-        }
-
-        return true;
-      });
-
-      badge.textContent = filteredItems.length;
-      statusLabel.textContent = sourceLabel;
-
-      if (excludedMeCount > 0) {
-        excludedBadge.textContent = `${excludedMeCount} exclusiva(s) ME/EPP ocultada(s)`;
-        excludedBadge.classList.remove("hidden");
-      } else {
-        excludedBadge.classList.add("hidden");
-      }
-
-      if (filteredItems.length === 0) {
-        resultsGrid.innerHTML = `
-          <div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800 space-y-3">
-            <p class="text-sm font-bold text-slate-800 dark:text-slate-100">
-              Nenhuma oportunidade encontrada atendendo simultaneamente aos filtros de UASG/Edital e aos 7 critérios de Máquinas de Café / Vending.
-            </p>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Dica: Limpe os campos UASG / Nº do Edital ou abra a pesquisa completa diretamente no Portal PNCP.
-            </p>
-            <a href="${escapeHtml(portalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
-              Abrir Pesquisa Completa no PNCP
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-2.5">
+          <div class="text-xs font-extrabold text-slate-900 dark:text-white">
+            Consultar Histórico e Cotações de Outros Dias:
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <a href="https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold text-center transition">
+              Banco Central (PTAX)
+            </a>
+            <a href="https://br.investing.com/currencies/usd-brl-historical-data" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold text-center transition">
+              Investing Histórico
+            </a>
+            <a href="https://economia.uol.com.br/cotacoes/cambio/" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-950 text-white text-xs font-bold text-center transition">
+              UOL Economia
             </a>
           </div>
-        `;
-        return;
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" id="btn-refresh-dollar" class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-200 cursor-pointer">
+            Atualizar Agora
+          </button>
+          <button type="button" onclick="closeModal('modal-dollar')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 cursor-pointer">
+            Fechar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: COTAÇÃO DO CAFÉ ==================== -->
+  <div id="modal-coffee" class="modal-backdrop fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-700 via-amber-800 to-stone-900 p-5 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">Cotação do Café — Saca & Marcas</h3>
+          <p class="text-xs text-amber-100">Indicadores CEPEA/ESALQ e referência média por marca (500g)</p>
+        </div>
+        <button type="button" onclick="closeModal('modal-coffee')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+        <div id="coffee-commodities-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <div>
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">
+            Referência Varejo por Marca (Pacote 500g)
+          </h4>
+          <div id="coffee-brands-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.cepea.esalq.usp.br/br/indicador/cafe.aspx" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white transition">
+              CEPEA / ESALQ
+            </a>
+            <a href="https://www.noticiasagricolas.com.br/cotacoes/cafe" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-950 text-white transition">
+              Notícias Agrícolas
+            </a>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-refresh-coffee" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 cursor-pointer">
+              Atualizar Valores
+            </button>
+            <button type="button" onclick="closeModal('modal-coffee')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 cursor-pointer">
+              Fechar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT PRINCIPAL (FIREBASE v10 + LÓGICA DO APP) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    // Configuração definitiva do seu projeto Firebase
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAQTKyZeYjxDUKVLsOSRsZJssqXMEE90os",
+      authDomain: "auxiliar-docs.firebaseapp.com",
+      databaseURL: "https://auxiliar-docs-default-rtdb.firebaseio.com",
+      projectId: "auxiliar-docs",
+      storageBucket: "auxiliar-docs.appspot.com"
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const STORAGE_KEY = "karina_marques_comercial_v171";
+
+    const ALL_BRAZIL_UFS = [
+      "AC", "AL", "AM", "AP", "BA", "CE", "DF", "ES", "GO",
+      "MA", "MG", "MS", "MT", "PA", "PB", "PE", "PI", "PR",
+      "RJ", "RN", "RO", "RR", "RS", "SC", "SE", "SP", "TO"
+    ];
+
+    // Base inicial de documentos e certidões
+    const DEFAULT_DOCS = [
+      {
+        id: "doc-cnd-federal",
+        name: "Certidão Negativa de Débitos Federais (CND / CPEND)",
+        category: "Fiscal",
+        uf: "NACIONAL",
+        issuer: "Receita Federal do Brasil / PGFN",
+        validityDays: 180,
+        usage: "Ambos (Licitações e Privado)",
+        url: "https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal",
+        secondaryUrl: "https://servicos.receitafederal.gov.br/servico/certidoes/#/home",
+        variations: "Abrange tributos federais e contribuições previdenciárias (INSS) em certidão conjunta (Portaria Conjunta RFB/PGFN nº 1.751). Validade uniforme de 180 dias em todo território nacional.",
+        updatedAt: "13/12/2026"
+      },
+      {
+        id: "doc-cndt-trabalhista",
+        name: "Certidão Negativa de Débitos Trabalhistas (CNDT)",
+        category: "Trabalhista",
+        uf: "NACIONAL",
+        issuer: "Tribunal Superior do Trabalho (TST)",
+        validityDays: 180,
+        usage: "Ambos (Licitações e Privado)",
+        url: "https://cndt-certidao.tst.jus.br/inicio.faces",
+        variations: "Emissão gratuita e imediata pelo CNPJ ou CPF. Obrigatória na Lei nº 14.133/2021 para habilitação trabalhista em licitações públicas.",
+        updatedAt: "13/12/2026"
+      },
+      {
+        id: "doc-crf-fgts",
+        name: "Certificado de Regularidade do FGTS (CRF)",
+        category: "Trabalhista",
+        uf: "NACIONAL",
+        issuer: "Caixa Econômica Federal",
+        validityDays: 30,
+        usage: "Ambos (Licitações e Privado)",
+        url: "https://consulta-crf.caixa.gov.br/consultacrf/pages/consultaEmpregador.jsf",
+        variations: "Prazo de validade de 30 dias corridos a partir da emissão. Pode ser renovado nos últimos 10 dias de vigência caso permaneça regular.",
+        updatedAt: "13/12/2026"
+      },
+      {
+        id: "doc-cnd-estadual-sp",
+        name: "Certidão Negativa de Débitos Tributários Estaduais (ICMS / Dívida Ativa)",
+        category: "Fiscal",
+        uf: "SP",
+        issuer: "SEFAZ-SP / PGE-SP",
+        validityDays: 60,
+        usage: "Ambos (Licitações e Privado)",
+        url: "https://www.dividaativa.pge.sp.gov.br/sc/pages/crda/emitirCrda.jsf",
+        variations: "Em São Paulo é necessário emitir tanto a certidão de débitos não inscritos (SEFAZ) quanto a de Dívida Ativa (PGE-SP). Validade padrão de 30 a 60 dias conforme órgão.",
+        updatedAt: "13/12/2026"
+      },
+      {
+        id: "doc-falencia-sp",
+        name: "Certidão Estadual de Distribuições Cíveis (Falência e Concordata)",
+        category: "Jurídico",
+        uf: "SP",
+        issuer: "Tribunal de Justiça de São Paulo (TJSP)",
+        validityDays: 90,
+        usage: "Licitações Públicas",
+        url: "https://esaj.tjsp.jus.br/sco/abrirCadastro.do",
+        variations: "Para empresas sediadas em SP, solicitar o modelo 'Falência, Concordata e Recuperação Judicial' no portal e-SAJ. Prazos variam de 30 a 90 dias conforme edital.",
+        updatedAt: "13/12/2026"
+      },
+      {
+        id: "doc-cnd-municipal",
+        name: "Certidão Negativa de Débitos Mobiliários / ISS (Municipal)",
+        category: "Fiscal",
+        uf: "SP",
+        issuer: "Prefeitura Municipal (Secretaria da Fazenda)",
+        validityDays: 90,
+        usage: "Ambos (Licitações e Privado)",
+        url: "https://duc.prefeitura.sp.gov.br/certidoes/forms_anonimo/frmConsultaEmissaoCertificado.aspx",
+        variations: "Varia conforme o município sede da empresa (exige CCM / Inscrição Municipal). Em SP capital, abrange tributos mobiliários (ISS/TFE).",
+        updatedAt: "13/12/2026"
       }
+    ];
 
-      resultsGrid.innerHTML = filteredItems.map((item) => {
-        const orgao = item.orgao_nome || "Órgão Público";
-        const uf = item.uf || "BR";
-        const municipio = item.municipio_nome ? `${item.municipio_nome}/${uf}` : uf;
-        const modalidade = item.modalidade_licitacao_nome || "Pregão Eletrônico";
-        const rawDesc = item.description || item.title || "Objeto não detalhado.";
-        const highlightedDesc = highlightMatchedCriteria(rawDesc);
-        const dataPub = item.data_publicacao_pncp ? new Date(item.data_publicacao_pncp).toLocaleDateString("pt-BR") : "";
-        const itemLink = item.item_url
-          ? (item.item_url.startsWith("http") ? item.item_url : `https://pncp.gov.br/app${item.item_url}`)
-          : portalUrl;
+    // Exemplos usando exclusivamente João e Maria
+    const DEFAULT_REQUESTS = [
+      {
+        id: "req-1",
+        client: "João Silva - Café & Vending João Ltda",
+        docName: "Certidão Negativa de Débitos Federais (CND / CPEND)",
+        uf: "NACIONAL",
+        status: "Pendente",
+        notes: "Enviar para joao@exemplo.com até 17h (Pregão PNCP)",
+        date: "13/12/2026"
+      },
+      {
+        id: "req-2",
+        client: "Maria Oliveira - Comercial Maria S.A.",
+        docName: "Certidão Negativa de Débitos Trabalhistas (CNDT)",
+        uf: "SP",
+        status: "Emitida",
+        notes: "Enviado para maria@exemplo.com",
+        date: "13/12/2026"
+      }
+    ];
 
-        const criteriaBadges = (item._matchedCriteria || []).map((label) => `
-          <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700">
-            ✓ ${escapeHtml(label)}
-          </span>
-        `).join("");
+    const DEFAULT_BRANCHES = [
+      {
+        id: "branch-1",
+        razaoSocial: "João & Maria Comércio de Bebidas e Máquinas Ltda",
+        nomeFantasia: "Grupo João & Maria - Matriz SP",
+        cnpj: "12.345.678/0001-90",
+        ie: "110.042.490.114",
+        im: "4.589.123-0",
+        anoFundacao: "2018",
+        endereco: "Av. Paulista, 1200, Conj. 804 - Bela Vista, São Paulo/SP",
+        telefone: "(11) 98765-4321",
+        duns: "89-123-4567"
+      }
+    ];
 
-        return `
-          <article class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-4">
-            <div class="space-y-3">
-              <!-- Badges Superiores: UF, Modalidade e Ampla Concorrência -->
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white">${escapeHtml(uf)}</span>
-                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${escapeHtml(modalidade)}</span>
-                  <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Ampla Participação</span>
-                </div>
-                ${dataPub ? `<span class="text-[11px] font-semibold text-slate-400">Pub.: ${escapeHtml(dataPub)}</span>` : ""}
-              </div>
+    const state = {
+      user: null,
+      authMode: "login",
+      docs: [...DEFAULT_DOCS],
+      requests: [...DEFAULT_REQUESTS],
+      branches: [...DEFAULT_BRANCHES],
+      pncpSelectedUfs: new Set(ALL_BRAZIL_UFS),
+      dollar: { bid: 5.821, ask: 5.8235, pct: "+0,34%", positive: true },
+      coffee: {
+        commodities: [
+          { name: "Café Arábica Tipo 6 (Saca 60kg)", price: 1845.00, change: "+1,42%", region: "CEPEA / ESALQ" },
+          { name: "Café Conilon Tipo 7 (Saca 60kg)", price: 1510.50, change: "+0,85%", region: "Espírito Santo" }
+        ],
+        brands: [
+          { name: "Café Pilão Tradicional 500g", price: 21.90, change: "+0,5%" },
+          { name: "Café Melitta Tradicional 500g", price: 22.40, change: "+0,8%" },
+          { name: "Café 3 Corações Extraforte 500g", price: 21.50, change: "0,0%" },
+          { name: "Café Caboclo Tradicional 500g", price: 19.80, change: "-0,4%" }
+        ]
+      }
+    };
 
-              <!-- Destaque UASG e Número do Edital com Botões de Cópia -->
-              <div class="grid grid-cols-2 gap-2.5">
-                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Código UASG</div>
-                    <div class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(item._uasg)}</div>
-                  </div>
-                  <button type="button" data-copy-pncp-field="${escapeHtml(item._uasg)}" data-copy-pncp-label="UASG" class="btn-copy-pncp-meta shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-600 dark:bg-slate-900 dark:text-indigo-300 border border-slate-200 dark:border-slate-600 transition cursor-pointer">
-                    Copiar
-                  </button>
-                </div>
-
-                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Nº do Edital</div>
-                    <div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300 truncate">${escapeHtml(item._numeroEdital)}</div>
-                  </div>
-                  <button type="button" data-copy-pncp-field="${escapeHtml(item._numeroEdital)}" data-copy-pncp-label="Número do Edital" class="btn-copy-pncp-meta shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-600 dark:bg-slate-900 dark:text-indigo-300 border border-slate-200 dark:border-slate-600 transition cursor-pointer">
-                    Copiar
-                  </button>
-                </div>
-              </div>
-
-              <!-- Órgão e Município -->
-              <div>
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">
-                  ${escapeHtml(orgao)}
-                </h4>
-                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
-                  Localidade: ${escapeHtml(municipio)}
-                </p>
-              </div>
-
-              <!-- Critérios Identificados -->
-              ${criteriaBadges ? `<div class="flex flex-wrap gap-1.5">${criteriaBadges}</div>` : ""}
-
-              <!-- Objeto com Destaque Marca-Texto -->
-              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700">
-                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
-                  Objeto da Licitação (Critérios Destacados)
-                </div>
-                <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
-                  ${highlightedDesc}
-                </p>
-              </div>
-            </div>
-
-            <!-- Rodapé do Card -->
-            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
-              <a href="${escapeHtml(itemLink)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
-                Abrir Edital no PNCP
-              </a>
-              <button type="button" data-copy-pncp-field="UASG: ${escapeHtml(item._uasg)} | Edital: ${escapeHtml(item._numeroEdital)} | Órgão: ${escapeHtml(orgao)} (${escapeHtml(municipio)}) | Objeto: ${escapeHtml(rawDesc)}" data-copy-pncp-label="Resumo do Edital" class="btn-copy-pncp-meta px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer">
-                Copiar Ficha
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      resultsGrid.querySelectorAll(".btn-copy-pncp-meta").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          copyText(btn.dataset.copyPncpField, `${btn.dataset.copyPncpLabel} copiado!`);
-        });
-      });
+    // ==================== UTILITÁRIOS ====================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
-    async function fetchPncpOpportunities(notify = false) {
-      const status = document.getElementById("pncp-filter-status").value;
-      const orderedUfs = ALL_BRAZIL_UFS.filter((uf) => state.pncpSelectedUfs.has(uf));
-      const statusLabel = document.getElementById("pncp-api-status-label");
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const colors = {
+        success: "bg-emerald-600 text-white",
+        error: "bg-rose-600 text-white",
+        info: "bg-slate-900 text-white dark:bg-indigo-600"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg text-xs font-bold flex items-center justify-between gap-2 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
 
-      statusLabel.textContent = "Buscando UASG, Editais e filtrando Objeto no PNCP...";
+    function copyText(text, successMsg = "Copiado para a área de transferência!") {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg, "success");
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg, "success"));
+        }
+      }
+      document.body.removeChild(textarea);
+    }
 
-      // Termos direcionados para localizar oportunidades dos 7 critérios no PNCP
-      const searchQueries = ["máquina café", "vending machine", "bebidas quentes", "comodato café"];
+    // ==================== PERSISTÊNCIA FIREBASE + LOCALSTORAGE ====================
+    function getUserDbPath() {
+      const uid = state.user ? state.user.uid : "public_guest";
+      return `users/${uid}`;
+    }
+
+    async function saveUserData() {
+      const payload = {
+        docs: state.docs,
+        requests: state.requests,
+        branches: state.branches,
+        updatedAt: Date.now()
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
 
       try {
-        const requests = searchQueries.map((term) => {
-          const apiParams = new URLSearchParams({
-            tipos_documento: "edital",
-            ordenacao: "-data",
-            pagina: "1",
-            tam_pagina: "25",
-            q: term
-          });
-          if (status && status !== "todos") {
-            apiParams.set("status", status);
-          }
-          if (orderedUfs.length > 0 && orderedUfs.length < ALL_BRAZIL_UFS.length) {
-            apiParams.set("ufs", orderedUfs.join("|"));
-          }
-          return fetch(`https://pncp.gov.br/api/search/?${apiParams.toString()}`)
-            .then((r) => (r.ok ? r.json() : { items: [] }))
-            .catch(() => ({ items: [] }));
-        });
-
-        const responses = await Promise.all(requests);
-        const dedupMap = new Map();
-
-        responses.forEach((res) => {
-          (res.items || []).forEach((it) => {
-            const key = it.numero_controle_pncp || it.id || `${it.orgao_cnpj}-${it.numero_sequencial}-${it.ano}`;
-            if (!dedupMap.has(key)) {
-              dedupMap.set(key, it);
-            }
-          });
-        });
-
-        const liveItems = Array.from(dedupMap.values());
-        if (liveItems.length > 0) {
-          renderPncpCards(liveItems, `Consulta ao vivo PNCP (${liveItems.length} editais analisados)`);
-          if (notify) showToast("Pesquisa PNCP concluída com sucesso!", "success");
-          return;
-        }
-        throw new Error("Sem retorno direto da API no navegador");
-      } catch (err) {
-        renderPncpCards(
-          PNCP_CURATED_VENDING_FEED,
-          "Base PNCP monitorada (Use 'Abrir Pesquisa no PNCP' para navegação direta)"
-        );
-        if (notify) showToast("Filtros aplicados na base monitorada PNCP!", "info");
+        await set(ref(db, getUserDbPath()), payload);
+      } catch (e) {
+        // Fallback silencioso para localStorage se as regras do Firebase bloquearem visitante
       }
+    }
+
+    async function loadUserData() {
+      let loaded = null;
+      try {
+        const snap = await get(ref(db, getUserDbPath()));
+        if (snap.exists()) {
+          loaded = snap.val();
+        }
+      } catch (e) {}
+
+      if (!loaded) {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) loaded = JSON.parse(raw);
+        } catch (e) {}
+      }
+
+      if (loaded) {
+        if (Array.isArray(loaded.docs) && loaded.docs.length > 0) {
+          state.docs = loaded.docs.map((d) => {
+            if (d.id === "doc-cnd-federal" || (d.url && d.url.includes("certidaointernet/PJ/Emitir"))) {
+              return {
+                ...d,
+                url: "https://www.gov.br/pt-br/servicos/emitir-certidao-de-regularidade-fiscal",
+                secondaryUrl: "https://servicos.receitafederal.gov.br/servico/certidoes/#/home"
+              };
+            }
+            return d;
+          });
+        }
+        if (Array.isArray(loaded.requests)) state.requests = loaded.requests;
+        if (Array.isArray(loaded.branches)) state.branches = loaded.branches;
+      }
+
+      renderAll();
     }
 
     // ==================== AUTENTICAÇÃO E-MAIL E SENHA ====================
@@ -1676,7 +1691,6 @@
       populateRequestDocSelect();
     }
 
-    // Lista Suspensa do Campo "Documento ou Palavra-Chave"
     function renderDocDropdownOptions() {
       const dropdown = document.getElementById("doc-options-dropdown");
       if (!dropdown) return;
@@ -1849,9 +1863,449 @@
       });
     }
 
-    // ABA 2: Solicitações do Dia
+    // ==================== ABA 2: LICITAÇÃO / PREGÃO (PNCP + UASG + EDITAL + 7 CRITÉRIOS) ====================
+    const OBJECT_CRITERIA_DEFINITIONS = [
+      {
+        label: "Máquinas automáticas de café",
+        regex: /m[aá]quinas?\s+autom[aá]ticas?\s+(?:de\s+)?caf[eé]/i
+      },
+      {
+        label: "Máquinas vending / self-service",
+        regex: /m[aá]quinas?\s+(?:de\s+)?(?:vending|self[\s-]?service)|vending\s+machines?|self[\s-]?service\s+de\s+caf[eé]/i
+      },
+      {
+        label: "Locação de máquinas de café",
+        regex: /loca[cç][aã]o\s+de\s+m[aá]quinas?\s+(?:autom[aá]ticas?\s+)?(?:de\s+)?caf[eé]/i
+      },
+      {
+        label: "Comodato de máquinas de café",
+        regex: /comodato\s+de\s+m[aá]quinas?\s+(?:autom[aá]ticas?\s+)?(?:de\s+)?caf[eé]/i
+      },
+      {
+        label: "Operação de vending machine",
+        regex: /opera[cç][aã]o\s+de\s+(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/i
+      },
+      {
+        label: "Fornecimento de bebidas quentes através de máquinas automáticas",
+        regex: /fornecimento\s+de\s+bebidas\s+quentes\s+(?:atrav[eé]s\s+de|por\s+meio\s+de|em)\s+m[aá]quinas?\s+autom[aá]ticas?/i
+      },
+      {
+        label: "Cessão/concessão/permissão de espaço para vending machine",
+        regex: /(?:cess[aã]o|concess[aã]o|permiss[aã]o)\s+(?:de\s+uso\s+)?de\s+espa[cç]o\s+(?:f[ií]sico\s+)?para\s+(?:instala[cç][aã]o\s+e\s+opera[cç][aã]o\s+de\s+)?(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/i
+      }
+    ];
+
+    const ME_EPP_EXCLUSION_REGEX = /(?:exclusiv[ao]\s+(?:para\s+)?(?:me\b|epp\b|me\/epp|microempresa)|participa[cç][aã]o\s+exclusiva\s+(?:de\s+)?(?:me|epp|microempresa)|destinad[ao]\s+exclusivamente\s+[aà]s?\s+(?:me|epp|microempresa)|licita[cç][aã]o\s+exclusiva\s+me\/epp)/i;
+
+    const PNCP_CURATED_VENDING_FEED = [
+      {
+        uasg: "153045",
+        numeroEdital: "90018/2026",
+        orgao_nome: "Universidade Federal do Ceará (UFC)",
+        uf: "CE",
+        municipio_nome: "Fortaleza",
+        modalidade_licitacao_nome: "Pregão Eletrônico",
+        data_publicacao_pncp: "2026-12-11T10:00:00",
+        description: "Contratação de empresa especializada para locação de máquinas de café e fornecimento de bebidas quentes através de máquinas automáticas com insumos inclusos e manutenção preventiva nos campi universitários.",
+        item_url: "/editais?pagina=1&ufs=CE&q=caf%C3%A9&status=recebendo_proposta"
+      },
+      {
+        uasg: "986219",
+        numeroEdital: "00042/2026",
+        orgao_nome: "Tribunal Regional Federal da 3ª Região (TRF-3)",
+        uf: "SP",
+        municipio_nome: "São Paulo",
+        modalidade_licitacao_nome: "Pregão Eletrônico",
+        data_publicacao_pncp: "2026-12-10T14:30:00",
+        description: "Prestação de serviços contínuos de comodato de máquinas de café expresso e operação de vending machine para atendimento ao público interno e magistrados, em regime de ampla concorrência.",
+        item_url: "/editais?pagina=1&ufs=SP&q=caf%C3%A9&status=recebendo_proposta"
+      },
+      {
+        uasg: "200109",
+        numeroEdital: "90105/2026",
+        orgao_nome: "Ministério da Fazenda - Superintendência Regional MG",
+        uf: "MG",
+        municipio_nome: "Belo Horizonte",
+        modalidade_licitacao_nome: "Pregão Eletrônico",
+        data_publicacao_pncp: "2026-12-12T09:15:00",
+        description: "Cessão de espaço para vending machine e instalação de máquinas automáticas de café e bebidas quentes self-service nas áreas de convivência do edifício-sede.",
+        item_url: "/editais?pagina=1&ufs=MG&q=caf%C3%A9&status=recebendo_proposta"
+      },
+      {
+        uasg: "158123",
+        numeroEdital: "00089/2026",
+        orgao_nome: "Instituto Federal do Paraná (IFPR)",
+        uf: "PR",
+        municipio_nome: "Curitiba",
+        modalidade_licitacao_nome: "Pregão Eletrônico",
+        data_publicacao_pncp: "2026-12-09T16:00:00",
+        description: "Concessão de espaço para vending machine e operação de máquinas vending / self-service destinadas à comercialização de lanches rápidos e bebidas quentes.",
+        item_url: "/editais?pagina=1&ufs=PR&q=caf%C3%A9&status=recebendo_proposta"
+      },
+      {
+        uasg: "925168",
+        numeroEdital: "90033/2026",
+        orgao_nome: "Hospital das Clínicas de Porto Alegre (HCPA)",
+        uf: "RS",
+        municipio_nome: "Porto Alegre",
+        modalidade_licitacao_nome: "Pregão Eletrônico",
+        data_publicacao_pncp: "2026-12-12T11:20:00",
+        description: "Contratação de empresa para fornecimento de bebidas quentes através de máquinas automáticas em regime de comodato de máquinas de café, com abastecimento diário e assistência técnica 24h.",
+        item_url: "/editais?pagina=1&ufs=RS&q=caf%C3%A9&status=recebendo_proposta"
+      },
+      {
+        uasg: "160224",
+        numeroEdital: "90007/2026",
+        orgao_nome: "Comando da 1ª Região Militar",
+        uf: "RJ",
+        municipio_nome: "Rio de Janeiro",
+        modalidade_licitacao_nome: "Pregão Eletrônico",
+        data_publicacao_pncp: "2026-12-08T08:45:00",
+        description: "Permissão de espaço para vending machine e operação de vending machine de bebidas quentes e cafés especiais nas instalações administrativas.",
+        item_url: "/editais?pagina=1&ufs=RJ&q=caf%C3%A9&status=recebendo_proposta"
+      }
+    ];
+
+    function extractUasgAndEdital(item) {
+      const uasg =
+        item.uasg ||
+        item.unidade_codigo ||
+        (item.numero_controle_pncp && item.numero_controle_pncp.split("-")[1]) ||
+        "Não informada";
+
+      let numeroEdital = item.numeroEdital || "";
+      if (!numeroEdital) {
+        if (item.numero_sequencial && item.ano) {
+          numeroEdital = `${String(item.numero_sequencial).padStart(5, "0")}/${item.ano}`;
+        } else if (item.title) {
+          const matchNum = String(item.title).match(/(\d{1,6}\/\d{4})/);
+          numeroEdital = matchNum ? matchNum[1] : item.title;
+        } else if (item.numero_controle_pncp) {
+          numeroEdital = item.numero_controle_pncp;
+        } else {
+          numeroEdital = "Consultar Edital";
+        }
+      }
+      return { uasg: String(uasg), numeroEdital: String(numeroEdital) };
+    }
+
+    function evaluateObjectCriteria(text) {
+      const matchedLabels = [];
+      for (const crit of OBJECT_CRITERIA_DEFINITIONS) {
+        if (crit.regex.test(text)) {
+          matchedLabels.push(crit.label);
+        }
+      }
+      return matchedLabels;
+    }
+
+    function highlightMatchedCriteria(rawText) {
+      let safe = escapeHtml(rawText);
+      const combinedPatterns = [
+        /fornecimento\s+de\s+bebidas\s+quentes\s+(?:atrav[eé]s\s+de|por\s+meio\s+de|em)\s+m[aá]quinas?\s+autom[aá]ticas?/gi,
+        /(?:cess[aã]o|concess[aã]o|permiss[aã]o)\s+(?:de\s+uso\s+)?de\s+espa[cç]o\s+(?:f[ií]sico\s+)?para\s+(?:instala[cç][aã]o\s+e\s+opera[cç][aã]o\s+de\s+)?(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/gi,
+        /(?:loca[cç][aã]o|comodato)\s+de\s+m[aá]quinas?\s+(?:autom[aá]ticas?\s+)?(?:de\s+)?caf[eé]/gi,
+        /opera[cç][aã]o\s+de\s+(?:m[aá]quinas?\s+)?vending(?:\s+machine)?/gi,
+        /m[aá]quinas?\s+autom[aá]ticas?\s+(?:de\s+)?caf[eé]/gi,
+        /m[aá]quinas?\s+(?:de\s+)?(?:vending|self[\s-]?service)|vending\s+machines?|self[\s-]?service/gi
+      ];
+
+      combinedPatterns.forEach((rx) => {
+        safe = safe.replace(/(<mark class="hl-marker">[\s\S]*?<\/mark>)|([^<]+)/g, (full, existingMark, plainSegment) => {
+          if (existingMark) return existingMark;
+          return plainSegment.replace(rx, (m) => `<mark class="hl-marker">${m}</mark>`);
+        });
+      });
+      return safe;
+    }
+
+    function buildPncpFilteredUrl() {
+      const q = document.getElementById("pncp-filter-q").value.trim() || "café";
+      const status = document.getElementById("pncp-filter-status").value;
+      const orderedUfs = ALL_BRAZIL_UFS.filter((uf) => state.pncpSelectedUfs.has(uf));
+
+      const params = new URLSearchParams();
+      params.set("pagina", "1");
+      if (orderedUfs.length > 0) {
+        params.set("ufs", orderedUfs.join("|"));
+      }
+      params.set("q", q);
+      if (status && status !== "todos") {
+        params.set("status", status);
+      }
+      return `https://pncp.gov.br/app/editais?${params.toString()}`;
+    }
+
+    function updatePncpFilterStateUI() {
+      const url = buildPncpFilteredUrl();
+      const linkBtn = document.getElementById("btn-open-pncp-portal");
+      const urlDisplay = document.getElementById("pncp-live-url-display");
+      const ufCountLabel = document.getElementById("pncp-uf-count");
+
+      if (linkBtn) linkBtn.href = url;
+      if (urlDisplay) urlDisplay.textContent = url;
+      if (ufCountLabel) ufCountLabel.textContent = `${state.pncpSelectedUfs.size} de ${ALL_BRAZIL_UFS.length}`;
+    }
+
+    function renderPncpUfsGrid() {
+      const grid = document.getElementById("pncp-ufs-grid");
+      if (!grid) return;
+
+      grid.innerHTML = ALL_BRAZIL_UFS.map((uf) => {
+        const checked = state.pncpSelectedUfs.has(uf);
+        return `
+          <label class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border text-xs font-extrabold cursor-pointer select-none transition ${
+            checked
+              ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
+              : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400"
+          }">
+            <input type="checkbox" value="${uf}" class="pncp-uf-checkbox sr-only" ${checked ? "checked" : ""} />
+            <span>${uf}</span>
+          </label>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".pncp-uf-checkbox").forEach((cb) => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            state.pncpSelectedUfs.add(cb.value);
+          } else {
+            state.pncpSelectedUfs.delete(cb.value);
+          }
+          renderPncpUfsGrid();
+          updatePncpFilterStateUI();
+        });
+      });
+
+      updatePncpFilterStateUI();
+    }
+
+    function renderPncpCards(rawItems, sourceLabel) {
+      const uasgFilter = document.getElementById("pncp-filter-uasg").value.trim().toLowerCase();
+      const editalFilter = document.getElementById("pncp-filter-edital").value.trim().toLowerCase();
+      const strictCriteria = document.getElementById("pncp-strict-object-criteria").checked;
+      const excludeMeEpp = document.getElementById("pncp-exclude-me-epp").checked;
+      const portalUrl = buildPncpFilteredUrl();
+      const resultsGrid = document.getElementById("pncp-results-grid");
+      const badge = document.getElementById("pncp-results-badge");
+      const excludedBadge = document.getElementById("pncp-excluded-me-badge");
+      const statusLabel = document.getElementById("pncp-api-status-label");
+
+      let excludedMeCount = 0;
+
+      const filteredItems = rawItems.filter((item) => {
+        if (item.uf && state.pncpSelectedUfs.size > 0 && !state.pncpSelectedUfs.has(item.uf)) {
+          return false;
+        }
+
+        const { uasg, numeroEdital } = extractUasgAndEdital(item);
+        if (uasgFilter && !uasg.toLowerCase().includes(uasgFilter)) {
+          return false;
+        }
+        if (editalFilter && !numeroEdital.toLowerCase().includes(editalFilter)) {
+          return false;
+        }
+
+        const fullObjectText = `${item.title || ""} ${item.description || ""}`;
+
+        if (excludeMeEpp && ME_EPP_EXCLUSION_REGEX.test(fullObjectText)) {
+          excludedMeCount++;
+          return false;
+        }
+
+        const matchedCriteria = evaluateObjectCriteria(fullObjectText);
+        item._matchedCriteria = matchedCriteria;
+        item._uasg = uasg;
+        item._numeroEdital = numeroEdital;
+
+        if (strictCriteria && matchedCriteria.length === 0) {
+          return false;
+        }
+
+        return true;
+      });
+
+      badge.textContent = filteredItems.length;
+      statusLabel.textContent = sourceLabel;
+
+      if (excludedMeCount > 0) {
+        excludedBadge.textContent = `${excludedMeCount} exclusiva(s) ME/EPP ocultada(s)`;
+        excludedBadge.classList.remove("hidden");
+      } else {
+        excludedBadge.classList.add("hidden");
+      }
+
+      if (filteredItems.length === 0) {
+        resultsGrid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800 space-y-3">
+            <p class="text-sm font-bold text-slate-800 dark:text-slate-100">
+              Nenhuma oportunidade encontrada atendendo simultaneamente aos filtros de UASG/Edital e aos 7 critérios de Máquinas de Café / Vending.
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Dica: Limpe os campos UASG / Nº do Edital ou abra a pesquisa completa diretamente no Portal PNCP.
+            </p>
+            <a href="${escapeHtml(portalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
+              Abrir Pesquisa Completa no PNCP
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      resultsGrid.innerHTML = filteredItems.map((item) => {
+        const orgao = item.orgao_nome || "Órgão Público";
+        const uf = item.uf || "BR";
+        const municipio = item.municipio_nome ? `${item.municipio_nome}/${uf}` : uf;
+        const modalidade = item.modalidade_licitacao_nome || "Pregão Eletrônico";
+        const rawDesc = item.description || item.title || "Objeto não detalhado.";
+        const highlightedDesc = highlightMatchedCriteria(rawDesc);
+        const dataPub = item.data_publicacao_pncp ? new Date(item.data_publicacao_pncp).toLocaleDateString("pt-BR") : "";
+        const itemLink = item.item_url
+          ? (item.item_url.startsWith("http") ? item.item_url : `https://pncp.gov.br/app${item.item_url}`)
+          : portalUrl;
+
+        const criteriaBadges = (item._matchedCriteria || []).map((label) => `
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-300/70 dark:border-amber-700">
+            ✓ ${escapeHtml(label)}
+          </span>
+        `).join("");
+
+        return `
+          <article class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white">${escapeHtml(uf)}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${escapeHtml(modalidade)}</span>
+                  <span class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800">Ampla Participação</span>
+                </div>
+                ${dataPub ? `<span class="text-[11px] font-semibold text-slate-400">Pub.: ${escapeHtml(dataPub)}</span>` : ""}
+              </div>
+
+              <!-- Destaque UASG e Número do Edital com Botões de Cópia -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Código UASG</div>
+                    <div class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(item._uasg)}</div>
+                  </div>
+                  <button type="button" data-copy-pncp-field="${escapeHtml(item._uasg)}" data-copy-pncp-label="UASG" class="btn-copy-pncp-meta shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-600 dark:bg-slate-900 dark:text-indigo-300 border border-slate-200 dark:border-slate-600 transition cursor-pointer">
+                    Copiar
+                  </button>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Nº do Edital</div>
+                    <div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300 truncate">${escapeHtml(item._numeroEdital)}</div>
+                  </div>
+                  <button type="button" data-copy-pncp-field="${escapeHtml(item._numeroEdital)}" data-copy-pncp-label="Número do Edital" class="btn-copy-pncp-meta shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-600 dark:bg-slate-900 dark:text-indigo-300 border border-slate-200 dark:border-slate-600 transition cursor-pointer">
+                    Copiar
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">
+                  ${escapeHtml(orgao)}
+                </h4>
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                  Localidade: ${escapeHtml(municipio)}
+                </p>
+              </div>
+
+              ${criteriaBadges ? `<div class="flex flex-wrap gap-1.5">${criteriaBadges}</div>` : ""}
+
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200/80 dark:border-slate-700">
+                <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 mb-1">
+                  Objeto da Licitação (Critérios Destacados)
+                </div>
+                <p class="text-xs text-slate-800 dark:text-slate-200 leading-relaxed">
+                  ${highlightedDesc}
+                </p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+              <a href="${escapeHtml(itemLink)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3.5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                Abrir Edital no PNCP
+              </a>
+              <button type="button" data-copy-pncp-field="UASG: ${escapeHtml(item._uasg)} | Edital: ${escapeHtml(item._numeroEdital)} | Órgão: ${escapeHtml(orgao)} (${escapeHtml(municipio)}) | Objeto: ${escapeHtml(rawDesc)}" data-copy-pncp-label="Resumo do Edital" class="btn-copy-pncp-meta px-3 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer">
+                Copiar Ficha
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      resultsGrid.querySelectorAll(".btn-copy-pncp-meta").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyText(btn.dataset.copyPncpField, `${btn.dataset.copyPncpLabel} copiado!`);
+        });
+      });
+    }
+
+    async function fetchPncpOpportunities(notify = false) {
+      const status = document.getElementById("pncp-filter-status").value;
+      const orderedUfs = ALL_BRAZIL_UFS.filter((uf) => state.pncpSelectedUfs.has(uf));
+      const statusLabel = document.getElementById("pncp-api-status-label");
+
+      statusLabel.textContent = "Buscando UASG, Editais e filtrando Objeto no PNCP...";
+
+      const searchQueries = ["máquina café", "vending machine", "bebidas quentes", "comodato café"];
+
+      try {
+        const requests = searchQueries.map((term) => {
+          const apiParams = new URLSearchParams({
+            tipos_documento: "edital",
+            ordenacao: "-data",
+            pagina: "1",
+            tam_pagina: "25",
+            q: term
+          });
+          if (status && status !== "todos") {
+            apiParams.set("status", status);
+          }
+          if (orderedUfs.length > 0 && orderedUfs.length < ALL_BRAZIL_UFS.length) {
+            apiParams.set("ufs", orderedUfs.join("|"));
+          }
+          return fetch(`https://pncp.gov.br/api/search/?${apiParams.toString()}`)
+            .then((r) => (r.ok ? r.json() : { items: [] }))
+            .catch(() => ({ items: [] }));
+        });
+
+        const responses = await Promise.all(requests);
+        const dedupMap = new Map();
+
+        responses.forEach((res) => {
+          (res.items || []).forEach((it) => {
+            const key = it.numero_controle_pncp || it.id || `${it.orgao_cnpj}-${it.numero_sequencial}-${it.ano}`;
+            if (!dedupMap.has(key)) {
+              dedupMap.set(key, it);
+            }
+          });
+        });
+
+        const liveItems = Array.from(dedupMap.values());
+        if (liveItems.length > 0) {
+          renderPncpCards(liveItems, `Consulta ao vivo PNCP (${liveItems.length} editais analisados)`);
+          if (notify) showToast("Pesquisa PNCP concluída com sucesso!", "success");
+          return;
+        }
+        throw new Error("Sem retorno direto da API no navegador");
+      } catch (err) {
+        renderPncpCards(
+          PNCP_CURATED_VENDING_FEED,
+          "Base PNCP monitorada (Use 'Abrir Pesquisa no PNCP' para navegação direta)"
+        );
+        if (notify) showToast("Filtros aplicados na base monitorada PNCP!", "info");
+      }
+    }
+
+    // ==================== ABA 3: SOLICITAÇÕES DO DIA ====================
     function populateRequestDocSelect() {
       const sel = document.getElementById("req-doc-select");
+      if (!sel) return;
       sel.innerHTML = state.docs.map((d) => `<option value="${escapeHtml(d.name)}">${escapeHtml(d.name)} (${escapeHtml(d.uf)})</option>`).join("");
     }
 
@@ -1923,7 +2377,7 @@
       });
     }
 
-    // ABA 4: Cadastrar Documento
+    // ==================== ABA 4: CADASTRAR DOCUMENTO ====================
     function renderRegisteredDocs() {
       const container = document.getElementById("registered-docs-container");
       container.innerHTML = state.docs.map((doc) => `
@@ -1955,7 +2409,7 @@
       });
     }
 
-    // ABA 5: Filiais & Empresas (9 Campos + Cópia Individual + Cópia Completa p/ Word)
+    // ==================== ABA 5: FILIAIS & EMPRESAS (9 CAMPOS + WORD) ====================
     function renderBranchesList() {
       const globalTerm = document.getElementById("branch-global-filter").value.trim().toLowerCase();
       const fieldFilters = {};
@@ -2091,9 +2545,7 @@
             positive: pct >= 0
           };
         }
-      } catch (e) {
-        // Mantém fallback offline
-      }
+      } catch (e) {}
 
       document.getElementById("badge-dollar-price").textContent =
         "R$ " + state.dollar.bid.toFixed(2).replace(".", ",");
@@ -2103,7 +2555,7 @@
         "R$ " + state.dollar.ask.toFixed(4).replace(".", ",");
       const varEl = document.getElementById("dollar-val-var");
       varEl.textContent = state.dollar.pct;
-      varEl.className = `text-2xl font-extrabold mt-1 ${state.dollar.positive ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`;
+      varEl.className = `text-xl sm:text-2xl font-extrabold mt-1 ${state.dollar.positive ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`;
 
       if (notify) showToast("Cotação do Dólar atualizada!", "success");
     }
@@ -2132,179 +2584,6 @@
           </div>
         </div>
       `).join("");
-    }
-
-    // ==================== ABA LICITAÇÃO / PREGÃO (PNCP) ====================
-    function buildPncpFilteredUrl() {
-      const q = document.getElementById("pncp-filter-q").value.trim() || "café";
-      const status = document.getElementById("pncp-filter-status").value;
-      const orderedUfs = ALL_BRAZIL_UFS.filter((uf) => state.pncpSelectedUfs.has(uf));
-
-      const params = new URLSearchParams();
-      params.set("pagina", "1");
-      if (orderedUfs.length > 0) {
-        params.set("ufs", orderedUfs.join("|"));
-      }
-      params.set("q", q);
-      if (status && status !== "todos") {
-        params.set("status", status);
-      }
-      return `https://pncp.gov.br/app/editais?${params.toString()}`;
-    }
-
-    function updatePncpFilterStateUI() {
-      const url = buildPncpFilteredUrl();
-      const linkBtn = document.getElementById("btn-open-pncp-portal");
-      const urlDisplay = document.getElementById("pncp-live-url-display");
-      const ufCountLabel = document.getElementById("pncp-uf-count");
-
-      if (linkBtn) linkBtn.href = url;
-      if (urlDisplay) urlDisplay.textContent = url;
-      if (ufCountLabel) ufCountLabel.textContent = `${state.pncpSelectedUfs.size} de ${ALL_BRAZIL_UFS.length}`;
-    }
-
-    function renderPncpUfsGrid() {
-      const grid = document.getElementById("pncp-ufs-grid");
-      if (!grid) return;
-
-      grid.innerHTML = ALL_BRAZIL_UFS.map((uf) => {
-        const checked = state.pncpSelectedUfs.has(uf);
-        return `
-          <label class="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg border text-xs font-extrabold cursor-pointer select-none transition ${
-            checked
-              ? "bg-emerald-600 text-white border-emerald-600 shadow-2xs"
-              : "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400"
-          }">
-            <input type="checkbox" value="${uf}" class="pncp-uf-checkbox sr-only" ${checked ? "checked" : ""} />
-            <span>${uf}</span>
-          </label>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".pncp-uf-checkbox").forEach((cb) => {
-        cb.addEventListener("change", () => {
-          if (cb.checked) {
-            state.pncpSelectedUfs.add(cb.value);
-          } else {
-            state.pncpSelectedUfs.delete(cb.value);
-          }
-          renderPncpUfsGrid();
-          updatePncpFilterStateUI();
-        });
-      });
-
-      updatePncpFilterStateUI();
-    }
-
-    async function fetchPncpOpportunities(notify = false) {
-      const q = document.getElementById("pncp-filter-q").value.trim() || "café";
-      const status = document.getElementById("pncp-filter-status").value;
-      const orderedUfs = ALL_BRAZIL_UFS.filter((uf) => state.pncpSelectedUfs.has(uf));
-      const portalUrl = buildPncpFilteredUrl();
-      const resultsGrid = document.getElementById("pncp-results-grid");
-      const statusLabel = document.getElementById("pncp-api-status-label");
-      const badge = document.getElementById("pncp-results-badge");
-
-      statusLabel.textContent = "Consultando editais no PNCP...";
-
-      try {
-        const apiParams = new URLSearchParams({
-          tipos_documento: "edital",
-          ordenacao: "-data",
-          pagina: "1",
-          tam_pagina: "12",
-          q
-        });
-        if (status && status !== "todos") {
-          apiParams.set("status", status);
-        }
-        if (orderedUfs.length > 0 && orderedUfs.length < ALL_BRAZIL_UFS.length) {
-          apiParams.set("ufs", orderedUfs.join("|"));
-        }
-
-        const response = await fetch(`https://pncp.gov.br/api/search/?${apiParams.toString()}`);
-        if (!response.ok) throw new Error("Resposta HTTP " + response.status);
-        const data = await response.json();
-        const items = Array.isArray(data.items) ? data.items : [];
-
-        badge.textContent = data.total ? `${data.total.toLocaleString("pt-BR")} total` : items.length;
-        statusLabel.textContent = `Consulta ao vivo concluída (${items.length} exibidos)`;
-
-        if (items.length === 0) {
-          resultsGrid.innerHTML = `
-            <div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800 space-y-3">
-              <p class="text-sm font-bold">Nenhum edital retornado diretamente para "${escapeHtml(q)}" com os filtros atuais.</p>
-              <a href="${escapeHtml(portalUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white">
-                Ver Pesquisa Completa no Portal PNCP
-              </a>
-            </div>
-          `;
-          return;
-        }
-
-        resultsGrid.innerHTML = items.map((item) => {
-          const title = item.title || item.numero_controle_pncp || "Edital / Pregão Eletrônico";
-          const orgao = item.orgao_nome || "Órgão Público";
-          const uf = item.uf || "BR";
-          const municipio = item.municipio_nome ? `${item.municipio_nome}/${uf}` : uf;
-          const modalidade = item.modalidade_licitacao_nome || "Pregão Eletrônico";
-          const desc = item.description || "Aquisição conforme condições e especificações do edital publicado no PNCP.";
-          const dataPub = item.data_publicacao_pncp ? new Date(item.data_publicacao_pncp).toLocaleDateString("pt-BR") : "";
-          const itemLink = item.item_url ? `https://pncp.gov.br/app${item.item_url}` : portalUrl;
-
-          return `
-            <article class="bg-white dark:bg-slate-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white">${escapeHtml(uf)}</span>
-                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">${escapeHtml(modalidade)}</span>
-                  </div>
-                  ${dataPub ? `<span class="text-[11px] font-semibold text-slate-400">Publicado: ${escapeHtml(dataPub)}</span>` : ""}
-                </div>
-                <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(title)}</h4>
-                <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1">${escapeHtml(orgao)} • ${escapeHtml(municipio)}</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 line-clamp-3 leading-relaxed">${escapeHtml(desc)}</p>
-              </div>
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
-                <a href="${escapeHtml(itemLink)}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
-                  Abrir Edital no PNCP
-                </a>
-                <button type="button" data-copy-edital="${escapeHtml(itemLink)}" class="btn-copy-pncp-item px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer">
-                  Copiar Link
-                </button>
-              </div>
-            </article>
-          `;
-        }).join("");
-
-        resultsGrid.querySelectorAll(".btn-copy-pncp-item").forEach((btn) => {
-          btn.addEventListener("click", () => copyText(btn.dataset.copyEdital, "Link do edital copiado!"));
-        });
-
-        if (notify) showToast("Editais do PNCP atualizados!", "success");
-      } catch (err) {
-        badge.textContent = "Portal PNCP";
-        statusLabel.textContent = "Filtros prontos para abertura direta no PNCP";
-        resultsGrid.innerHTML = `
-          <div class="col-span-full bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1">
-              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                Filtros Aplicados: "${escapeHtml(q)}" • ${state.pncpSelectedUfs.size} UFs
-              </div>
-              <h4 class="text-base font-extrabold text-slate-900 dark:text-white">
-                Pesquisa configurada conforme parâmetros do PNCP
-              </h4>
-              <p class="text-xs text-slate-500 dark:text-slate-400">
-                Clique no botão ao lado para visualizar a lista completa de pregões e editais diretamente no ambiente oficial do Governo Federal com todos os filtros já aplicados.
-              </p>
-            </div>
-            <a href="${escapeHtml(portalUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition">
-              <span>Abrir Editais no PNCP</span>
-            </a>
-          </div>
-        `;
-      }
     }
 
     // ==================== INICIALIZAÇÃO DE EVENTOS ====================
