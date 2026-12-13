@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karina Marques - Comercial | Sistema auxiliar de emissão de documentos</title>
   <meta name="theme-color" content="#1e3a8a" />
-  <meta name="description" content="Sistema auxiliar de emissão de documentos, certidões e gestão de filiais." />
+  <meta name="description" content="Sistema auxiliar de emissão de documentos, certidões, licitações PNCP e gestão de filiais." />
 
   <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -50,13 +50,13 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* REGRAS CRÍTICAS DE EXIBIÇÃO DAS ABAS */
+    /* REGRAS DE EXIBIÇÃO DAS ABAS */
     .tab-panel {
       display: none;
     }
     .tab-panel.active {
       display: block;
-      animation: panelFadeIn 0.22s ease-out;
+      animation: panelFadeIn 0.2s ease-out;
     }
 
     @keyframes panelFadeIn {
@@ -105,7 +105,7 @@
                 Karina Marques - Comercial
               </h1>
               <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
-                v1.6.0
+                v1.6.1
               </span>
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400">
@@ -118,7 +118,7 @@
         <div class="flex flex-wrap items-center gap-2">
 
           <!-- Instalar no PC (Ícone Desktop Próprio, sem logo do Chrome) -->
-          <button type="button" id="btn-install-pc" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer" title="Instalar aplicativo no PC (Windows)">
+          <button type="button" id="btn-install-pc" onclick="openModal('modal-install-pc')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition cursor-pointer" title="Instalar aplicativo no PC (Windows)">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
               <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -130,7 +130,7 @@
           </button>
 
           <!-- Cotação do Café -->
-          <button type="button" id="btn-open-coffee" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 dark:text-amber-200 border border-amber-200 dark:border-amber-800 transition cursor-pointer" title="Cotação de marcas de café e saca arábica">
+          <button type="button" id="btn-open-coffee" onclick="openModal('modal-coffee')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 dark:bg-amber-950/70 dark:hover:bg-amber-900/70 dark:text-amber-200 border border-amber-200 dark:border-amber-800 transition cursor-pointer" title="Cotação de marcas de café e saca arábica">
             <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
               <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
@@ -143,7 +143,7 @@
           </button>
 
           <!-- Cotação Dólar (Hoje) -->
-          <button type="button" id="btn-open-dollar" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 dark:bg-teal-950/70 dark:hover:bg-teal-900/70 dark:text-teal-200 border border-teal-200 dark:border-teal-800 transition cursor-pointer" title="Cotação do Dólar comercial hoje e histórico de outros dias">
+          <button type="button" id="btn-open-dollar" onclick="openModal('modal-dollar')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-teal-50 hover:bg-teal-100 text-teal-900 dark:bg-teal-950/70 dark:hover:bg-teal-900/70 dark:text-teal-200 border border-teal-200 dark:border-teal-800 transition cursor-pointer" title="Cotação do Dólar comercial hoje e histórico de outros dias">
             <svg class="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="1" x2="12" y2="23"></line>
               <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
@@ -153,7 +153,7 @@
           </button>
 
           <!-- Alternar Tema Claro / Escuro -->
-          <button type="button" id="btn-toggle-theme" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer" title="Alternar Tema Claro / Escuro" aria-label="Alternar Tema">
+          <button type="button" id="btn-toggle-theme" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer" title="Alternar Tema Claro / Escuro" aria-label="Alternar Tema">
             <svg id="icon-moon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
             </svg>
@@ -168,17 +168,28 @@
 
           <!-- Área de Autenticação (E-mail e Senha) -->
           <div id="auth-header-slot">
-            <button type="button" id="btn-open-auth" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer">
-      <!-- Barra de Navegação das Abas -->
+            <button type="button" id="btn-open-auth" onclick="openModal('modal-auth')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Entrar / Criar Conta</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Barra de Navegação das 7 Abas (Com onclick direto garantido) -->
       <nav class="flex items-center gap-1.5 overflow-x-auto pb-2.5 pt-1 no-scrollbar" aria-label="Menu de navegação">
-        <button type="button" data-tab="pesquisar" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-indigo-600 text-white shadow-xs">
+        <button type="button" data-tab="pesquisar" onclick="switchTab('pesquisar')" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-indigo-600 text-white shadow-xs">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
           </svg>
           <span>Pesquisar & Emitir</span>
         </button>
 
-        <button type="button" data-tab="licitacoes" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+        <button type="button" data-tab="licitacoes" onclick="switchTab('licitacoes')" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
@@ -189,7 +200,7 @@
           <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">PNCP</span>
         </button>
 
-        <button type="button" data-tab="solicitacoes" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+        <button type="button" data-tab="solicitacoes" onclick="switchTab('solicitacoes')" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect>
             <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
@@ -200,7 +211,7 @@
           <span id="nav-badge-requests" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">0</span>
         </button>
 
-        <button type="button" data-tab="cadastrar" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+        <button type="button" data-tab="cadastrar" onclick="switchTab('cadastrar')" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
             <polyline points="14 2 14 8 20 8"></polyline>
@@ -210,7 +221,7 @@
           <span>Cadastrar Documento</span>
         </button>
 
-        <button type="button" data-tab="filiais" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+        <button type="button" data-tab="filiais" onclick="switchTab('filiais')" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path>
             <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path>
@@ -221,7 +232,7 @@
           <span id="nav-badge-branches" class="px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">0</span>
         </button>
 
-        <button type="button" data-tab="tutorial" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+        <button type="button" data-tab="tutorial" onclick="switchTab('tutorial')" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
             <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
@@ -229,7 +240,7 @@
           <span>Tutorial</span>
         </button>
 
-        <button type="button" data-tab="new" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+        <button type="button" data-tab="new" onclick="switchTab('new')" class="nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
           <svg class="w-4 h-4 text-amber-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path>
           </svg>
@@ -243,11 +254,11 @@
   <!-- ==================== NOTIFICAÇÕES TOAST ==================== -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- ==================== CONTEÚDO PRINCIPAL (ABAS) ==================== -->
+  <!-- ==================== CONTEÚDO PRINCIPAL (7 ABAS) ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
     <!-- ===================================================================== -->
-    <!-- ABA 1: PESQUISAR & EMITIR (ÚNICA VISÍVEL AO ABRIR A PÁGINA)           -->
+    <!-- ABA 1: PESQUISAR & EMITIR                                             -->
     <!-- ===================================================================== -->
     <section id="panel-pesquisar" class="tab-panel active space-y-6">
 
@@ -372,7 +383,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- NOVA ABA: LICITAÇÃO / PREGÃO (PNCP COM FILTROS PRÉ-SELECIONADOS)      -->
+    <!-- ABA 2: LICITAÇÃO / PREGÃO (PNCP COM FILTROS PRÉ-SELECIONADOS)         -->
     <!-- ===================================================================== -->
     <section id="panel-licitacoes" class="tab-panel space-y-6">
 
@@ -483,7 +494,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ABA 2: SOLICITAÇÕES DO DIA                                            -->
+    <!-- ABA 3: SOLICITAÇÕES DO DIA                                            -->
     <!-- ===================================================================== -->
     <section id="panel-solicitacoes" class="tab-panel space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -571,7 +582,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ABA 3: CADASTRAR DOCUMENTO & ATUALIZAÇÃO LEGISLATIVA                  -->
+    <!-- ABA 4: CADASTRAR DOCUMENTO & ATUALIZAÇÃO LEGISLATIVA                  -->
     <!-- ===================================================================== -->
     <section id="panel-cadastrar" class="tab-panel space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -633,7 +644,7 @@
 
             <div>
               <label class="block text-xs font-bold mb-1">Local de Utilização *</label>
-              <select id="doc-usage" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+              <select id="doc-usage" required class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
                 <option value="Ambos (Licitações e Privado)">Ambos (Licitações Públicas e Portais Privados)</option>
                 <option value="Licitações Públicas">Licitações Públicas</option>
                 <option value="Portais Privados">Portais Privados</option>
@@ -685,7 +696,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ABA 4: FILIAIS & EMPRESAS (9 CAMPOS, FILTROS E CÓPIA PARA WORD)       -->
+    <!-- ABA 5: FILIAIS & EMPRESAS (9 CAMPOS, FILTROS E CÓPIA PARA WORD)       -->
     <!-- ===================================================================== -->
     <section id="panel-filiais" class="tab-panel space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -713,22 +724,22 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-bold mb-1">3. CNPJ *</label>
-                <input type="text" id="br-cnpj" required placeholder="Ex: 12.345.678/0001-90" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input type="text" id="br-cnpj" required placeholder="Ex: 12.345.678/0001-90" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
                 <label class="block text-xs font-bold mb-1">6. Ano de Fundação *</label>
-                <input type="text" id="br-fundacao" required placeholder="Ex: 2019" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input type="text" id="br-fundacao" required placeholder="Ex: 2019" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-bold mb-1">4. Inscrição Estadual *</label>
-                <input type="text" id="br-ie" required placeholder="Ex: 110.042.490.114" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input type="text" id="br-ie" required placeholder="Ex: 110.042.490.114" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
                 <label class="block text-xs font-bold mb-1">5. Inscrição Municipal *</label>
-                <input type="text" id="br-im" required placeholder="Ex: 4.589.123-0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input type="text" id="br-im" required placeholder="Ex: 4.589.123-0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
 
@@ -740,11 +751,11 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-xs font-bold mb-1">8. Telefone *</label>
-                <input type="text" id="br-telefone" required placeholder="Ex: (11) 98765-4321" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input type="text" id="br-telefone" required placeholder="Ex: (11) 98765-4321" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
                 <label class="block text-xs font-bold mb-1">9. DUNS *</label>
-                <input type="text" id="br-duns" required placeholder="Ex: 89-123-4567" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input type="text" id="br-duns" required placeholder="Ex: 89-123-4567" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
 
@@ -796,7 +807,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ABA 5: TUTORIAL (INSTRUÇÕES COMPLETAS DE USO AQUI DENTRO)             -->
+    <!-- ABA 6: TUTORIAL (INSTRUÇÕES COMPLETAS DE USO AQUI DENTRO)             -->
     <!-- ===================================================================== -->
     <section id="panel-tutorial" class="tab-panel space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs">
@@ -808,7 +819,7 @@
             Como utilizar o sistema Karina Marques - Comercial
           </h2>
           <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-            Siga este passo a passo simples para consultar certidões, registrar pedidos diários e sincronizar seus dados na nuvem.
+            Siga este passo a passo simples para consultar certidões, pesquisar licitações no PNCP, registrar pedidos diários e sincronizar seus dados na nuvem.
           </p>
         </div>
 
@@ -833,37 +844,37 @@
 
           <!-- Passo 3 -->
           <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200 dark:border-slate-700">
-            <div class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center text-sm mb-3">3</div>
+            <div class="w-9 h-9 rounded-xl bg-teal-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">3</div>
+            <h3 class="font-bold text-base mb-1.5">Licitações & Pregões (PNCP)</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+              Na aba <strong>Licitação / Pregão</strong>, a busca já inicia filtrada com a palavra-chave <strong>"café"</strong>, status <strong>Recebendo Proposta</strong> e todas as <strong>27 UFs</strong> marcadas. Clique em <strong>Abrir Pesquisa no PNCP</strong> ou consulte diretamente na tela.
+            </p>
+          </div>
+
+          <!-- Passo 4 -->
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200 dark:border-slate-700">
+            <div class="w-9 h-9 rounded-xl bg-amber-500 text-white font-extrabold flex items-center justify-center text-sm mb-3">4</div>
             <h3 class="font-bold text-base mb-1.5">Controle as Solicitações do Dia</h3>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Ao receber um pedido de cliente (ex: <strong>João Silva</strong> ou <strong>Maria Oliveira</strong>), clique em <strong>Solicitar p/ Cliente</strong> no card da certidão ou registre direto na aba <strong>Solicitações do Dia</strong> para acompanhar o status.
             </p>
           </div>
 
-          <!-- Passo 4 -->
+          <!-- Passo 5 -->
           <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200 dark:border-slate-700">
-            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">4</div>
+            <div class="w-9 h-9 rounded-xl bg-blue-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">5</div>
             <h3 class="font-bold text-base mb-1.5">Cadastre Documentos & Legislação</h3>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Na aba <strong>Cadastrar Documento</strong>, inclua novas certidões estaduais ou municipais e clique em <strong>Sincronizar / Atualizar Legislação</strong> sempre que precisar revisar os prazos normativos vigentes.
             </p>
           </div>
 
-          <!-- Passo 5 -->
+          <!-- Passo 6 -->
           <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200 dark:border-slate-700">
-            <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">5</div>
+            <div class="w-9 h-9 rounded-xl bg-purple-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">6</div>
             <h3 class="font-bold text-base mb-1.5">Filiais & Cópia Pronta p/ Word</h3>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Na aba <strong>Filiais & Empresas</strong>, cadastre os 9 dados principais da empresa. Utilize o botão <strong>Copiar</strong> ao lado de cada campo ou <strong>Copiar Tudo (p/ Word)</strong> para colar a ficha completa formatada.
-            </p>
-          </div>
-
-          <!-- Passo 6 -->
-          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/75 border border-slate-200 dark:border-slate-700">
-            <div class="w-9 h-9 rounded-xl bg-slate-800 dark:bg-slate-600 text-white font-extrabold flex items-center justify-center text-sm mb-3">6</div>
-            <h3 class="font-bold text-base mb-1.5">Cotações & Instalação no PC</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              Acompanhe a <strong>Cotação Dólar (Hoje)</strong> (com links para PTAX e datas anteriores) e a <strong>Cotação do Café</strong> no topo. Clique em <strong>Instalar no PC</strong> para fixar o sistema no Windows.
             </p>
           </div>
         </div>
@@ -871,7 +882,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- ABA 6: NEW (HISTÓRICO DE ATUALIZAÇÕES - DESTAQUE v1.5.0)              -->
+    <!-- ABA 7: NEW (HISTÓRICO DE ATUALIZAÇÕES - DESTAQUE v1.6.1)              -->
     <!-- ===================================================================== -->
     <section id="panel-new" class="tab-panel space-y-6">
       <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-xs">
@@ -885,24 +896,36 @@
             </h2>
           </div>
           <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-            Build atual: <strong>v1.6.0</strong>
+            Build atual: <strong>v1.6.1</strong>
           </span>
         </div>
 
         <div class="space-y-5 border-l-2 border-indigo-200 dark:border-indigo-800 ml-3 pl-6">
 
-          <!-- v1.6.0 -->
+          <!-- v1.6.1 -->
           <div class="relative">
             <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-1"></span>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">v1.6.0 (Atual)</span>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">v1.6.1 (Atual)</span>
               <span class="text-xs text-slate-400 font-mono">13/12/2026</span>
+            </div>
+            <h3 class="font-bold text-base mt-1">Correção Definitiva na Navegação das 7 Abas & Inicialização Independente</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
+              <li>Corrigida falha de sintaxe no script anterior que impedia a troca entre as abas <strong>Pesquisar & Emitir</strong>, <strong>Licitação / Pregão</strong>, <strong>Solicitações do Dia</strong>, <strong>Cadastrar Documento</strong>, <strong>Filiais & Empresas</strong>, <strong>Tutorial</strong> e <strong>New</strong>.</li>
+              <li>Navegação por abas, tema claro/escuro e modais isolados em script síncrono independente da conexão externa do Firebase.</li>
+            </ul>
+          </div>
+
+          <!-- v1.6.0 -->
+          <div class="relative pt-1">
+            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-2"></span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">v1.6.0</span>
             </div>
             <h3 class="font-bold text-base mt-1">Lista Suspensa de Documentos & Nova Aba Licitação / Pregão (PNCP)</h3>
             <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
               <li>Adicionada seta suspensa no campo <strong>Documento ou Palavra-Chave</strong> exibindo todas as certidões e documentos cadastrados para seleção em 1 clique.</li>
               <li>Criada a nova aba <strong>Licitação / Pregão</strong> integrada ao <strong>PNCP</strong> com os filtros pré-configurados: palavra-chave <strong>"café"</strong>, status <strong>Recebendo Proposta</strong> e todas as <strong>27 UFs</strong> selecionadas.</li>
-              <li>Consulta em tempo real aos editais públicos do PNCP e botão direto para abrir a pesquisa filtrada no portal oficial.</li>
             </ul>
           </div>
 
@@ -912,37 +935,21 @@
             <div class="flex flex-wrap items-center gap-2">
               <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">v1.5.0</span>
             </div>
-            <h3 class="font-bold text-base mt-1">Correção Estrutural das Abas, Tutorial Isolado e Firebase SDK v10 Modular</h3>
+            <h3 class="font-bold text-base mt-1">Tutorial Isolado & Firebase SDK v10 Modular (E-mail e Senha)</h3>
             <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Corrigida a exibição das abas: apenas a aba <strong>Pesquisar & Emitir</strong> abre inicialmente, movendo todas as instruções de uso exclusivamente para a aba <strong>Tutorial</strong>.</li>
-              <li>Reconstruído o sistema de autenticação com <strong>Firebase SDK v10 Modular</strong> (<code>firebase-auth.js</code> e <code>firebase-database.js</code>) para login e criação de conta via E-mail e Senha sem erros de carregamento.</li>
-              <li>Adicionadas mensagens claras de orientação caso o provedor E-mail/Senha precise ser ativado no painel do Firebase.</li>
+              <li>Autenticação reconstruída com <strong>Firebase SDK v10 Modular</strong> para login e criação de conta via E-mail e Senha.</li>
             </ul>
           </div>
 
-          <!-- v1.4.0 -->
-          <div class="relative pt-1">
-            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-2"></span>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300">v1.4.0</span>
-            </div>
-            <h3 class="font-bold text-base mt-1">Identidade Karina Marques - Comercial & Botão Instalar no PC</h3>
-            <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Cabeçalho atualizado com título <strong>Karina Marques - Comercial</strong> e subtítulo <strong>Sistema auxiliar de emissão de documentos</strong>.</li>
-              <li>Botão de instalação desktop <strong>Instalar no PC</strong> com guia rápido para Google Chrome e Microsoft Edge no Windows.</li>
-            </ul>
-          </div>
-
-          <!-- v1.2.0 - v1.3.0 -->
+          <!-- v1.1.0 - v1.4.0 -->
           <div class="relative pt-1">
             <span class="w-3.5 h-3.5 rounded-full bg-slate-400 ring-4 ring-white dark:ring-slate-900 absolute -left-[31px] top-2"></span>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">v1.1.0 — v1.3.0</span>
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-300">v1.1.0 — v1.4.0</span>
             </div>
-            <h3 class="font-bold text-base mt-1">Cotações Dólar/Café, Filiais com Cópia Word e Links CND Federal</h3>
+            <h3 class="font-bold text-base mt-1">Identidade Karina Marques - Comercial, Cotações Dólar/Café & Filiais Word</h3>
             <ul class="mt-2 space-y-1 text-xs text-slate-600 dark:text-slate-300 list-disc list-inside">
-              <li>Cotação do Dólar (Hoje) com links para PTAX do Banco Central e histórico diário, ao lado da Cotação do Café.</li>
-              <li>Aba <strong>Filiais & Empresas</strong> com 9 campos, filtros individuais e botão <strong>Copiar Tudo (p/ Word)</strong>.</li>
+              <li>Botão <strong>Instalar no PC</strong>, <strong>Cotação Dólar (Hoje)</strong> com histórico PTAX, <strong>Cotação do Café</strong>, links oficiais da CND Federal e aba <strong>Filiais & Empresas</strong> com 9 campos e cópia formatada para Word.</li>
             </ul>
           </div>
 
@@ -960,7 +967,7 @@
           <h3 id="auth-modal-heading" class="font-extrabold text-base">Entrar na Conta</h3>
           <p class="text-xs text-indigo-200">Sincronize seus dados na nuvem com E-mail e Senha</p>
         </div>
-        <button type="button" data-close-modal="modal-auth" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
+        <button type="button" onclick="closeModal('modal-auth')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -1019,7 +1026,7 @@
             <p class="text-xs text-slate-500">Use como aplicativo na Área de Trabalho</p>
           </div>
         </div>
-        <button type="button" data-close-modal="modal-install-pc" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+        <button type="button" onclick="closeModal('modal-install-pc')" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -1035,7 +1042,7 @@
         </div>
       </div>
 
-      <button type="button" data-close-modal="modal-install-pc" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer">
+      <button type="button" onclick="closeModal('modal-install-pc')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer">
         Entendi
       </button>
     </div>
@@ -1049,7 +1056,7 @@
           <h3 class="font-extrabold text-lg">Cotação Dólar (Hoje) — USD / BRL</h3>
           <p class="text-xs text-teal-200">Dólar Comercial em Tempo Real & Histórico de Outros Dias</p>
         </div>
-        <button type="button" data-close-modal="modal-dollar" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
+        <button type="button" onclick="closeModal('modal-dollar')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -1108,7 +1115,7 @@
           <h3 class="font-extrabold text-lg">Cotação do Café — Saca & Marcas</h3>
           <p class="text-xs text-amber-200">Referência Arábica (60kg) & Marcas Comerciais (500g)</p>
         </div>
-        <button type="button" data-close-modal="modal-coffee" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
+        <button type="button" onclick="closeModal('modal-coffee')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 transition cursor-pointer">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
@@ -1133,7 +1140,65 @@
     </div>
   </div>
 
-  <!-- ==================== SCRIPT PRINCIPAL (FIREBASE SDK v10 MODULAR) ==================== -->
+  <!-- ==================== SCRIPT SÍNCRONO DE UI (ABAS, TEMA E MODAIS) ==================== -->
+  <script>
+    // Troca instantânea das 7 abas (independente de qualquer módulo externo)
+    window.switchTab = function(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(function(panel) {
+        panel.classList.remove('active');
+      });
+      var targetPanel = document.getElementById('panel-' + tabId);
+      if (targetPanel) {
+        targetPanel.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-tab-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-tab') === tabId) {
+          btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-indigo-600 text-white shadow-xs';
+        } else {
+          btn.className = 'nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800';
+        }
+      });
+    };
+
+    // Modais globais
+    window.openModal = function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('open');
+    };
+
+    window.closeModal = function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    };
+
+    // Tema Claro / Escuro
+    window.toggleTheme = function() {
+      var isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('km_theme', isDark ? 'dark' : 'light');
+      } catch (e) {}
+      if (typeof window.showToast === 'function') {
+        window.showToast(isDark ? 'Tema Escuro ativado' : 'Tema Claro ativado', 'info');
+      }
+    };
+
+    // Aplica tema salvo imediatamente
+    try {
+      if (localStorage.getItem('km_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+
+    // Fecha modais ao clicar fora do card
+    document.addEventListener('click', function(e) {
+      if (e.target && e.target.classList && e.target.classList.contains('modal-backdrop')) {
+        e.target.classList.remove('open');
+      }
+    });
+  </script>
+
+  <!-- ==================== SCRIPT PRINCIPAL (FIREBASE SDK v10 + DADOS) ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -1312,9 +1377,9 @@
     const state = {
       user: null,
       authMode: "login",
-      docs: [],
-      requests: [],
-      branches: [],
+      docs: [...DEFAULT_DOCS],
+      requests: [...DEFAULT_REQUESTS],
+      branches: [...DEFAULT_BRANCHES],
       pncpSelectedUfs: new Set(ALL_BRAZIL_UFS),
       dollar: { bid: 5.8210, ask: 5.8235, pct: "+0.42%", positive: true },
       coffee: {
@@ -1334,6 +1399,7 @@
     // ==================== UTILITÁRIOS ====================
     function showToast(message, type = "info") {
       const container = document.getElementById("toast-container");
+      if (!container) return;
       const toast = document.createElement("div");
       const styles = {
         success: "bg-emerald-600 text-white",
@@ -1348,6 +1414,7 @@
         setTimeout(() => toast.remove(), 250);
       }, 3200);
     }
+    window.showToast = showToast;
 
     function escapeHtml(str) {
       return String(str || "")
@@ -1372,51 +1439,6 @@
         showToast("Não foi possível copiar automaticamente.", "error");
       }
       document.body.removeChild(ta);
-    }
-
-    // ==================== NAVEGAÇÃO ENTRE AS 6 ABAS ====================
-    function activateTab(tabId) {
-      document.querySelectorAll(".tab-panel").forEach((panel) => {
-        panel.classList.remove("active");
-      });
-      const targetPanel = document.getElementById(`panel-${tabId}`);
-      if (targetPanel) {
-        targetPanel.classList.add("active");
-      }
-
-      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
-        const isTarget = btn.dataset.tab === tabId;
-        if (isTarget) {
-          btn.className = "nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer bg-indigo-600 text-white shadow-xs";
-        } else {
-          btn.className = "nav-tab-btn inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800";
-        }
-      });
-    }
-
-    // ==================== TEMA CLARO / ESCURO ====================
-    function initTheme() {
-      const saved = localStorage.getItem("km_theme");
-      if (saved === "dark") {
-        document.documentElement.classList.add("dark");
-      }
-    }
-
-    function toggleTheme() {
-      const isDark = document.documentElement.classList.toggle("dark");
-      localStorage.setItem("km_theme", isDark ? "dark" : "light");
-      showToast(isDark ? "Tema Escuro ativado" : "Tema Claro ativado", "info");
-    }
-
-    // ==================== MODAIS ====================
-    function openModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add("open");
-    }
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.remove("open");
     }
 
     // ==================== PERSISTÊNCIA (FIREBASE + LOCALSTORAGE) ====================
@@ -1530,7 +1552,7 @@
         });
       } else {
         slot.innerHTML = `
-          <button type="button" id="btn-open-auth" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer">
+          <button type="button" id="btn-open-auth" onclick="openModal('modal-auth')" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <rect width="20" height="16" x="2" y="4" rx="2"></rect>
               <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
@@ -1538,10 +1560,6 @@
             <span>Entrar / Criar Conta</span>
           </button>
         `;
-        document.getElementById("btn-open-auth").addEventListener("click", () => {
-          setAuthMode("login");
-          openModal("modal-auth");
-        });
       }
     }
 
@@ -1565,7 +1583,7 @@
           showToast("Login realizado com sucesso!", "success");
         }
         document.getElementById("form-firebase-auth").reset();
-        closeModal("modal-auth");
+        window.closeModal("modal-auth");
       } catch (err) {
         const friendlyErrors = {
           "auth/operation-not-allowed": "O login por E-mail/Senha ainda não foi ativado no Firebase. Acesse Console Firebase > Authentication > Sign-in method e ative 'E-mail/senha'.",
@@ -1757,7 +1775,7 @@
 
       grid.querySelectorAll(".btn-quick-req").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activateTab("solicitacoes");
+          window.switchTab("solicitacoes");
           const sel = document.getElementById("req-doc-select");
           if ([...sel.options].some((o) => o.value === btn.dataset.reqDoc)) {
             sel.value = btn.dataset.reqDoc;
@@ -1842,7 +1860,7 @@
       });
     }
 
-    // ABA 3: Cadastrar Documento
+    // ABA 4: Cadastrar Documento
     function renderRegisteredDocs() {
       const container = document.getElementById("registered-docs-container");
       container.innerHTML = state.docs.map((doc) => `
@@ -1872,6 +1890,187 @@
           showToast("Documento removido.", "info");
         });
       });
+    }
+
+    // ABA 5: Filiais & Empresas (9 Campos + Cópia Individual + Cópia Completa p/ Word)
+    function renderBranchesList() {
+      const globalTerm = document.getElementById("branch-global-filter").value.trim().toLowerCase();
+      const fieldFilters = {};
+      document.querySelectorAll(".branch-field-filter").forEach((inp) => {
+        fieldFilters[inp.dataset.bfield] = inp.value.trim().toLowerCase();
+      });
+
+      const filtered = state.branches.filter((b) => {
+        if (globalTerm) {
+          const allText = [
+            b.razaoSocial, b.nomeFantasia, b.cnpj, b.ie, b.im,
+            b.anoFundacao, b.endereco, b.telefone, b.duns
+          ].join(" ").toLowerCase();
+          if (!allText.includes(globalTerm)) return false;
+        }
+        for (const key in fieldFilters) {
+          if (fieldFilters[key] && !(b[key] || "").toLowerCase().includes(fieldFilters[key])) {
+            return false;
+          }
+        }
+        return true;
+      });
+
+      document.getElementById("branches-filtered-badge").textContent = filtered.length;
+      const container = document.getElementById("branches-list-container");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-200 dark:border-slate-800">
+            <p class="text-sm font-semibold text-slate-500">Nenhuma filial encontrada com os filtros atuais.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const fieldsConfig = [
+        { key: "razaoSocial", label: "Razão Social" },
+        { key: "nomeFantasia", label: "Nome Fantasia" },
+        { key: "cnpj", label: "CNPJ" },
+        { key: "ie", label: "Inscrição Estadual" },
+        { key: "im", label: "Inscrição Municipal" },
+        { key: "anoFundacao", label: "Ano de Fundação" },
+        { key: "endereco", label: "Endereço" },
+        { key: "telefone", label: "Telefone" },
+        { key: "duns", label: "DUNS" }
+      ];
+
+      container.innerHTML = filtered.map((b) => `
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <h4 class="font-extrabold text-base text-slate-900 dark:text-white">${escapeHtml(b.nomeFantasia)}</h4>
+              <p class="text-xs text-slate-500">${escapeHtml(b.razaoSocial)} • CNPJ: ${escapeHtml(b.cnpj)}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-copy-word="${escapeHtml(b.id)}" class="btn-copy-branch-word inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition cursor-pointer">
+                <span>Copiar Tudo (p/ Word)</span>
+              </button>
+              <button type="button" data-del-branch="${escapeHtml(b.id)}" class="btn-del-branch px-2.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400 transition cursor-pointer">
+                Excluir
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${fieldsConfig.map((f) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">${f.label}</div>
+                  <div class="text-xs font-semibold text-slate-900 dark:text-slate-100 truncate" title="${escapeHtml(b[f.key] || "-")}">
+                    ${escapeHtml(b[f.key] || "-")}
+                  </div>
+                </div>
+                <button type="button" data-copy-val="${escapeHtml(b[f.key] || "")}" data-copy-label="${f.label}" class="btn-copy-field shrink-0 px-2 py-1 rounded-lg text-[11px] font-bold bg-white hover:bg-indigo-50 text-indigo-600 dark:bg-slate-900 dark:hover:bg-slate-700 dark:text-indigo-300 border border-slate-200 dark:border-slate-600 transition cursor-pointer">
+                  Copiar
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll(".btn-copy-field").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          copyText(btn.dataset.copyVal, `${btn.dataset.copyLabel} copiado!`);
+        });
+      });
+
+      container.querySelectorAll(".btn-copy-branch-word").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const b = state.branches.find((item) => item.id === btn.dataset.copyWord);
+          if (!b) return;
+          const wordFormatted = [
+            "DADOS CADASTRAIS DA EMPRESA / FILIAL",
+            "--------------------------------------------------",
+            `Razão Social: ${b.razaoSocial}`,
+            `Nome Fantasia: ${b.nomeFantasia}`,
+            `CNPJ: ${b.cnpj}`,
+            `Inscrição Estadual: ${b.ie}`,
+            `Inscrição Municipal: ${b.im}`,
+            `Ano de Fundação: ${b.anoFundacao}`,
+            `Endereço: ${b.endereco}`,
+            `Telefone: ${b.telefone}`,
+            `DUNS: ${b.duns}`
+          ].join("\n");
+          copyText(wordFormatted, "Ficha completa copiada (pronta para colar no Word)!");
+        });
+      });
+
+      container.querySelectorAll(".btn-del-branch").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          state.branches = state.branches.filter((item) => item.id !== btn.dataset.delBranch);
+          await saveUserData();
+          renderAll();
+          showToast("Filial removida.", "info");
+        });
+      });
+    }
+
+    // ==================== COTAÇÃO DÓLAR & CAFÉ ====================
+    async function fetchDollarQuote(notify = false) {
+      try {
+        const res = await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL");
+        const data = await res.json();
+        if (data && data.USDBRL) {
+          const bid = parseFloat(data.USDBRL.bid);
+          const ask = parseFloat(data.USDBRL.ask);
+          const pct = parseFloat(data.USDBRL.pctChange);
+          state.dollar = {
+            bid,
+            ask,
+            pct: `${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%`,
+            positive: pct >= 0
+          };
+        }
+      } catch (e) {
+        // Mantém fallback offline
+      }
+
+      document.getElementById("badge-dollar-price").textContent =
+        "R$ " + state.dollar.bid.toFixed(2).replace(".", ",");
+      document.getElementById("dollar-val-bid").textContent =
+        "R$ " + state.dollar.bid.toFixed(4).replace(".", ",");
+      document.getElementById("dollar-val-ask").textContent =
+        "R$ " + state.dollar.ask.toFixed(4).replace(".", ",");
+      const varEl = document.getElementById("dollar-val-var");
+      varEl.textContent = state.dollar.pct;
+      varEl.className = `text-2xl font-extrabold mt-1 ${state.dollar.positive ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`;
+
+      if (notify) showToast("Cotação do Dólar atualizada!", "success");
+    }
+
+    function renderCoffeeModalContent() {
+      document.getElementById("coffee-commodities-container").innerHTML = state.coffee.commodities.map((c) => `
+        <div class="p-4 rounded-2xl bg-amber-50/70 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-900 dark:text-amber-200">${escapeHtml(c.name)}</span>
+            <span class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${escapeHtml(c.change)}</span>
+          </div>
+          <div class="text-xl font-extrabold mt-1">R$ ${c.price.toFixed(2).replace(".", ",")}</div>
+          <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(c.region)}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("coffee-brands-container").innerHTML = state.coffee.brands.map((b) => `
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold">${escapeHtml(b.name)}</div>
+            <div class="text-[11px] text-slate-400">Varejo Médio</div>
+          </div>
+          <div class="text-right">
+            <div class="text-sm font-extrabold">R$ ${b.price.toFixed(2).replace(".", ",")}</div>
+            <div class="text-[10px] font-bold ${b.change.startsWith("-") ? "text-rose-500" : "text-emerald-600"}">${escapeHtml(b.change)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
     // ==================== ABA LICITAÇÃO / PREGÃO (PNCP) ====================
     function buildPncpFilteredUrl() {
       const q = document.getElementById("pncp-filter-q").value.trim() || "café";
@@ -2046,17 +2245,18 @@
     }
 
     // ==================== INICIALIZAÇÃO DE EVENTOS ====================
-    document.addEventListener("DOMContentLoaded", () => {
-      initTheme();
+    function initModuleFeatures() {
+      renderAll();
       renderCoffeeModalContent();
       fetchDollarQuote(false);
       renderPncpUfsGrid();
       fetchPncpOpportunities(false);
 
-      // Navegação entre as abas
-      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => activateTab(btn.dataset.tab));
-      });
+      // Autenticação Modal Modes
+      document.getElementById("auth-mode-login").addEventListener("click", () => setAuthMode("login"));
+      document.getElementById("auth-mode-register").addEventListener("click", () => setAuthMode("register"));
+      document.getElementById("form-firebase-auth").addEventListener("submit", handleAuthSubmit);
+
       // Filtros Aba Pesquisar + Dropdown com Seta de Todas as Opções
       document.getElementById("filter-search-term").addEventListener("input", () => {
         renderSearchGrid();
@@ -2204,7 +2404,13 @@
         renderAuthHeader();
         loadUserData();
       });
-    });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initModuleFeatures);
+    } else {
+      initModuleFeatures();
+    }
   </script>
 </body>
 </html>
