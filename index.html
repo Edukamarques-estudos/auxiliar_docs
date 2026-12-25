@@ -4,11 +4,69 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Karina Marques" />
   <title>Karina Marques - Comercial | Sistema auxiliar de emissão de documentos</title>
   <link id="dynamic-manifest" rel="manifest" href="" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <script>
+    /* =========================================================
+       INICIALIZAÇÃO IMEDIATA DO MANIFEST & SERVICE WORKER (PWA)
+       Garante que Android e Windows liberem o install automático
+       ========================================================= */
+    (function initPwaEngine() {
+      try {
+        var svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><text x="256" y="315" font-size="200" font-weight="800" font-family="Arial,sans-serif" fill="#ffffff" text-anchor="middle">KM</text></svg>';
+        var iconDataUrl = 'data:image/svg+xml;base64,' + btoa(svgIcon);
+        var appleIcon = document.getElementById('apple-touch-icon');
+        if (appleIcon) appleIcon.href = iconDataUrl;
+
+        var startUrl = window.location.href.split('#')[0];
+        var scopeUrl = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/');
+
+        var manifestObj = {
+          id: scopeUrl,
+          name: 'Karina Marques - Comercial',
+          short_name: 'Karina Docs',
+          description: 'Sistema auxiliar de emissão de documentos',
+          start_url: startUrl,
+          scope: scopeUrl,
+          display: 'standalone',
+          orientation: 'any',
+          background_color: '#0f172a',
+          theme_color: '#1d4ed8',
+          icons: [
+            { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        var manifestJson = JSON.stringify(manifestObj);
+        var manifestDataUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(manifestJson);
+        document.getElementById('dynamic-manifest').setAttribute('href', manifestDataUrl);
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          var swCode = [
+            'const CACHE_NAME = "km-comercial-v181";',
+            'self.addEventListener("install", e => { self.skipWaiting(); });',
+            'self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });',
+            'self.addEventListener("fetch", e => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });'
+          ].join('\n');
+          var swBlob = new Blob([swCode], { type: 'application/javascript' });
+          var swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(function() {});
+        }
+      } catch (e) {}
+    })();
+
+    window._deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      window._deferredInstallPrompt = e;
+    });
+  </script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -63,7 +121,6 @@
       transition: background 0.2s, color 0.2s;
     }
 
-    /* Header */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -82,11 +139,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
       width: 44px;
       height: 44px;
@@ -101,13 +154,7 @@
       letter-spacing: -0.5px;
       flex-shrink: 0;
     }
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .brand-title { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
     .version-pill {
       font-size: 0.72rem;
       font-weight: 700;
@@ -116,19 +163,9 @@
       background: var(--primary-soft);
       color: var(--primary);
     }
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    .brand-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Buttons & Badges */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -146,50 +183,17 @@
       transition: all 0.15s ease;
     }
     .btn:hover { border-color: var(--primary); transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-primary:hover { background: var(--primary-hover); color: #fff; }
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-accent:hover { filter: brightness(1.08); color: #fff; }
-    .btn-warning {
-      background: var(--warning-soft);
-      color: var(--warning);
-      border-color: rgba(217, 119, 6, 0.35);
-    }
-    .btn-teal {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(5, 150, 105, 0.35);
-    }
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border-color: rgba(220, 38, 38, 0.3);
-    }
+    .btn-warning { background: var(--warning-soft); color: var(--warning); border-color: rgba(217, 119, 6, 0.35); }
+    .btn-teal { background: var(--accent-soft); color: var(--accent); border-color: rgba(5, 150, 105, 0.35); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(220, 38, 38, 0.3); }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-    .rate-tag {
-      background: rgba(0,0,0,0.08);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.78rem;
-    }
+    .rate-tag { background: rgba(0,0,0,0.08); padding: 2px 7px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; }
 
-    /* Navigation Tabs */
-    .nav-bar {
-      max-width: 1360px;
-      margin: 14px auto 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .nav-bar { max-width: 1360px; margin: 14px auto 0; display: flex; flex-wrap: wrap; gap: 8px; }
     .tab-btn {
       display: inline-flex;
       align-items: center;
@@ -205,30 +209,11 @@
       transition: all 0.15s;
     }
     .tab-btn:hover { background: var(--surface-2); color: var(--text); }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
-    }
-    .tab-badge {
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(148, 163, 184, 0.22);
-      color: inherit;
-    }
-    .tab-btn.active .tab-badge {
-      background: rgba(255, 255, 255, 0.22);
-      color: #fff;
-    }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25); }
+    .tab-badge { padding: 1px 7px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(148, 163, 184, 0.22); color: inherit; }
+    .tab-btn.active .tab-badge { background: rgba(255, 255, 255, 0.22); color: #fff; }
 
-    /* Layout & Panels */
-    .container {
-      max-width: 1360px;
-      margin: 20px auto 60px;
-      padding: 0 20px;
-    }
+    .container { max-width: 1360px; margin: 20px auto 60px; padding: 0 20px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -241,18 +226,10 @@
       box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
-    .card-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
+    .card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .card-title { font-size: 1.08rem; font-weight: 700; }
     .card-desc { font-size: 0.85rem; color: var(--text-muted); }
 
-    /* Forms & Inputs */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
     .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
@@ -273,7 +250,6 @@
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
 
-    /* Custom Dropdown Arrow for Document Field */
     .combo-wrapper { position: relative; display: flex; align-items: center; }
     .combo-wrapper input { padding-right: 40px; }
     .combo-arrow-btn {
@@ -320,12 +296,7 @@
     .combo-item-title { font-weight: 700; font-size: 0.88rem; }
     .combo-item-meta { font-size: 0.76rem; color: var(--text-muted); }
 
-    /* Document & Result Cards */
-    .doc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 16px;
-    }
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
     .doc-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -353,23 +324,9 @@
     .pill-uasg { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
     .pill-edital { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
 
-    .law-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.84rem;
-    }
-    .law-box-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
+    .law-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 0.84rem; }
+    .law-box-header { display: flex; justify-content: space-between; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
 
-    /* Highlighter (Marca-Texto) */
     mark.hl-marker {
       background: var(--highlight-bg);
       color: var(--highlight-text);
@@ -379,13 +336,7 @@
       box-shadow: 0 1px 2px rgba(0,0,0,0.12);
     }
 
-    /* UF Chips in PNCP */
-    .uf-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
+    .uf-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .uf-chip {
       padding: 4px 9px;
       border-radius: 7px;
@@ -397,13 +348,8 @@
       cursor: pointer;
       user-select: none;
     }
-    .uf-chip.selected {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .uf-chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    /* Filiais Field Copy Row */
     .field-copy-row {
       display: flex;
       align-items: center;
@@ -418,7 +364,6 @@
     .field-copy-label { font-weight: 700; color: var(--text-muted); font-size: 0.75rem; }
     .field-copy-val { font-weight: 600; word-break: break-word; }
 
-    /* Modals */
     .modal-backdrop {
       display: none;
       position: fixed;
@@ -442,12 +387,7 @@
       padding: 22px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.35);
     }
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .close-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -459,7 +399,6 @@
       cursor: pointer;
     }
 
-    /* Auth Sub-tabs (Ponto de Vendas Style) */
     .auth-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -480,48 +419,28 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .auth-subtab.active {
-      background: var(--primary);
-      color: #fff;
-    }
+    .auth-subtab.active { background: var(--primary); color: #fff; }
     .auth-pane { display: none; }
     .auth-pane.active { display: block; }
 
-    /* Platform Install Cards */
-    .os-card {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .os-title { font-weight: 800; font-size: 0.92rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
       right: 22px;
       background: #0f172a;
       color: #fff;
-      padding: 12px 18px;
+      padding: 13px 18px;
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
       z-index: 200;
       display: none;
-      max-width: 360px;
+      max-width: 390px;
+      line-height: 1.45;
     }
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
-    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #10b981; display: inline-block; }
 
     @media (max-width: 720px) {
       .topbar { padding: 12px; }
@@ -540,7 +459,7 @@
         <div>
           <div class="brand-title">
             Karina Marques - Comercial
-            <span class="version-pill">v1.8.0</span>
+            <span class="version-pill">v1.8.1</span>
           </div>
           <div class="brand-sub">Sistema auxiliar de emissão de documentos</div>
         </div>
@@ -555,7 +474,7 @@
           💵 Cotação Dólar (Hoje) <span class="rate-tag" id="dollar-badge">R$ 5,82</span>
         </button>
 
-        <button type="button" class="btn btn-accent" onclick="openModal('modal-install')">
+        <button type="button" class="btn btn-accent" id="btn-install-app" onclick="installAppDirect()">
           📲 Instalar App
         </button>
 
@@ -971,8 +890,8 @@
             <p style="margin-top:6px;">Cadastre os 9 dados de cada filial. Na listagem, use os filtros por campo e clique em <strong>Copiar</strong> ao lado de cada dado ou em <strong>Copiar Tudo (p/ Word)</strong> para colar a ficha pronta em documentos.</p>
           </div>
           <div class="law-box">
-            <strong>4. Login, Senha e Instalação no Celular/PC</strong>
-            <p style="margin-top:6px;">Clique em <strong>Entrar / Criar Login</strong> no topo para criar seu usuário e senha ou alterar sua senha a qualquer momento. Use o botão <strong>Instalar App</strong> para fixar o sistema no Android, iPhone ou Windows.</p>
+            <strong>4. Login, Senha e Instalação Direta</strong>
+            <p style="margin-top:6px;">Clique em <strong>Entrar / Criar Login</strong> no topo para criar seu usuário e senha ou alterar sua senha. Use o botão <strong>Instalar App</strong> para disparar a instalação direta no dispositivo.</p>
           </div>
         </div>
       </div>
@@ -986,40 +905,37 @@
             <h2 class="card-title">✨ Novidades & Histórico de Atualizações</h2>
             <p class="card-desc">Registro das últimas melhorias aplicadas no sistema Karina Marques - Comercial.</p>
           </div>
-          <span class="version-pill">Atual: v1.8.0</span>
+          <span class="version-pill">Atual: v1.8.1</span>
         </div>
 
         <div class="law-box" style="margin-bottom:12px;">
           <div class="law-box-header">
-            <span>VERSÃO v1.8.0 (ATUAL)</span>
-            <span>Autenticação Própria & Instalação Multiplataforma</span>
+            <span>VERSÃO v1.8.1 (ATUAL)</span>
+            <span>Instalação Direta em 1 Clique (Sem Modal de Instruções)</span>
           </div>
           <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
-            <li><strong>Login e Senha no Banco de Dados:</strong> Substituído o login externo pelo sistema de <em>Entrar</em>, <em>Criar Login e Senha</em> e <em>Alterar Senha</em> salvo no Realtime Database (sem acesso rápido e sem bloqueios de domínio).</li>
-            <li><strong>Instalar App (Android, Apple e Windows):</strong> Botão dedicado no cabeçalho com guia completo para instalação em tela cheia no Android, iPhone/iPad (iOS) e Windows PC.</li>
-            <li><strong>Navegação entre as 7 Abas Restaurada:</strong> Código unificado e livre de conflitos de cache para troca instantânea entre todas as telas no GitHub Pages.</li>
+            <li><strong>Instalação Automática Direta:</strong> Removido o modal de texto explicativo do botão <em>Instalar App</em>. Agora o botão registra o Service Worker PWA e aciona diretamente a instalação nativa no Android e Windows.</li>
           </ul>
         </div>
 
         <div class="law-box" style="margin-bottom:12px;">
           <div class="law-box-header">
-            <span>VERSÃO v1.7.0</span>
-            <span>Radar PNCP Vending, UASG, Edital & Marca-Texto</span>
+            <span>VERSÃO v1.8.0</span>
+            <span>Autenticação Própria & Navegação Restaurada</span>
           </div>
           <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
-            <li>Localização e filtro por <strong>Código UASG</strong> e <strong>Número do Edital</strong>.</li>
-            <li>Filtro automático no campo <strong>Objeto</strong> com os 7 critérios de Máquinas de Café / Vending Machine, destaque em <strong>marca-texto amarelo</strong> e exclusão de editais exclusivos <strong>ME/EPP</strong>.</li>
+            <li><strong>Login e Senha no Banco de Dados:</strong> Sistema de <em>Entrar</em>, <em>Criar Login e Senha</em> e <em>Alterar Senha</em> salvo no Realtime Database (sem acesso rápido).</li>
+            <li><strong>Navegação entre as 7 Abas:</strong> Código unificado para troca instantânea entre todas as telas no GitHub Pages.</li>
           </ul>
         </div>
 
         <div class="law-box">
           <div class="law-box-header">
-            <span>VERSÃO v1.6.0</span>
-            <span>Lista Suspensa, Filiais & Cotações</span>
+            <span>VERSÃO v1.7.0</span>
+            <span>Radar PNCP Vending, UASG, Edital & Marca-Texto</span>
           </div>
           <ul style="padding-left:18px; display:flex; flex-direction:column; gap:6px;">
-            <li>Seta suspensa (▼) com todas as certidões no campo de pesquisa e links oficiais atualizados da CND Federal.</li>
-            <li>Aba <strong>Filiais & Empresas</strong> com 9 campos, filtros individuais, cópia separada e botão <em>Copiar Tudo (p/ Word)</em>, além das cotações de <strong>Café</strong> e <strong>Dólar Hoje</strong>.</li>
+            <li>Localização e filtro por <strong>Código UASG</strong> e <strong>Número do Edital</strong>, os 7 critérios de Máquinas de Café / Vending Machine destacados com <strong>marca-texto amarelo</strong> e exclusão de editais exclusivos <strong>ME/EPP</strong>.</li>
           </ul>
         </div>
       </div>
@@ -1027,13 +943,13 @@
 
   </main>
 
-  <!-- MODAL: LOGIN / CRIAR CONTA / ALTERAR SENHA (ESTILO PONTO DE ATENDIMENTO) -->
+  <!-- MODAL: LOGIN / CRIAR CONTA / ALTERAR SENHA -->
   <div id="modal-auth" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-auth')">
     <div class="modal-box">
       <div class="modal-top">
         <div>
           <h3 class="card-title">🔐 Acesso ao Sistema</h3>
-          <p class="card-desc" id="auth-modal-subtitle">Banco: auxiliar-docs-default-rtdb.firebaseio.com</p>
+          <p class="card-desc">Banco: auxiliar-docs-default-rtdb.firebaseio.com</p>
         </div>
         <button type="button" class="close-btn" onclick="closeModal('modal-auth')">✕</button>
       </div>
@@ -1054,7 +970,6 @@
         <button type="button" class="auth-subtab" id="auth-sub-btn-change" onclick="switchAuthSubtab('change')">Alterar Senha</button>
       </div>
 
-      <!-- SUB-ABA: ENTRAR -->
       <div id="auth-pane-login" class="auth-pane active">
         <form onsubmit="handleLogin(event)" style="display:flex; flex-direction:column; gap:12px;">
           <div class="form-group">
@@ -1069,7 +984,6 @@
         </form>
       </div>
 
-      <!-- SUB-ABA: CRIAR LOGIN E SENHA -->
       <div id="auth-pane-register" class="auth-pane">
         <form onsubmit="handleRegister(event)" style="display:flex; flex-direction:column; gap:12px;">
           <div class="form-group">
@@ -1088,7 +1002,6 @@
         </form>
       </div>
 
-      <!-- SUB-ABA: ALTERAR SENHA -->
       <div id="auth-pane-change" class="auth-pane">
         <form onsubmit="handleChangePassword(event)" style="display:flex; flex-direction:column; gap:12px;">
           <div class="form-group">
@@ -1105,52 +1018,6 @@
           </div>
           <button type="submit" class="btn btn-primary" style="width:100%;">Salvar Nova Senha</button>
         </form>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: INSTALAR APP (ANDROID, APPLE iOS E WINDOWS) -->
-  <div id="modal-install" class="modal-backdrop" onclick="closeModalOnBg(event, 'modal-install')">
-    <div class="modal-box">
-      <div class="modal-top">
-        <div>
-          <h3 class="card-title">📲 Instalar App — Android, Apple & Windows</h3>
-          <p class="card-desc">Instale o Karina Marques - Comercial como aplicativo nativo sem barra de navegador.</p>
-        </div>
-        <button type="button" class="close-btn" onclick="closeModal('modal-install')">✕</button>
-      </div>
-
-      <div id="pwa-prompt-area" style="display:none; margin-bottom:12px;">
-        <button type="button" class="btn btn-accent" style="width:100%;" onclick="triggerNativeInstall()">
-          ⚡ Instalar Diretamente Agora (1 Clique)
-        </button>
-      </div>
-
-      <div class="os-card">
-        <div class="os-title">🤖 Android (Celular / Tablet)</div>
-        <p style="font-size:0.83rem; color:var(--text-muted);">
-          1. Abra este link no navegador do celular.<br/>
-          2. Toque no menu <strong>⋮</strong> (três pontinhos no canto superior direito).<br/>
-          3. Selecione <strong>Instalar aplicativo</strong> ou <strong>Adicionar à tela inicial</strong>.
-        </p>
-      </div>
-
-      <div class="os-card">
-        <div class="os-title">🍎 Apple (iPhone / iPad — Safari)</div>
-        <p style="font-size:0.83rem; color:var(--text-muted);">
-          1. Abra o sistema no navegador <strong>Safari</strong>.<br/>
-          2. Toque no ícone <strong>Compartilhar</strong> (quadrado com seta para cima na barra inferior).<br/>
-          3. Role para baixo e toque em <strong>Adicionar à Tela de Início</strong> &rarr; <strong>Adicionar</strong>.
-        </p>
-      </div>
-
-      <div class="os-card" style="margin-bottom:0;">
-        <div class="os-title">🪟 Windows (PC / Notebook)</div>
-        <p style="font-size:0.83rem; color:var(--text-muted);">
-          1. Abra no <strong>Google Chrome</strong> ou <strong>Microsoft Edge</strong>.<br/>
-          2. Clique no ícone de <strong>Instalar aplicativo (🖥️+)</strong> no lado direito da barra de endereços.<br/>
-          3. Confirme em <strong>Instalar</strong> para criar o atalho na Área de Trabalho e Menu Iniciar.
-        </p>
       </div>
     </div>
   </div>
@@ -1221,48 +1088,31 @@
 
   <script>
     /* =========================================================
-       1. LIMPEZA DE CACHE ANTIGO & MANIFEST PWA
+       1. INSTALAÇÃO AUTOMÁTICA EM 1 CLIQUE (SEM MODAL DE TEXTO)
        ========================================================= */
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.getRegistrations().then(function(regs) {
-        for (var i = 0; i < regs.length; i++) { regs[i].unregister(); }
-      }).catch(function() {});
-    }
+    function installAppDirect() {
+      if (window._deferredInstallPrompt) {
+        window._deferredInstallPrompt.prompt();
+        window._deferredInstallPrompt.userChoice.then(function(choice) {
+          if (choice && choice.outcome === 'accepted') {
+            showToast('Aplicativo instalado com sucesso na tela inicial / área de trabalho!');
+          }
+          window._deferredInstallPrompt = null;
+        });
+        return;
+      }
 
-    (function setupManifest() {
-      try {
-        var iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1d4ed8"/><text x="96" y="118" font-size="76" font-weight="bold" font-family="Arial,sans-serif" fill="#ffffff" text-anchor="middle">KM</text></svg>';
-        var iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
-        var manifest = {
-          name: 'Karina Marques - Comercial',
-          short_name: 'Karina Docs',
-          description: 'Sistema auxiliar de emissão de documentos',
-          start_url: './',
-          display: 'standalone',
-          background_color: '#0f172a',
-          theme_color: '#1d4ed8',
-          icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml' }]
-        };
-        var blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-        document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
-      } catch (e) {}
-    })();
+      if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
+        showToast('O aplicativo já está instalado e aberto no modo nativo!');
+        return;
+      }
 
-    var deferredInstallPrompt = null;
-    window.addEventListener('beforeinstallprompt', function(e) {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-      var area = document.getElementById('pwa-prompt-area');
-      if (area) area.style.display = 'block';
-    });
-
-    function triggerNativeInstall() {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.then(function() {
-        deferredInstallPrompt = null;
-        closeModal('modal-install');
-      });
+      var ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        showToast('No iPhone/iPad (Safari), toque no botão Compartilhar (⬆️) e em "Adicionar à Tela de Início".');
+      } else {
+        showToast('Aguardando liberação do navegador ou já instalado: use o ícone (🖥️+) na barra de endereços para concluir.');
+      }
     }
 
     /* =========================================================
@@ -1453,13 +1303,9 @@
        ========================================================= */
     function switchTab(tabName) {
       var panels = document.querySelectorAll('.tab-panel');
-      for (var i = 0; i < panels.length; i++) {
-        panels[i].classList.remove('active');
-      }
+      for (var i = 0; i < panels.length; i++) { panels[i].classList.remove('active'); }
       var btns = document.querySelectorAll('.tab-btn');
-      for (var j = 0; j < btns.length; j++) {
-        btns[j].classList.remove('active');
-      }
+      for (var j = 0; j < btns.length; j++) { btns[j].classList.remove('active'); }
       var targetPanel = document.getElementById('panel-' + tabName);
       var targetBtn = document.getElementById('tab-btn-' + tabName);
       if (targetPanel) targetPanel.classList.add('active');
@@ -1501,7 +1347,7 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(function() { t.classList.remove('show'); }, 3200);
+      window._toastTimer = setTimeout(function() { t.classList.remove('show'); }, 4200);
     }
 
     function copyText(text, successMsg) {
@@ -1682,11 +1528,8 @@
 
     function toggleDocDropdown() {
       var menu = document.getElementById('doc-combo-menu');
-      if (menu.classList.contains('open')) {
-        menu.classList.remove('open');
-      } else {
-        openDocDropdown();
-      }
+      if (menu.classList.contains('open')) menu.classList.remove('open');
+      else openDocDropdown();
     }
 
     function selectDocFromDropdown(name) {
@@ -1909,9 +1752,7 @@
           return false;
         }
 
-        if (strictVending && !matchesVendingCriteria(objText)) {
-          return false;
-        }
+        if (strictVending && !matchesVendingCriteria(objText)) return false;
         return true;
       });
 
